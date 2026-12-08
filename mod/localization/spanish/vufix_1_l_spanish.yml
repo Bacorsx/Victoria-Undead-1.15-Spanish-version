@@ -1,0 +1,162 @@
+﻿l_spanish:
+
+ # Victoria Undead - Parche 1.15: traducción al español (parte 1: cosechas, decisiones, modificadores y diarios)
+
+ # harvest conditions
+
+ zombie_outbreak_small:0 "Zombis"
+ zombie_outbreak_small_desc:0 "Se han visto muertos vivientes en esta zona, lo que ha desatado la histeria"
+
+ zombie_outbreak_big:0 "Hordas de zombis"
+ zombie_outbreak_big_desc:0 "Se ha visto aquí una turba abrumadora de no muertos"
+
+ # decisions
+
+ zombie_close_ports_decision:0 "Imponer una cuarentena estricta"
+ zombie_close_ports_decision_desc:0 "Existe el riesgo de que la infección entre en nuestro país a bordo de buques mercantes o de refugiados extranjeros. Cerrar nuestros puertos reducirá ese riesgo, a costa de nuestra economía"
+ zombie_close_port_hint_tt:0 "#BOLD #YELLOW Consejo:#!#!\nDemoler todos los puertos tendrá el mismo efecto que esta decisión, pero reconstruirlos después saldrá más caro.\nEsta opción impedirá que la infección nos llegue por nuestros puertos.\nEsta opción no impedirá que la infección se propague por las fronteras terrestres."
+ zombie_close_port_modifier_tt:0 "Todos los puertos de nuestro país recibirán un modificador de #RED -100% de producción#!.\nNuestro país recibirá un modificador de #RED -50% de producción en todos los puertos#!."
+ zombie_close_port_timer_explain_tt:0 "Podrás volver a abrir los puertos tras un periodo de espera de 28 días."
+
+ zombie_open_ports_decision:0 "Levantar la cuarentena"
+ zombie_open_ports_decision_desc:0 "Abrir nuestros puertos aumentará el riesgo de que la infección entre en el país, pero nuestra economía lo agradecerá."
+ zombie_open_port_tt:0 "#BOLD #YELLOW Consejo:#!#! \nEsta opción eliminará los modificadores de #BOLD Cuarentena nacional#! de todos los puertos. La decisión #BOLD Imponer una cuarentena estricta#! volverá a estar disponible de inmediato al tomarla."
+ zombie_port_closed_timer_tt:0 "No ha ordenado una cuarentena recientemente"
+
+ zombie_close_ports_decision_subjects:0 "Imponer una cuarentena en nuestros súbditos"
+ zombie_close_ports_decision_subjects_desc:0 "Existe el riesgo de que la infección entre en nuestros súbditos a bordo de buques mercantes o de refugiados extranjeros. Cerrar sus puertos reducirá ese riesgo, a costa de nuestra economía común"
+ zombie_close_port_modifier_subject_tt:0 "Todos los puertos de nuestros súbditos recibirán un modificador de #RED -100% de producción#!.\nTodos nuestros súbditos recibirán un modificador de #RED -50% de producción en todos los puertos#!."
+
+ zombie_open_ports_decision_subjects:0 "Levantar las cuarentenas de nuestros súbditos"
+ zombie_open_ports_decision_subjects_desc:0 "Abrir los puertos de nuestros súbditos aumentará el riesgo de que la infección entre en sus países, pero su economía lo agradecerá."
+ zombie_open_port_subjects_tt:0 "#BOLD #YELLOW Consejo:#!#! \nEsta opción eliminará los modificadores de #BOLD Cuarentena nacional#! de todos los puertos de nuestros súbditos. La decisión #BOLD Imponer una cuarentena en nuestros súbditos#! volverá a estar disponible de inmediato al tomarla."
+
+ zombie_start_early:0 "Iniciar el apocalipsis ahora"
+ zombie_start_early_desc:0 "Esta opción adelanta el apocalipsis zombi.\nSi no la eliges, el apocalipsis empezará por sí solo en algún momento después de 1845, según el azar de los eventos del juego.\nEsta decisión desaparecerá cuando termine 1836."
+ zombie_start_early_tt:0 "Se descubrirá una extraña infección nueva"
+
+ zombie_end_early:0 "Terminar el apocalipsis antes de tiempo"
+ zombie_end_early_desc:0 "Esta opción pone fin al apocalipsis zombi antes de tiempo.\nSi no la eliges, el apocalipsis seguirá su curso según lo elegido en el diario #B Diseñador de apocalipsis#!."
+ zombie_end_early_tt:0 "Se eliminarán todas las infecciones zombis del mapa y el diario del brote zombi desaparecerá para todos los países"
+
+ # modifiers
+
+ zombie_started_modifier:0 "Avistamientos de zombis"
+ zombie_affected_modifier:0 "Este estado ha sufrido a los zombis"
+ zombie_port_modifier:0 "Puerto tomado por los zombis"
+ zombie_ports_closed_modifier:0 "Cuarentena nacional"
+ zombie_ports_closed_country_modifier:0 "Puertos en cuarentena"
+
+ zombie_evacuation_sender_modifier:0 "Órdenes de evacuación"
+ zombie_evacuation_receiver_modifier:0 "Campos de refugiados"
+ zombie_bombarded_town_modifier:0 "Poblaciones dañadas por los bombardeos"
+ zombie_bombardment_he_ongoing_modifier:0 "Bombardeo en curso: proyectiles de alto explosivo"
+ zombie_bombardment_gas_ongoing_modifier:0 "Bombardeo en curso: proyectiles de gas"
+ zombie_quarantine_modifier:0 "Poblaciones en confinamiento"
+ zombie_quick_institutions_modifier:0 "Refuerzo de la respuesta de emergencia"
+
+ zombie_govt_abandoned_state:0 "Oficinas públicas vacías"
+ zombie_govt_abandoned_govt:0 "Evacuaciones de emergencia del gobierno"
+ zombie_govt_abandoned_govt2:0 "Gobierno en peligro"
+ zombie_govt_overrun:0 "Los zombis han tomado nuestra capital"
+
+ zombie_betrayal:0 "Traicionó a un compañero político"
+
+ zombie_bombardment_city_fire_modifier:0 "Infierno urbano"
+ zombie_bombardment_slum_fire_modifier:0 "Barrios pobres destruidos"
+ zombie_barricades_modifier:0 "Calles con barricadas"
+ zombie_vigilantes_endorsed_modifier:0 "Matanzas de turbas"
+ zombie_vigilantes_not_endorsed_modifier:0 "Conflictos con turbas de justicieros"
+ zombie_trains_kept_modifier:0 "Trenes de refugiados"
+ zombie_trains_stopped_modifier:0 "Ferrocarriles paralizados"
+
+ zombie_colonisation_modifier:0 "Arrasado por los zombis"
+
+ zombie_ongoing_outbreak_modifier:0 "Emergencia nacional"
+ zombie_military_checkpoints_modifier:0 "Controles militares"
+ national_military_checkpoints_modifier:0 "Respuesta militar al brote"
+ zombie_health_checkpoints_modifier:0 "Hospitales de emergencia"
+ national_health_checkpoints_modifier:0 "Respuesta sanitaria al brote"
+ zombie_military_checkpoints_overrun_modifier:0 "Controles militares desbordados"
+ zombie_health_checkpoints_overrun_modifier:0 "Hospitales de emergencia desbordados"
+ zombie_cremations_modifier:0 "Cremaciones masivas"
+
+ zombie_rebuild_modifier:0 "Reconstrucción de los supervivientes"
+
+ # journal
+
+ je_contain_outbreak:0 "¡Contener el brote!"
+ je_contain_outbreak_reason:0 "Una serie de ataques en [SCOPE.sState('zombie_outbreak_state').GetCityHubName] causa una profunda preocupación.\n\nNuestros científicos creen que algún tipo de enfermedad está convirtiendo a la gente en zombis increíblemente agresivos. Sea lo que sea, creen que se transmite por los fluidos corporales... lo que hace que el mordisco de un zombi sea muy peligroso. Advierten de que, si no se contiene, la enfermedad podría extenderse por la ciudad y por toda la región de [SCOPE.sState('zombie_outbreak_state').GetName].\n\n#BOLD #YELLOW Consejo:#!#!\nSubir los salarios militares y la inversión en las instituciones de policía y de sanidad dará puntos de #green contención positiva#!"
+
+ je_contain_outbreak_merchant:0 "¡Contener el brote!"
+ je_contain_outbreak_merchant_reason:0 "Un buque mercante ha traído la infección a [SCOPE.sState('zombie_outbreak_state').GetPortHubName]. Hay que contenerla antes de que se propague por la región como un incendio.\n\n#BOLD #YELLOW Consejo:#!#!\nSubir los salarios militares y la inversión en las instituciones de policía y de sanidad dará puntos de #green contención positiva#!"
+
+ je_contain_outbreak_fail:0 "La contención ha fracasado"
+ je_contain_outbreak_timer:0 "El brote zombi lleva contenido sin riesgo #variable 15#! semanas"
+
+ zombie_evacuation_button:0 "Ordenar una evacuación"
+ zombie_evacuation_button_desc:0 "Ordenaremos una evacuación masiva del epicentro y, con suerte, pondremos a salvo a nuestros civiles. Esto puede tensionar el bienestar de los estados vecinos...\n\n#BOLD #YELLOW Consejo:#!#!\nEsto #GREEN aumentará#! la contención en #GREEN 1#! punto por semana"
+ zombie_quarantine_button:0 "Ordenar una cuarentena"
+ zombie_quarantine_button_desc:0 "Ordena que [SCOPE.sState('zombie_outbreak_state').GetCityHubName] quede bajo ley marcial hasta que los zombis sucumban a la descomposición natural... aunque puede que se lleven consigo a nuestros civiles vivos...\n\n#BOLD #YELLOW Consejo:#!#!\nEsto #GREEN aumentará#! la contención en #GREEN 1#! punto por semana"
+ zombie_shell_he_button:0 "Ordenar un bombardeo de artillería"
+ zombie_shell_he_button_desc:0 "Nuestro ejército empezará a bombardear [SCOPE.sState('zombie_outbreak_state').GetCityHubName] con proyectiles de alto explosivo. Con suerte, los impactos acabarán con la creciente población de zombis...\n\n#BOLD #YELLOW Consejo:#!#!\nEsto #GREEN aumentará#! la contención en #GREEN 2#! puntos por semana"
+ zombie_shell_gas_button:0 "Ordenar un ataque con gas"
+ zombie_shell_gas_button_desc:0 "Nuestros científicos han observado que los zombis aún usan los pulmones. Podemos aprovecharlo ordenando al ejército que bombardee [SCOPE.sState('zombie_outbreak_state').GetCityHubName] con proyectiles de gas, con la esperanza de que se asfixien...\n\n#BOLD #YELLOW Consejo:#!#!\nEsto #GREEN aumentará#! la contención en #GREEN 3#! puntos por semana"
+ zombie_law_change_button:0 "Cambiar una ley por la emergencia"
+ zombie_law_change_button_desc:0 "Podemos convocar a nuestros funcionarios y aprobar una ley que mejore nuestra respuesta a esta crisis..."
+ zombie_quick_institution_button:0 "Acelerar la respuesta de emergencia"
+ zombie_quick_institution_button_desc:0 "Podemos ampliar nuestra respuesta reforzando temporalmente los servicios de emergencia"
+
+ zombie_evacuation_tt:0 "No ha ordenado la evacuación de [SCOPE.sState('zombie_outbreak_state').GetCityHubName]"
+ zombie_quarantine_tt:0 "No ha ordenado la cuarentena de [SCOPE.sState('zombie_outbreak_state').GetCityHubName]"
+ zombie_bombardment_tt:0 "No ha bombardeado [SCOPE.sState('zombie_outbreak_state').GetCityHubName] en la última #variable semana#!"
+
+ zombies_quarantine_tt:0 "cuarentena"
+ zombies_evacuation_tt:0 "órdenes de evacuación"
+ zombies_bombardment_he_tt:0 "nuestros bombardeos recientes"
+ zombies_bombardment_gas_tt:0 "nuestros ataques con gas recientes"
+
+ je_zombies:0 "¡Brote zombi!"
+ je_zombies_reason:0 "La contención de los zombis ha fracasado y la enfermedad se propaga como un incendio.\n\n#BOLD #YELLOW Consejo:#!#! \nSi un estado afectado pierde mucha población, corre el riesgo de convertirse en un [concept_unincorporated_state] o incluso en su propia [concept_decentralized_nation]"
+ je_zombies_end_tt:0 "El brote ha empezado a remitir"
+ je_zombies_end_result_tt:0 "No aparecerán nuevas infecciones zombis en nuestro país"
+
+ zombie_military_checkpoints_button:0 "Establecer controles militares"
+ zombie_military_checkpoints_button_desc:0 "Podemos establecer controles militares para proteger a los civiles que huyen y frenar la propagación de la infección, aunque pueden entorpecer el flujo de bienes en nuestra economía."
+ zombie_military_checkpoints_timer_explain_tt:0 "El ejército podrá retirarse tras un periodo de espera de 28 días."
+ zombie_military_checkpoints_modifier_explain_tt:0 "Todos los [Concept('concept_incorporated_state', '$concept_incorporated_states$')] recibirán [GetStaticModifier('zombie_military_checkpoints_modifier').GetName], que otorga:\n[GetStaticModifier('zombie_military_checkpoints_modifier').GetDesc]"
+
+ zombie_military_checkpoints_off_button:0 "Retirar al ejército"
+ zombie_military_checkpoints_off_button_desc:0 "Se abandonarán los controles militares"
+ zombie_military_checkpoints_button_off_timer_tt:0 "No ha ordenado al ejército establecer controles recientemente"
+ zombie_military_checkpoints_modifier_off_explain_tt:0 "Se abandonarán todos los [GetStaticModifier('zombie_military_checkpoints_modifier').GetName] y se eliminarán estos efectos:\n[GetStaticModifier('zombie_military_checkpoints_modifier').GetDesc]"
+
+ zombie_health_checkpoints_button:0 "Establecer hospitales de emergencia"
+ zombie_health_checkpoints_button_desc:0 "Los hospitales de emergencia intentarán frenar la infección atendiendo a los heridos"
+ zombie_health_checkpoints_timer_explain_tt:0 "El personal médico podrá retirarse tras un periodo de espera de 28 días."
+ zombie_health_checkpoints_modifier_explain_tt:0 "Todos los [Concept('concept_incorporated_state', '$concept_incorporated_states$')] recibirán [GetStaticModifier('zombie_health_checkpoints_modifier').GetName], que otorga:\n[GetStaticModifier('zombie_health_checkpoints_modifier').GetDesc]"
+
+ zombie_health_checkpoints_off_button:0 "Retirar al personal médico"
+ zombie_health_checkpoints_off_button_desc:0 "Se abandonarán todos los hospitales de emergencia"
+ zombie_health_checkpoints_button_off_timer_tt:0 "No ha ordenado establecer hospitales de emergencia recientemente"
+ zombie_health_checkpoints_modifier_off_explain_tt:0 "Se abandonarán todos los [GetStaticModifier('zombie_health_checkpoints_modifier').GetName] y se eliminarán estos efectos:\n[GetStaticModifier('zombie_health_checkpoints_modifier').GetDesc]"
+
+ zombie_cremations_button:0 "Ordenar la cremación de los cadáveres"
+ zombie_cremations_button_desc:0 "Si quemamos los cuerpos, será menos probable que los muertos vuelvan a levantarse"
+ zombie_cremations_button_explain_tt:0 "Se ordenarán [GetStaticModifier('zombie_cremations_modifier').GetName] en todos los [Concept('concept_incorporated_state', '$concept_incorporated_states$')], con este resultado:\n[GetStaticModifier('zombie_cremations_modifier').GetDesc]"
+
+ zombie_change_to_colonisation_button:0 "Impulsar el apoyo a la reconstrucción"
+ zombie_change_to_colonisation_button_desc:0 "Podemos reagrupar a nuestra población sana e intentar convencerla de que vuelva a poblar los páramos"
+ zombie_colonisation_button_explain_tt:0 "Tendremos cada semana un #BOLD 5 %#! de probabilidad de promulgar [GetLawType('law_frontier_colonization').GetName]"
+
+ je_zombie_rebuild:0 "Reconstrucción"
+ je_zombie_rebuild_reason:0 "Se acabó...\nLos supervivientes de la infección pasan hambre, están traumatizados y dispersos por todo el país.\n\nReconstruir nuestra sociedad será difícil, pero hay que hacerlo"
+
+ # progress bars
+
+ zombie_outbreak_progress_bar_name:0 "Contención del brote"
+ zombie_outbreak_progress_bar_desc1:0 "Humanos sanos"
+ zombie_outbreak_progress_bar_desc2:0 "Zombis"
+
+ zombies_high_military_wages_tt:0 "#GOLD Presencia militar#! #bold alta#!"
+ zombies_low_military_wages_tt:0 "#GOLD Presencia militar#! #bold baja#!"

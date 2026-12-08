@@ -1,0 +1,142 @@
+﻿l_spanish:
+
+ # Victoria Undead - Parche 1.15: traducción al español (parte 3: capital asediada, notificaciones, leyes, gobiernos y curiosidades)
+
+ vicdead_spread_events.205.t:0 "¡Rodeados!"
+ vicdead_spread_events.205.d:0 "¡Una horda de zombis ha rodeado los edificios del gobierno en [SCOPE.sState('zombie_capital').GetCityHubName] y ha dejado atrapados dentro a los altos cargos!"
+ vicdead_spread_events.205.f:0 "La situación es desesperada: cientos de infectados deambulan por todos los lados del edificio, con [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] y [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] atrapados dentro.\n[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] decide...\n\n\n                                     #I Elige una opción:#!"
+ vicdead_spread_events.205.a:0 "...¡resistir hasta el final!"
+ vicdead_spread_events.205.b:0 "...¡intentar escapar corriendo!"
+ vicdead_spread_events.205.c:0 "...¡usar a [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] como cebo!"
+
+ vichead.hint.betrayfriend:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] empujará a [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] por la puerta principal para distraerlos e intentará huir por la puerta de atrás."
+ vichead.hint.laststand:0 "Los personajes ayudarán a los guardias a disparar a los zombis que se acerquen, con la esperanza de repelerlos."
+ vichead.hint.fleebuildings:0 "Los personajes abandonan el edificio y huyen por la ciudad"
+
+ vichead.hint.getaway:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] consigue escapar"
+ vichead.hint.getaway.friend:0 "[SCOPE.sCharacter('unluggy_uce_friend').GetFullName] muere"
+ vichead.hint.getaway.caught:0 "Los zombis atrapan a [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] durante la huida"
+ vichead.hint.shootout:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] muere defendiendo los edificios"
+ vichead.hint.shootout.won:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] y sus guardias repelen el ataque de los zombis. Los edificios se salvarán"
+ vichead.hint.buildingdestroyed:0 "Los edificios del gobierno caerán"
+
+ vichead.hint.bothdie:0 "Mueren tanto [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] como [SCOPE.sCharacter('unluggy_uce_friend').GetFullName]"
+ vichead.hint.rulediesfriendlives:0 "[SCOPE.sCharacter('unluggy_uce_friend').GetFirstName] sobrevive, pero [SCOPE.sCharacter('unluggy_uce_ruler').GetFirstName] muere"
+ vichead.hint.bothsurvive:0 "Sobreviven tanto [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] como [SCOPE.sCharacter('unluggy_uce_friend').GetFullName]"
+
+ # notifications
+
+ zombie_lore_group:0 "Notificaciones de la historia zombi"
+ zombie_spread_group:0 "Notificaciones de propagación zombi"
+ zombie_state_group:0 "Notificaciones de efectos zombis en estados"
+
+ notification_zombie_follows_name:0 "La búsqueda continúa..."
+ notification_zombie_follows_desc:0 "El hombre explica dónde vio al monstruo por última vez. Nuestros agentes salen corriendo hacia donde señala su dedo tembloroso"
+ notification_zombie_follows_tooltip:0 "#header $notification_zombie_follows_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_follows_desc$"
+
+ notification_zombie_arrest_name:0 "¡Esto es un disparate!"
+ notification_zombie_arrest_desc:0 "El hombre intenta huir mientras nuestros agentes le leen sus derechos. Pero no puede con ellos, y se lo llevan detenido a la comisaría"
+ notification_zombie_arrest_tooltip:0 "#header $notification_zombie_arrest_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_arrest_desc$"
+
+ notification_zombie_containment_failed_name:0 "¡La contención ha fracasado!"
+ notification_zombie_containment_failed_desc:0 "Pese a todos nuestros esfuerzos, no hemos logrado contener el brote de la infección en [SCOPE.sState('zombie_outbreak_state').GetName]. La infección se propaga ahora a una escala peligrosa."
+ notification_zombie_containment_failed_tooltip:0 "#header $notification_zombie_containment_failed_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_containment_failed_desc$"
+
+ notification_zombie_outbreak_name:0 "Rumores de una enfermedad..."
+ notification_zombie_outbreak_desc:0 "Nos llegan informes de que una extraña enfermedad nueva se propaga rápidamente por [SCOPE.sState('zombie_outbreak_state').GetName]. Un primer intento de contención fracasó y ahora hay miles de muertos o desaparecidos.\n Es probable que la infección siga extendiéndose..."
+ notification_zombie_outbreak_tooltip:0 "#header $notification_zombie_outbreak_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_outbreak_desc$"
+
+ notification_zombie_infection_started_in_other_country_name:0 "Extraños sucesos en el extranjero"
+ notification_zombie_infection_started_in_other_country_desc:0 "Se dice que una extraña enfermedad nueva se propaga rápidamente por [SCOPE.sState('zombie_start_scope').GetName]"
+ notification_zombie_infection_started_in_other_country_tooltip:0 "#header $notification_zombie_infection_started_in_other_country_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_infection_started_in_other_country_desc$"
+
+ notification_zombie_outbreak_merchant_2_name:0 "La infección se extiende por el puerto de [SCOPE.sState('zombies_arrival_scope_2').GetPortHubName]"
+ notification_zombie_outbreak_merchant_2_desc:0 "Alguien a bordo de un barco recién llegado ha traído sin saberlo la infección a [SCOPE.sState('zombies_arrival_scope_2').GetPortHubName], [SCOPE.sState('zombies_arrival_scope_2').GetName]. Los vecinos, ya inquietos, se vieron desbordados enseguida, y quienes no pudieron escapar sucumbieron rápidamente ante los monstruos"
+ notification_zombie_outbreak_merchant_2_tooltip:0 "#header $notification_zombie_outbreak_merchant_2_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_outbreak_merchant_2_desc$"
+
+ notification_zombie_containment_failed_merchant_name:0 "¡La contención ha fracasado!"
+ notification_zombie_containment_failed_merchant_desc:0 "Pese a todos nuestros esfuerzos, no hemos logrado contener el brote de la infección en [SCOPE.sState('zombie_outbreak_state').GetName]. La infección se propaga ahora a una escala peligrosa."
+ notification_zombie_containment_failed_merchant_tooltip:0 "#header $notification_zombie_containment_failed_merchant_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_containment_failed_merchant_desc$"
+
+ notification_zombie_arrived_name:0 "¡La infección ha llegado a [SCOPE.sState('new_zombie_state_scope').GetName]!"
+ notification_zombie_arrived_desc:0 "La infección ha llegado a un nuevo estado, sembrando el caos y la destrucción"
+ notification_zombie_arrived_tooltip:0 "#header $notification_zombie_arrived_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_arrived_desc$"
+
+ notification_zombie_overun_capital_name:0 "¡Han tomado los edificios de nuestra capital!"
+ notification_zombie_overun_capital_desc:0 "Manadas de zombis han tomado los edificios del gobierno en [SCOPE.sState('zombie_capital').GetCityHubName] y han matado a algunos políticos"
+ notification_zombie_overun_capital_tooltip:0 "#header $notification_zombie_overun_capital_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_overun_capital_desc$"
+
+ notification_zombie_state_lost_name:0 "Estamos perdiendo el control de [SCOPE.sState('zombies_unincorperated_state_scope').GetName]"
+ notification_zombie_state_lost_desc:0 "Perdemos el contacto con [SCOPE.sState('zombies_unincorperated_state_scope').GetName] en medio del caos de la infección\n\n[SCOPE.sState('zombies_unincorperated_state_scope').GetName] es ahora un [concept_unincorporated_state]"
+ notification_zombie_state_lost_tooltip:0 "#header $notification_zombie_state_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_state_lost_desc$"
+
+ notification_zombie_country_lost_name:0 "[SCOPE.sState('zombies_completely_lost_state_scope').GetName] ha caído por completo"
+ notification_zombie_country_lost_desc:0 "La infección ha asolado [SCOPE.sState('zombies_completely_lost_state_scope').GetName] con tanta saña que hemos perdido todo control sobre la zona: si queda algún superviviente... que [SCOPE.GetRootScope.GetCountry.GetCustom('GetDivinity')] le ayude\n\n[SCOPE.sState('zombies_completely_lost_state_scope').GetName] es ahora una [concept_decentralized_nation] gobernada por bandas de supervivientes. Habrá que [Concept('concept_colony','$concept_colonized$')] de nuevo antes de poder ejercer algún control sobre ella"
+ notification_zombie_country_lost_tooltip:0 "#header $notification_zombie_country_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_country_lost_desc$"
+
+ notification_zombie_military_checkpoint_lost_name:0 "Han desbordado los controles militares de [SCOPE.sState('zombie_overrun_military_state').GetName]"
+ notification_zombie_military_checkpoint_lost_desc:0 "Pese a los esfuerzos de nuestros soldados, los infectados han desbordado los controles militares de [SCOPE.sState('zombie_overrun_military_state').GetName]."
+ notification_zombie_military_checkpoint_lost_tooltip:0 "#header $notification_zombie_military_checkpoint_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_military_checkpoint_lost_desc$"
+
+ notification_zombie_health_checkpoint_lost_name:0 "Han desbordado los hospitales de emergencia de [SCOPE.sState('zombie_overrun_health_state').GetName]"
+ notification_zombie_health_checkpoint_lost_desc:0 "Pese a los esfuerzos de nuestro personal médico, los infectados han desbordado los hospitales de emergencia de [SCOPE.sState('zombie_overrun_health_state').GetName]."
+ notification_zombie_health_checkpoint_lost_tooltip:0 "#header $notification_zombie_health_checkpoint_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_health_checkpoint_lost_desc$"
+
+ notification_zombie_subject_lost_name:0 "[SCOPE.sCountry('subject_scope').GetName] ha declarado la independencia"
+ notification_zombie_subject_lost_desc:0 "[SCOPE.sCountry('subject_scope').GetName] ha perdido la fe en que podamos gobernarlo en plena epidemia y ha tenido que asumir su propio gobierno."
+ notification_zombie_subject_lost_tooltip:0 "#header $notification_zombie_subject_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_subject_lost_desc$"
+
+ # laws
+
+ law_survivor_govern:0 "Sin gobierno formal"
+ law_survivor_govern_desc:0 "Pequeñas bandas de supervivientes de la infección zombi. Sin un gobierno formal, ejercer una autoridad central es casi imposible."
+
+ law_survivor_power:0 "Sin gobierno formal"
+ law_survivor_power_desc:0 "Pequeñas bandas de supervivientes de la infección zombi. Sin un gobierno formal, ejercer una autoridad central es casi imposible."
+
+ # misc
+
+ gov_zombie_survivors:0 "Grupos de supervivientes"
+ gov_zombie_survivors_desc:0 "Grupos de supervivientes vagan por lo que queda de este estado"
+
+ gov_zombie_militia:0 "Milicias de supervivientes"
+ gov_zombie_militia_desc:0 "Grupos de supervivientes violentos juegan a la guerra entre sí"
+
+ gov_zombie_commune:0 "Comunas de supervivientes"
+ gov_zombie_commune_desc:0 "Grupos de supervivientes se han unido para esperar a que pase el apocalipsis"
+
+ RULER_TITLE_SURVIVOR:0 "Líder local destacado"
+
+ zombie_name:0 "Supervivientes de $ADJECTIVE$"
+ zombie_name_adj:0 "Superviviente"
+
+ zombie_name_2:0 "Milicias de $ADJECTIVE$"
+ zombie_name_2_adj:0 "Superviviente"
+
+ # easter eggs
+
+ ## black sheep - NZ zombie movie
+
+ zombie_sheep_outbreak:0 "Ovejas zombis"
+ zombie_sheep_outbreak_desc:0 "Se han visto aquí rebaños furiosos de ovejas carnívoras"
+
+ vicdead_ee_events.001.t:0 "¡Avances de la ciencia!"
+ vicdead_ee_events.001.d:0 "En un experimento pionero en la escuela agrícola de [SCOPE.sState('zombie_start_scope').GetCityHubName], unos científicos han logrado alargar la vida de las ovejas.\n\nAl parecer, lo han conseguido infectando a los animales con una enfermedad nueva que impide la muerte definitiva."
+ vicdead_ee_events.001.f:0 "Los granjeros de la zona están entusiasmados, porque podrán conservar a sus animales para siempre. ¡Seguro que a la larga ahorrarán dinero!\n\nHan soltado al rebaño en un cercado para observar su comportamiento."
+ vicdead_ee_events.001.a:0 "¡Seguiremos esto con gran interés!"
+ vicdead_ee_events.001.b:0 "¡Que otro se beneficie de esto!"
+ vicdead_ee_events.001.c:0 "Aquí nunca debería pasar nada interesante..."
+ vichead.hint.watchsheep:0 "Los científicos seguirán observando el comportamiento de las ovejas en los cercados de investigación de la escuela"
+
+ vicdead_ee_events.002.t:0 "¡No muerdas la mano del granjero que te da de comer!"
+ vicdead_ee_events.002.d:0 "¡El rebaño de ovejas infectadas se ha escapado a los campos vecinos y está atacando a los granjeros!"
+ vicdead_ee_events.002.f:0 "El rebaño se volvió cada vez más terco y acabó por desobedecer a los perros pastores. Esa misma noche arrasó la granja y mató a varios jornaleros que dormían allí. Ahora el rebaño se ha escapado a los campos vecinos y ataca a otras ovejas a su paso...\n\nPero ha ocurrido algo realmente extraño... ¡los cuerpos de los granjeros muertos han desaparecido del depósito de cadáveres del pueblo!"
+ vicdead_ee_events.002.a:0 "¡Hay que acabar con esta locura!"
+
+ zombie_sheep_benefit_modifier:0 "Devolviendo ovejas de entre los muertos"
+
+ notification_zombie_sheep_message_name:0 "¡Han tomado las granjas de [SCOPE.sState('new_zombie_sheep_scope').GetName]!"
+ notification_zombie_sheep_message_desc:0 "Pese a los esfuerzos de los granjeros, muchos rebaños de ovejas de [SCOPE.sState('new_zombie_sheep_scope').GetName] se han infectado"
+ notification_zombie_sheep_message_tooltip:0 "#header $notification_zombie_sheep_message_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_sheep_message_desc$"
+
+ je_group_undead:0 "Victoria Undead"

@@ -1,0 +1,44 @@
+﻿# Victoria Undead - 1.15 Fix: cleanup when the apocalypse ends in a country
+#
+# Community report: zombie modifiers stayed on states for ~150 years after the apocalypse.
+# Two causes, both fixed by this patch:
+#  1) several modifiers used "months = normal_modifier_time"; normal_modifier_time is 1825 DAYS (5 years),
+#     so as months it lasted 1825 months = 152 years (now "days = ...").
+#  2) nothing removed the remaining zombie modifiers when the apocalypse ended (this effect).
+# Called from the outcome of je_zombies (end of the outbreak, including "End the apocalypse early").
+# Root = country.
+
+vufix_clear_zombie_modifiers = {
+	every_scope_state = {
+		if = { limit = { has_modifier = zombie_started_modifier } remove_modifier = zombie_started_modifier }
+		if = { limit = { has_modifier = zombie_port_modifier } remove_modifier = zombie_port_modifier }
+		if = { limit = { has_modifier = zombie_affected_modifier } remove_modifier = zombie_affected_modifier }
+		if = { limit = { has_modifier = zombie_govt_abandoned_state } remove_modifier = zombie_govt_abandoned_state }
+		if = { limit = { has_modifier = zombie_bombardment_city_fire_modifier } remove_modifier = zombie_bombardment_city_fire_modifier }
+		if = { limit = { has_modifier = zombie_bombardment_slum_fire_modifier } remove_modifier = zombie_bombardment_slum_fire_modifier }
+		if = { limit = { has_modifier = zombie_barricades_modifier } remove_modifier = zombie_barricades_modifier }
+		if = { limit = { has_modifier = zombie_vigilantes_endorsed_modifier } remove_modifier = zombie_vigilantes_endorsed_modifier }
+		if = { limit = { has_modifier = zombie_vigilantes_not_endorsed_modifier } remove_modifier = zombie_vigilantes_not_endorsed_modifier }
+		if = { limit = { has_modifier = zombie_trains_stopped_modifier } remove_modifier = zombie_trains_stopped_modifier }
+		if = { limit = { has_modifier = zombie_trains_kept_modifier } remove_modifier = zombie_trains_kept_modifier }
+		if = { limit = { has_modifier = zombie_ports_closed_modifier } remove_modifier = zombie_ports_closed_modifier }
+		if = { limit = { has_modifier = zombie_evacuation_sender_modifier } remove_modifier = zombie_evacuation_sender_modifier }
+		if = { limit = { has_modifier = zombie_evacuation_receiver_modifier } remove_modifier = zombie_evacuation_receiver_modifier }
+		if = { limit = { has_modifier = zombie_quarantine_modifier } remove_modifier = zombie_quarantine_modifier }
+		if = { limit = { has_modifier = zombie_bombarded_town_modifier } remove_modifier = zombie_bombarded_town_modifier }
+		if = { limit = { has_modifier = zombie_bombardment_he_ongoing_modifier } remove_modifier = zombie_bombardment_he_ongoing_modifier }
+		if = { limit = { has_modifier = zombie_bombardment_gas_ongoing_modifier } remove_modifier = zombie_bombardment_gas_ongoing_modifier }
+		if = { limit = { has_modifier = zombie_military_checkpoints_modifier } remove_modifier = zombie_military_checkpoints_modifier }
+		if = { limit = { has_modifier = zombie_military_checkpoints_overrun_modifier } remove_modifier = zombie_military_checkpoints_overrun_modifier }
+		if = { limit = { has_modifier = zombie_health_checkpoints_modifier } remove_modifier = zombie_health_checkpoints_modifier }
+		if = { limit = { has_modifier = zombie_health_checkpoints_overrun_modifier } remove_modifier = zombie_health_checkpoints_overrun_modifier }
+		if = { limit = { has_modifier = zombie_cremations_modifier } remove_modifier = zombie_cremations_modifier }
+	}
+	if = { limit = { has_modifier = zombie_govt_abandoned_govt } remove_modifier = zombie_govt_abandoned_govt }
+	if = { limit = { has_modifier = zombie_govt_abandoned_govt2 } remove_modifier = zombie_govt_abandoned_govt2 }
+	if = { limit = { has_modifier = zombie_govt_overrun } remove_modifier = zombie_govt_overrun }
+	if = { limit = { has_modifier = zombie_ports_closed_country_modifier } remove_modifier = zombie_ports_closed_country_modifier }
+	if = { limit = { has_modifier = zombie_quick_institutions_modifier } remove_modifier = zombie_quick_institutions_modifier }
+	if = { limit = { has_modifier = national_military_checkpoints_modifier } remove_modifier = national_military_checkpoints_modifier }
+	if = { limit = { has_modifier = national_health_checkpoints_modifier } remove_modifier = national_health_checkpoints_modifier }
+}

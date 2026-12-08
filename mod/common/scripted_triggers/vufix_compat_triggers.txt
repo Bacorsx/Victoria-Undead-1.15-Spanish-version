@@ -1,0 +1,26 @@
+﻿# Victoria Undead - 1.15 Fix: compatibility triggers
+#
+# The original mod checked the laws law_no_police, law_no_health_system and law_no_colonial_affairs.
+# Base game 1.15 removed those laws (a country simply has no law of that group), while popular mods
+# such as The Great Revision and Community Mod Framework add them back.
+#
+# These triggers check the INSTITUTION instead, which works in every case:
+#  - every real policing / health / colonization law grants its institution (base game and those mods),
+#  - "no police / no health system / no colonial affairs" (absent law, or the mods' law_no_*) grants none.
+# They also keep working if other mods add new laws to these groups, as long as those laws grant the
+# matching institution, as every base-game law of the group does.
+
+# Replaces: has_law = law_type:law_no_police
+vu_has_no_police = {
+	NOT = { has_institution = institution_police }
+}
+
+# Replaces: has_law = law_type:law_no_health_system
+vu_has_no_health_system = {
+	NOT = { has_institution = institution_health_system }
+}
+
+# Replaces: has_law = law_type:law_no_colonial_affairs
+vu_has_no_colonization_law = {
+	NOT = { has_institution = institution_colonial_affairs }
+}

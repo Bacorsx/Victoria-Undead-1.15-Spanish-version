@@ -1,0 +1,167 @@
+﻿l_spanish:
+
+ # Victoria Undead - Parche 1.15: traducción al español (parte 2: barra, inicio del brote y eventos de contención)
+
+ zombies_high_police_tt:0 "#GOLD Presencia policial#! #bold alta#!"
+ zombies_low_police_tt:0 "#GOLD Presencia policial#! #bold baja#!"
+
+ zombies_high_health_tt:0 "#GOLD Respuesta sanitaria#! #bold alta#!"
+ zombies_low_health_tt:0 "#GOLD Respuesta médica#! #bold baja#!"
+
+ zombies_cross_borders_tt:0 "oleadas incontrolables de refugiados e #RED #bold infectados#!#! entrando en este estado"
+ zombies_je_barricades_tt:0 "barricadas internas en las zonas afectadas"
+ zombies_je_viligantes_tt:0 "Turbas de justicieros asesinando a pacientes de hospital"
+ zombies_je_trains_tt:0 "Trenes propagando la infección"
+
+ zombies_traditional_bar_tt:0 "Zombis lentos"
+ zombies_28days_bar_tt:0 "Zombis rápidos"
+
+ # events - outbreak
+
+ vicdead_events.001.t:0 "Bienvenido a #GREEN Victoria Undead#!"
+ vicdead_events.001.d:0 "Este mod añade el apocalipsis zombi a Victoria 3"
+ vicdead_events.001.f:0 "Pulsa la primera opción para abrir el #YELLOW #B Diseñador de apocalipsis#!#!. Allí puedes activar o desactivar los zombis y ajustar otras opciones a tu estilo de juego.\n\nPulsa la segunda opción para evitar el apocalipsis en esta partida"
+ vicdead_events.001.a:0 "Abrir el Diseñador de apocalipsis"
+ vicdead_events.001.b:0 "El apocalipsis no saldrá en los periódicos"
+ vichead.hint.nozombiesstart:0 "Esta opción desactiva los zombis en esta partida"
+
+ vicdead_events.100.t:0 "Aparece una extraña infección..."
+
+ vicdead_events.101.t:0 "El que se quema con leche..."
+ vicdead_events.101.d:0 "Nos llegan informes de que anoche atacaron a una pareja de sepultureros... ¡el cadáver que estaban robando!"
+ vicdead_events.101.f:0 "              Uno de los ladrones de tumbas logró escapar, aunque antes vio cómo su compañero caía a la fosa con el monstruo. Pese a su oficio, el hombre se apresuró a denunciar el incidente a la policía.\n              La policía registró el cementerio, situado junto a la facultad de medicina de la universidad de [SCOPE.sState('zombie_start_scope').GetCityHubName], pero solo encontró un hoyo abierto y un ataúd vacío."
+ vicdead_events.101.a:0 "Esto es grave... ¡registrad los alrededores!"
+ vicdead_events.101.b:0 "¡Enviad refuerzos!"
+ vicdead_events.101.c:0 "Estas cosas no pasan aquí"
+ vicdead_events.101.e:0 "Mira las flores"
+
+ vichead.hint.continuesearch:0 "Nuestros #BLUE agentes de policía#! ampliarán la búsqueda a los barrios pobres de [SCOPE.sState('zombie_start_scope').GetCityHubName]."
+ vichead.hint.endsearch:0 "Ordenaremos a nuestros #BLUE agentes de policía#! que se retiren.\nEsto se salta la historia inicial."
+ vichead.hint.gtfo:0 "Con esta opción, el brote #GREEN zombi#! empezará en otro país al azar en vez de en el tuyo. El juego ha elegido al azar a [SCOPE.sCountry('volunteer_country').GetName] como nuevo objetivo."
+ vichead.hint.nozombies:0 "Esta opción detiene la cadena de eventos #GREEN zombi#! para que puedas seguir tu partida en paz."
+
+ # 1021 to 1052 added in 2025 update
+
+ vicdead_events.1021.t:0 "...siempre ve la vaca y llora"
+ vicdead_events.1021.d:0 "Nuestros agentes siguen buscando, y pronto se les acerca un pequeño grupo de vecinos de los barrios pobres que huyen."
+ vicdead_events.1021.f:0 "              «¡Un monstruo!», gritan, «¡se ha comido a la señora!»\n\n              Un agente consigue atrapar a uno al pasar. Todavía jadeando, el asustado vecino explica enseguida que ha visto a un hombre atacar a su vecina.\n              «La oí gritar y fui a ver qué pasaba. Había un hombre que no había visto nunca, la tenía bien agarrada y le mordía el hombro. No pude quitárselo de encima.»\n              «Llamé a mi hijo», continúa, «le dije que me trajera el hacha de cortar leña. Así que le clavé el hacha en el hombro a ese hombre… ¡y ni se inmutó!»\n\n\n                                     #I Ordenamos a nuestros agentes...#!"
+ vicdead_events.1021.a:0 "...que sigan la pista"
+ vicdead_events.1021.b:0 "...¡que detengan a este hombre por sembrar el pánico!"
+
+ vichead.hint.continuesearch.again:0 "Nuestros #BLUE agentes de policía#! tranquilizarán al hombre y le pedirán más información sobre el monstruo."
+ vichead.hint.arresthim:0 "Si este hombre sigue suelto, ¡quién sabe qué pánico sembrará! Nuestros #BLUE agentes de policía#! intentarán detenerlo."
+
+ vicdead_events.1031.t:0 "Lo que gruñe en la noche"
+ vicdead_events.1031.d:0 "Nuestros agentes siguen buscando. Dos de ellos doblan una esquina hacia un callejón oscuro y encuentran a un hombre encorvado que camina tambaleándose..."
+ vicdead_events.1031.f:0 "              Cuesta verlo a la tenue luz de las farolas, pero los agentes distinguen el brillo de la sangre que le gotea de la boca abierta... ¡Debe de ser el monstruo!\n              Sin dudarlo, el monstruo empieza a arrastrarse deprisa hacia ellos. «¡Alto ahí!», gritan nuestros hombres, pero no sirve de nada.\n\n\n                                     #I Nuestros agentes deciden...#!"
+ vicdead_events.1031.a:0 "...¡sacar sus revólveres de servicio!"
+ vicdead_events.1031.b:0 "...¡sacar sus porras!"
+ vicdead_events.1031.c:0 "...¡buscar una salida!"
+
+ vichead.hint.shoot:0 "Nuestros #BLUE agentes de policía#! intentarán dispararle al #GREEN zombi#! con sus revólveres. Está oscuro y esos revólveres no son muy fiables... ¡quizá acertarían más si le lanzaran las pistolas al monstruo!"
+ vichead.hint.beat:0 "Nuestros #BLUE agentes de policía#! intentarán reducir al #GREEN zombi#! a golpes... aunque para eso tendrán que acercarse..."
+ vichead.hint.run:0 "Nuestros #BLUE agentes de policía#! saldrán por donde entraron y pondrán pies en polvorosa."
+
+ vicdead_events.1041.t:0 "El tiroteo del callejón"
+ vicdead_events.1041.d:0 "Nuestros agentes desenfundan y disparan al centro del cuerpo del zombi..."
+ vicdead_events.1041.f:0 "                                  #ITALIC #GOLD ¡BANG! ¡BANG! ¡BANG!#!#!\n              ...¡pero no se detiene y sigue acercándose a los agentes! Los hombres retroceden, pero oyen un gruñido a sus espaldas.\n              Al darse la vuelta ven a otro hombre ensangrentado, con un hacha clavada en el hombro derecho, que avanza tambaleándose hacia ellos: ¡están rodeados!\n\n\n                                     #I Nuestros agentes deciden...#!"
+ vicdead_events.1041.b:0 "...¡saltar un muro hacia un patio contiguo!"
+
+ vichead.hint.beat.again:0 "Nuestros #BLUE agentes de policía#! intentarán golpear a los #GREEN zombis#! con sus porras"
+ vichead.hint.climbwall:0 "Es un muro alto, pero nuestros #BLUE agentes de policía#! confían en poder trepar a tiempo. Si lo logran, estarán a salvo"
+
+ vicdead_events.1042.t:0 "La paliza del callejón"
+ vicdead_events.1042.d:0 "¡Nuestros agentes cargan contra el monstruo con las armas en la mano!"
+ vicdead_events.1042.f:0 "Le golpean en la cabeza y luego en los hombros... pero no sirve de nada. Los golpes rebotan en el monstruo como si fuera de piedra.\n              Impasible, el monstruo sigue avanzando e intenta agarrar a los hombres, que retroceden justo a tiempo.\n\n\n                                     #I Nuestros agentes deciden...#!"
+ vicdead_events.1042.a:0 "...¡intentar dispararle!"
+ vicdead_events.1042.b:0 "...¡correr por sus vidas!"
+
+ vicdead_events.1043.t:0 "¡Rápido, salgamos de aquí!"
+ vicdead_events.1043.d:0 "Nuestros agentes se dan la vuelta para huir..."
+ vicdead_events.1043.f:0 "Nuestros agentes deciden huir, pero se topan de frente con otro monstruo ensangrentado que se les había acercado por detrás. ¡Están rodeados!\n\n\n                                     #I Nuestros agentes deciden...#!"
+ vicdead_events.1043.c:0 "...¡saltar el muro hacia el patio contiguo!"
+
+ vicdead_events.1051.t:0 "Escalando el muro"
+ vicdead_events.1051.d:0 "Nuestros agentes saltan al muro y se impulsan hacia arriba para alejarse de los monstruos..."
+ vicdead_events.1051.f:0 "Uno de ellos pasa la pierna por encima sin esfuerzo y queda a horcajadas sobre el muro. El otro no tiene tanta suerte y apenas llega a la altura del hombro. Su compañero intenta subirlo, pero es demasiado tarde.\n              Los monstruos agarran con fuerza al hombre que forcejea y lo derriban; el otro agente casi se cae al aferrarse a la ropa de su compañero. El policía caído aterriza de espaldas, sin aliento... y los monstruos empiezan a agacharse sobre él...\n\n\n                                     #I El policía decide...#!"
+ vicdead_events.1051.a:0 "...¡bajar de un salto y ayudar al agente caído!"
+ vicdead_events.1051.b:0 "...¡huir y buscar ayuda!"
+
+ vichead.hint.jumpdown:0 "El #BLUE agente de policía#! intentará salvar a su compañero caído"
+ vichead.hint.flee:0 "El #blue agente de policía#! saltará al patio y volverá corriendo a la comisaría... dejando a su compañero #red a merced de los zombis#!"
+
+ vicdead_events.1052.t:0 "Un salvador desde lo alto"
+ vicdead_events.1052.d:0 "Nuestro agente salta desde el muro..."
+ vicdead_events.1052.f:0 "Sobreponiéndose al golpe de la caída, corre hacia el agente caído, que grita mientras los zombis le hincan los dientes. El salvador intenta quitárselos de encima, pero no sirve de nada: la fuerza de un solo hombre no puede con la determinación de los zombis.\n              Los gritos del agente caído cesan, y los zombis se vuelven hacia el otro agente...\n\n\n                                     #I El policía decide...#!"
+ vicdead_events.1052.a:0 "...¡salir de ahí!"
+ vichead.hint.flee2:0 "El #blue agente de policía#! volverá corriendo a la comisaría."
+
+ ########
+
+ vicdead_events.106.t:0 "De vuelta en la comisaría"
+ vicdead_events.106.d:0 "En la comisaría todos parecen estar de los nervios..."
+ vicdead_events.106.f:0 "Ha llegado a la comisaría la noticia de que se han producido varios ataques más... al parecer, una infección se extiende por los barrios pobres de [SCOPE.sState('zombie_start_scope').GetCityHubName] y llega ya a los barrios de clase media. Está claro que sofocarla exigirá un gran esfuerzo..."
+ vicdead_events.106.a:0 "Iniciar las labores de contención"
+
+ vicdead_events.201.t:0 "Evacuaciones del gobierno"
+ vicdead_events.201.d:0 "La infección se extiende rápidamente por nuestra capital, [SCOPE.sState('zombie_outbreak_state').GetCityHubName]"
+ vicdead_events.201.f:0 "Los zombis llegarán pronto a las oficinas públicas de la ciudad. Si las toman, será imposible gobernar el país."
+ vicdead_events.201.a:0 "¡Evacuad al gobierno de inmediato!"
+ vicdead_events.201.b:0 "Debemos dirigir la respuesta desde el epicentro"
+
+ vicdead_events.203.t:0 "¡Infierno urbano!"
+ vicdead_events.203.d:0 "Nuestros bombardeos de artillería han provocado un gran incendio en los barrios pobres de [SCOPE.sState('zombie_bombardment_state_target').GetCityHubName]"
+ vicdead_events.203.f:0 "Los materiales baratos de las viviendas de los barrios pobres no han resistido nuestros proyectiles de alto explosivo. Además, las explosiones provocaron uno o varios incendios que, en medio del caos, se han propagado sin control. Infectados y supervivientes caen por igual víctimas de las llamas..."
+ vicdead_events.203.a:0 "¡No podemos arriesgarnos a enviar a los bomberos!"
+
+ vicdead_events.204.t:0 "Barricadas"
+ vicdead_events.204.d:0 "Los civiles de [SCOPE.sState('zombie_state').GetCityHubName] han levantado grandes barricadas que ayudan a frenar la propagación de la infección"
+ vicdead_events.204.f:0 "Los civiles se han dado cuenta de que los infectados no son capaces de rodear obstáculos, y han cortado calles enteras con barricadas"
+ vicdead_events.204.a:0 "Esto debe de ser algo bueno."
+ barricades_tt:0 "Las barricadas ayudarán temporalmente aportando algunos puntos de #green contención positiva#!"
+
+ vicdead_events.205.t:0 "La turba se acerca... ¡al hospital!"
+ vicdead_events.205.d:0 "Para frenar la propagación de la infección, una turba armada de civiles ha asaltado el hospital principal de [SCOPE.sState('zombie_state').GetCityHubName], arrollando al personal médico y asesinando a los pacientes que se recuperaban allí"
+ vicdead_events.205.f:0 "«Y la turba fue de habitación en habitación, y todos los que yacían en una cama murieron, desde los que dormían en coma hasta los que se recuperaban de huesos rotos sin infección alguna; ni siquiera se salvaron las embarazadas. Y tras la matanza prendieron fuego al edificio; nunca hubo semejante masacre en toda la tierra de [SCOPE.sCountry('zombie_state_country').GetNameNoFormatting]...»"
+ vicdead_events.205.a:0 "¡Ordenad a la policía que intervenga de inmediato!"
+ vicdead_events.205.b:0 "Esto tiene cierta utilidad..."
+ zombie_vigilante_not_endorsed_tt:0 "Nuestros #BLUE agentes de policía#! reprimirán a los grupos de justicieros antes de que asalten otro hospital"
+ zombie_vigilante_endorsed_tt:0 "Los grupos de justicieros seguirán sembrando el caos, vaciando hospitales e incluso buscando enfermos por los barrios... esto aportará algunos puntos de #green contención positiva#!"
+
+ vicdead_events.206.t:0 "Trenes a [SCOPE.sState('zombie_state').GetCityHubName]"
+ vicdead_events.206.d:0 "El ferrocarril ayuda a evacuar [SCOPE.sState('zombie_state').GetCityHubName], pero las autoridades advierten de que por eso la infección puede propagarse rápidamente"
+ vicdead_events.206.f:0 "Los pasajeros se amontonan en los vagones y se les lleva a campamentos fuera de la ciudad... pero si un pasajero infectado se transforma a bordo, ¡quién sabe cuánto daño causará cuando el tren se detenga!"
+ vicdead_events.206.a:0 "¡Hay que impedir que salgan trenes de [SCOPE.sState('zombie_state').GetCityHubName]!"
+ vicdead_events.206.b:0 "¡Los trenes son demasiado útiles para suspenderlos!"
+ zombie_trains_stopped_tt:0 "Se suspenderán todos los trenes que salgan de [SCOPE.sState('zombie_state').GetCityHubName], lo que ralentizará la evacuación"
+ zombie_trains_kept_tt:0 "Los trenes seguirán circulando. Los refugiados podrán escapar, a riesgo de propagar la infección. Esto restará algunos puntos de #red contención#!"
+
+ # events - ongoing infection
+
+ vicdead_spread_events.101.t:0 "Un polizón peligroso"
+ vicdead_spread_events.101.d:0 "Una infección mortal se ha extendido en uno de nuestros socios comerciales. Por desgracia, un comerciante la ha traído a [SCOPE.sState('zombies_arrival_scope').GetPortHubName]..."
+ vicdead_spread_events.101.f:0 "El pobre comerciante, que al principio no tenía síntomas, se volvió violento al poco de llegar a nuestro país y atacó a varios estibadores. La gente huye en masa de la zona del puerto."
+ vicdead_spread_events.101.a:0 "¡Debemos actuar rápido para contenerla!"
+
+ vicdead_spread_events.103.t:0 "Un visitante peligroso"
+ vicdead_spread_events.103.d:0 "Una infección mortal se ha extendido en uno de nuestros vecinos. Por desgracia, los refugiados que huyen la han llevado a un pueblo fronterizo de [SCOPE.sState('zombies_arrival_scope').GetName]..."
+ vicdead_spread_events.103.f:0 "El pobre refugiado, que al principio no tenía síntomas, tuvo primero fiebre y después se volvió violento y atacó a cualquiera que intentara sujetarlo. Los atacados corrieron la misma suerte que este paciente cero"
+ vicdead_spread_events.103.a:0 "¡Debemos actuar rápido para contenerla!"
+
+ vicdead_spread_events.401.t:0 "El fin está cerca"
+ vicdead_spread_events.401.d:0 "Sin sustento suficiente para mantener a tantos zombis, muchos de ellos están muriendo..."
+ vicdead_spread_events.401.f:0 "Durante años la infección ha asolado nuestro otrora gran país, pero parece que el fin está cerca.\n\n#YELLOW #B Consejo:#!#!\nYa no aparecerán nuevas infecciones zombis en nuestro país. Los zombis que queden irán muriendo, aunque puede tardar unos meses. Pasa el ratón sobre el icono de la condición de cosecha para ver cuándo terminará cada infección"
+ vicdead_spread_events.401.a:0 "Por fin... un respiro"
+ the_end_again:0 "El apocalipsis zombi terminará pronto"
+
+ vicdead_spread_events.201.t:0 "¡Control desbordado!"
+ vicdead_spread_events.201.d:0 "¡Los infectados han desbordado nuestros controles militares en [SCOPE.sState('zombie_overrun_military_state').GetCityHubName]!"
+ vicdead_spread_events.201.f:0 "Nuestros soldados lucharon con uñas y dientes para defender sus posiciones, pero no sirvió de nada: cientos, si no miles, de infectados se les echaron encima. No había esperanza; los soldados sucumbieron rápidamente a la infección"
+ vicdead_spread_events.201.a:0 "¡Maldita sea!"
+ vicdead_spread_events.201.a_tt:0 "A partir de ahora, nuestros [GetStaticModifier('zombie_military_checkpoints_modifier').GetName] pueden ser desbordados por los infectados. No se podrán restablecer [GetStaticModifier('zombie_military_checkpoints_modifier').GetName] en los estados afectados."
+
+ vicdead_spread_events.203.t:0 "¡Hospital de emergencia desbordado!"
+ vicdead_spread_events.203.d:0 "¡Los infectados han tomado el principal hospital de emergencia de [SCOPE.sState('zombie_overrun_health_state').GetCityHubName]!"
+ vicdead_spread_events.203.f:0 "Nuestras enfermeras se atrincheraron dentro del edificio para impedir que entraran los infectados. Pero las barricadas de una puerta cedieron y una avalancha de monstruos irrumpió dentro: pacientes y personal quedaron atrapados... y se desató una masacre sangrienta."
+ vicdead_spread_events.203.a:0 "¡Pobre gente!"
+ vicdead_spread_events.203.a_tt:0 "A partir de ahora, nuestros [GetStaticModifier('zombie_health_checkpoints_modifier').GetName] pueden ser desbordados por los infectados. No se podrán restablecer [GetStaticModifier('zombie_health_checkpoints_modifier').GetName] en los estados afectados."

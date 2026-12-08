@@ -1,0 +1,300 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+# modifier durations: 4x months = *_modifier_time -> days (those values are days)
+zombie_end_early = {
+	is_shown = {
+#		has_variable = zombie_outbreak_var
+#		NOT = { has_variable = zombie_ended_var }
+		any_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}		
+		is_player = yes		
+	}
+
+	possible = {
+	#	has_variable = zombie_outbreak_var
+	#	NOT = { has_variable = zombie_ended_var }
+		any_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}
+		is_player = yes	
+	}
+	
+	when_taken = {
+		custom_tooltip = {
+			text = zombie_end_early_tt
+			set_global_variable = end_zombies_early_var
+			every_country = { set_variable = zombie_ended_var }
+			every_country = {
+				limit = {
+					has_variable = zombie_outbreak_var
+					}
+				remove_variable = zombie_outbreak_var
+				}
+			every_state = {
+#				limit = {
+#					state_region = {
+#						OR = {
+#							has_harvest_condition = zombie_outbreak_small
+#							has_harvest_condition = zombie_outbreak_big
+#							has_harvest_condition = zombie_sheep_outbreak
+#							}
+#						}
+#					}
+				if = {
+					limit = {
+						 state_region = { has_harvest_condition = zombie_outbreak_small }
+						}
+					state_region = { finish_harvest_condition = zombie_outbreak_small }
+					}
+				if = {
+					limit = {
+						state_region = { has_harvest_condition = zombie_outbreak_big }
+						}
+					state_region = { finish_harvest_condition = zombie_outbreak_big }
+					}
+				if = {
+					limit = {
+						state_region = { has_harvest_condition = zombie_sheep_outbreak }
+						}
+					state_region = { finish_harvest_condition = zombie_sheep_outbreak }
+					}
+				}
+			}
+		}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+zombie_close_ports_decision = {
+	is_shown = {
+		any_country = { has_variable = zombie_outbreak_var }
+		any_scope_state = {
+			has_building = building_port
+			NOT = { has_modifier = zombie_ports_closed_modifier }
+		}
+	}
+
+	possible = {
+		NOT = { has_variable = zombie_ended_var }
+		any_scope_state = {
+			has_building = building_port
+			NOT = { has_modifier = zombie_ports_closed_modifier }
+		}
+	}
+	
+	when_taken = {
+		custom_tooltip = {
+			text = zombie_close_port_modifier_tt
+			if = {
+				limit = {
+					NOT = { has_modifier = zombie_ports_closed_country_modifier }
+					}
+			add_modifier = {
+				name = zombie_ports_closed_country_modifier
+				days = normal_modifier_time
+				}
+			}				
+			every_scope_state = {
+				limit = {
+					has_building = building_port
+					}
+			add_modifier = {
+				name = zombie_ports_closed_modifier
+				days = normal_modifier_time
+				}
+			}
+		}
+		custom_tooltip = {
+			text = zombie_close_port_timer_explain_tt
+			set_variable = {
+				name = port_timer_var
+				days = 28
+				}
+			}
+		custom_tooltip = zombie_close_port_hint_tt
+		}
+
+	ai_chance = {
+		value = 1
+		if = {
+			limit = { root = c:MAD } # plague inc reference
+			add = 1000
+		}		
+	}
+}
+zombie_open_ports_decision = {
+	is_shown = {
+		any_scope_state = {
+			has_modifier = zombie_ports_closed_modifier
+		}	
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_port_closed_timer_tt
+			NOT = { has_variable = port_timer_var }
+			}
+		}
+	
+	when_taken = {
+		custom_tooltip = {
+			text = zombie_open_port_tt	
+			every_scope_state = {
+				limit = {
+					has_building = building_port
+					has_modifier = zombie_ports_closed_modifier
+					}
+			remove_modifier = zombie_ports_closed_modifier
+			}
+			if = {
+				limit = {
+					has_modifier = zombie_ports_closed_country_modifier
+				}
+			remove_modifier = zombie_ports_closed_country_modifier
+			}			
+		}
+	}
+
+	ai_chance = {
+		value = 1	
+	}
+}
+
+zombie_close_ports_decision_subjects = {
+	is_shown = {
+		any_country = { has_variable = zombie_outbreak_var }
+		any_country = {
+			is_player = no
+			is_subject_of = root
+			any_scope_state = {
+				has_building = building_port
+				NOT = { has_modifier = zombie_ports_closed_modifier }
+				}
+			}
+		}
+
+	possible = {
+		NOT = { has_variable = zombie_ended_var }
+		any_country = {
+			is_player = no
+			is_subject_of = root
+			any_scope_state = {
+				has_building = building_port
+				NOT = { has_modifier = zombie_ports_closed_modifier }
+				}
+			}
+		}
+	
+	when_taken = {
+		custom_tooltip = {
+			text = zombie_close_port_modifier_subject_tt
+			every_country = {
+				limit = {
+					is_player = no
+					is_subject_of = root
+					any_scope_state = {
+						has_building = building_port
+						NOT = { has_modifier = zombie_ports_closed_modifier }
+						}
+					}
+				every_scope_state = {
+					limit = {
+						has_building = building_port
+						}
+				add_modifier = {
+					name = zombie_ports_closed_modifier
+					days = normal_modifier_time
+					}
+				}					
+			if = {
+				limit = {
+					NOT = { has_modifier = zombie_ports_closed_country_modifier }
+					}
+			add_modifier = {
+				name = zombie_ports_closed_country_modifier
+				days = normal_modifier_time
+					}
+				}				
+			}
+		}
+		custom_tooltip = {
+			text = zombie_close_port_timer_explain_tt
+			set_variable = {
+				name = port_timer_subjects_var
+				days = 28
+				}
+			}
+			every_country = {
+				limit = {
+					is_player = no
+					is_subject_of = root
+					any_scope_state = {
+						has_building = building_port
+						NOT = { has_modifier = zombie_ports_closed_modifier }
+						}
+					}
+				add_liberty_desire = 15
+			}
+		}
+
+	ai_chance = {
+		value = 5	
+	}
+}
+zombie_open_ports_decision_subjects = {
+	is_shown = {
+		any_country = {
+			is_player = no
+			is_subject_of = root
+			any_scope_state = {
+				has_building = building_port
+				has_modifier = zombie_ports_closed_modifier
+			}
+		}	
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_port_closed_timer_tt
+			NOT = { has_variable = port_timer_subjects_var }
+			}
+		any_country = {
+			is_player = no
+			is_subject_of = root
+			any_scope_state = {
+				has_building = building_port
+				has_modifier = zombie_ports_closed_modifier
+			}
+		}
+	}
+	
+	when_taken = {
+		custom_tooltip = {
+			text = zombie_open_port_subjects_tt
+			every_country = {
+				limit = {
+					is_player = no
+					is_subject_of = root
+					}
+				every_scope_state = {
+					limit = {
+						has_modifier = zombie_ports_closed_modifier
+						}
+					remove_modifier = zombie_ports_closed_modifier
+					}
+				if = {
+					limit = {
+						has_modifier = zombie_ports_closed_country_modifier
+						}
+					remove_modifier = zombie_ports_closed_country_modifier
+						}
+					}					
+				}							
+			}
+
+	ai_chance = {
+		value = 1	
+	}
+}

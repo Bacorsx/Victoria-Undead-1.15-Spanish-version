@@ -1,0 +1,31 @@
+--- original/common/on_actions/zombie_code_on_actions.txt
++++ fixed/common/on_actions/zombie_code_on_actions.txt
+@@ -1,25 +1,3 @@
+-# Root = country
+-# scope:area = harvest condition area
+-# scope:state = affected state with the highest intensity
+-# scope:duration = duration of the harvest condition in days
+-# scope:num_states = the number of affected states in the country
+-# scope:intensity = the highest intensity of the affected states
+-on_harvest_condition_started_in_country = {
+-	effect = {
+-		if = {
+-			limit = {
+-				AND = {
+-					scope:intensity > 3
+-					scope:intensity <= 10
+-				}
+-			}
+-			post_notification = harvest_condition_started_in_country_important
+-		}
+-		if = {
+-			limit = {
+-				scope:intensity <= 3
+-			}
+-			post_notification = harvest_condition_started_in_country
+-		}
+-	}
+-}
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
++# Intentionally empty: 1.15 already defines on_harvest_condition_started_in_country
++# (notifications and earthquakes). Zombie outbreaks use the standard notification.

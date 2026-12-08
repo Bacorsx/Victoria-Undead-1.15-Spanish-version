@@ -1,0 +1,499 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+# 1.15: removed laws replaced with the triggers in vufix_compat_triggers.txt
+zombie_evacuation_button = {
+	name = "zombie_evacuation_button"
+	desc = "zombie_evacuation_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_evacuation_tt
+			NOT = { has_variable = zombie_evacuation_tt }
+			}
+		custom_tooltip = {
+			text = zombie_quarantine_tt
+			NOT = { has_variable = zombie_quarantine_tt }
+			}			
+		}
+		
+
+	effect = {
+		set_variable = zombie_evacuation_tt
+		scope:zombie_outbreak_state = {
+			add_modifier = {
+				name = zombie_evacuation_sender_modifier
+				months = 6
+				}
+			random_neighbouring_state = {
+				add_modifier = {
+					name = zombie_evacuation_receiver_modifier
+					months = 6
+				} 
+			}
+		}
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+
+zombie_quarantine_button = {
+	name = "zombie_quarantine_button"
+	desc = "zombie_quarantine_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_evacuation_tt
+			NOT = { has_variable = zombie_evacuation_tt }
+			}
+		custom_tooltip = {
+			text = zombie_quarantine_tt
+			NOT = { has_variable = zombie_quarantine_tt }
+			}			
+		}
+		
+	effect = {
+		set_variable = zombie_quarantine_tt
+		scope:zombie_outbreak_state = {
+			add_modifier = {
+				name = zombie_quarantine_modifier
+				months = 6
+				}
+		}
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+
+zombie_shell_he_button = {
+	name = "zombie_shell_he_button"
+	desc = "zombie_shell_he_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_bombardment_tt
+			NOT = { has_variable = zombie_bombardment_tt }
+			}		
+		}
+
+	effect = {
+		set_variable = { name = zombie_bombardment_tt days = 7 }
+		scope:zombie_outbreak_state = {
+			state_region = {
+#				add_devastation = 5 # test
+				}
+			add_modifier = {
+				name = zombie_bombardment_he_ongoing_modifier
+				weeks = 1
+				}
+			if = {
+				limit = {
+					NOT = { has_modifier = zombie_bombarded_town_modifier
+					}
+				}
+			add_modifier = {
+				name = zombie_bombarded_town_modifier
+				months = 6
+					}
+				}				
+			}
+		}
+	ai_chance = {
+		value = 100
+	}	
+}
+zombie_shell_gas_button = {
+	name = "zombie_shell_gas_button"
+	desc = "zombie_shell_gas_button_desc"
+
+	visible = { has_technology_researched = chemical_warfare }
+
+	possible = {
+		has_technology_researched = chemical_warfare
+		custom_tooltip = {
+			text = zombie_bombardment_tt
+			NOT = { has_variable = zombie_bombardment_tt }
+			}		
+		}
+
+	effect = {
+		set_variable = { name = zombie_bombardment_tt days = 7 }
+		scope:zombie_outbreak_state = {
+			state_region = {
+#				add_devastation = 5 # test
+				}		
+			add_modifier = {
+				name = zombie_bombardment_gas_ongoing_modifier
+				weeks = 1
+				}
+			if = {
+				limit = {
+					NOT = { has_modifier = zombie_bombarded_town_modifier
+					}
+				}
+			add_modifier = {
+				name = zombie_bombarded_town_modifier
+				months = 6
+				}
+			}
+		}
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+zombie_law_change_button = {
+	name = "zombie_law_change_button"
+	desc = "zombie_law_change_button_desc"
+
+	visible = { 
+		OR = {
+			vu_has_no_police = yes
+			vu_has_no_health_system = yes
+			}
+		}
+
+	possible = {
+		OR = {
+			vu_has_no_police = yes
+			vu_has_no_health_system = yes
+			}
+		}		
+		
+
+	effect = {
+		add_loyalists = {
+			value = very_large_radicals
+			}
+		if = {
+			limit = {
+				vu_has_no_police = yes
+				}
+			activate_law = law_type:law_dedicated_police
+			}
+		if = {
+			limit = {
+				has_technology_researched = pharmaceuticals
+				vu_has_no_health_system = yes
+				}
+			activate_law = law_type:law_public_health_insurance
+			}
+		else_if = {
+			limit = {
+				vu_has_no_health_system = yes
+				}
+			activate_law = law_type:law_charitable_health_system
+		}
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+zombie_quick_institution_button = {
+	name = "zombie_quick_institution_button"
+	desc = "zombie_quick_institution_button_desc"
+
+	visible = { always = yes }
+
+	possible = {
+		NOT = { has_modifier = zombie_quick_institutions_modifier }
+		}		
+		
+
+	effect = {
+		add_modifier = {
+			name = zombie_quick_institutions_modifier
+			days = 120
+			}
+		}
+	ai_chance = {
+		value = 100
+	}	
+}
+zombie_military_checkpoints_button = {
+	name = "zombie_military_checkpoints_button"
+	desc = "zombie_military_checkpoints_button_desc"
+
+	visible = {		
+		any_scope_state = {
+			NOT = { has_modifier = zombie_military_checkpoints_modifier }
+			NOT = { has_modifier = zombie_military_checkpoints_overrun_modifier }
+			is_incorporated = yes
+			}
+		}
+
+	possible = {
+		always = yes # 1.15: peasant levies no longer exist
+		any_scope_state = {
+			NOT = { has_modifier = zombie_military_checkpoints_modifier }
+			NOT = { has_modifier = zombie_military_checkpoints_overrun_modifier }
+			is_incorporated = yes
+			}
+		}
+		
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_modifier = national_military_checkpoints_modifier }
+				}
+			add_modifier = {
+					name = national_military_checkpoints_modifier
+					months = 6
+				}
+			}
+		custom_tooltip = {
+			text = zombie_military_checkpoints_modifier_explain_tt
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = zombie_military_checkpoints_modifier }
+					NOT = { has_modifier = zombie_military_checkpoints_overrun_modifier }
+					is_incorporated = yes
+					}
+				add_modifier = {
+					name = zombie_military_checkpoints_modifier
+					months = 6
+				}
+			}
+		}
+		custom_tooltip = {
+			text = zombie_military_checkpoints_timer_explain_tt
+			set_variable = {
+				name = military_checkpoints_timer_var
+				days = 28
+				}
+		}		
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+zombie_military_checkpoints_off_button = {
+	name = "zombie_military_checkpoints_off_button"
+	desc = "zombie_military_checkpoints_off_button_desc"
+
+	visible = {	
+		has_modifier = national_military_checkpoints_modifier	
+		}
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_military_checkpoints_button_off_timer_tt
+			NOT = { has_variable = military_checkpoints_timer_var }
+			}		
+		has_modifier = national_military_checkpoints_modifier	
+		}
+		
+	effect = {
+		remove_modifier = national_military_checkpoints_modifier
+		custom_tooltip = {
+			text = zombie_military_checkpoints_modifier_off_explain_tt
+			every_scope_state = {
+				limit = {
+					has_modifier = zombie_military_checkpoints_modifier
+					}
+				remove_modifier = zombie_military_checkpoints_modifier
+				}
+			}
+		}
+	ai_chance = {
+		value = 1
+	}	
+}
+
+zombie_health_checkpoints_button = {
+	name = "zombie_health_checkpoints_button"
+	desc = "zombie_health_checkpoints_button_desc"
+
+	visible = {		
+		any_scope_state = {
+			NOT = { has_modifier = zombie_health_checkpoints_modifier }
+			NOT = { has_modifier = zombie_health_checkpoints_overrun_modifier }
+			is_incorporated = yes
+			}
+		}
+
+	possible = {
+		NOT = { vu_has_no_health_system = yes }
+		any_scope_state = {
+			NOT = { has_modifier = zombie_health_checkpoints_modifier }
+			NOT = { has_modifier = zombie_health_checkpoints_overrun_modifier }				
+			is_incorporated = yes
+			}
+		}
+		
+	effect = {
+		if = {
+			limit = {
+				not = { has_modifier = national_health_checkpoints_modifier }
+				}
+			add_modifier = {
+				name = national_health_checkpoints_modifier
+				months = 6
+			}
+		}
+		custom_tooltip = {
+			text = zombie_health_checkpoints_modifier_explain_tt
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = zombie_health_checkpoints_modifier }
+					NOT = { has_modifier = zombie_health_checkpoints_overrun_modifier }						
+					is_incorporated = yes
+					}
+				add_modifier = {
+					name = zombie_health_checkpoints_modifier
+					months = 6
+				}
+			}
+		}
+		custom_tooltip = {
+			text = zombie_health_checkpoints_timer_explain_tt
+			set_variable = {
+				name = health_checkpoints_timer_var
+				days = 28
+			}
+		}		
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+zombie_health_checkpoints_off_button = {
+	name = "zombie_health_checkpoints_off_button"
+	desc = "zombie_health_checkpoints_off_button_desc"
+
+	visible = {	
+		has_modifier = national_health_checkpoints_modifier	
+		}
+
+	possible = {
+		custom_tooltip = {
+			text = zombie_health_checkpoints_button_off_timer_tt
+			NOT = { has_variable = health_checkpoints_timer_var }
+			}	
+		has_modifier = national_health_checkpoints_modifier	
+		}
+		
+	effect = {
+		remove_modifier = national_health_checkpoints_modifier
+		custom_tooltip = {
+			text = zombie_health_checkpoints_modifier_off_explain_tt
+			every_scope_state = {
+				limit = {
+					has_modifier = zombie_health_checkpoints_modifier
+					}
+				remove_modifier = zombie_health_checkpoints_modifier
+				}
+			}
+		}
+	ai_chance = {
+		value = 1
+	}	
+}
+zombie_cremations_button = {
+	name = "zombie_cremations_button"
+	desc = "zombie_cremations_button_desc"
+
+	visible = {	
+		has_global_variable = zombies_type_traditional
+		any_scope_state = {
+			NOT = { has_modifier = zombie_cremations_modifier }
+			is_incorporated = yes
+			}
+		}
+
+	possible = {
+		any_scope_state = {
+			NOT = { has_modifier = zombie_cremations_modifier }			
+			is_incorporated = yes
+			}
+		}
+		
+	effect = {
+		custom_tooltip = {
+			text = zombie_cremations_button_explain_tt
+			every_scope_state = {
+				limit = {
+					NOT = { has_modifier = zombie_cremations_modifier }					
+					is_incorporated = yes
+					}
+				add_modifier = {
+					name = zombie_cremations_modifier
+					years = 1
+				}
+			}
+		}		
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+
+zombie_change_to_colonisation_button = {
+	name = "zombie_change_to_colonisation_button"
+	desc = "zombie_change_to_colonisation_button_desc"
+
+	visible = {	
+		NOT = { has_variable = zombie_changing_colonisation_law }
+		NOT = { has_variable = zombie_changed_colonisation_law }
+		vu_has_no_colonization_law = yes
+		}
+
+	possible = {
+		vu_has_no_colonization_law = yes
+		}
+		
+	effect = {
+		custom_tooltip = {
+			text = zombie_colonisation_button_explain_tt
+			set_variable = zombie_changing_colonisation_law
+		}		
+	}
+	ai_chance = {
+		value = 100
+	}	
+}
+
+#zombie_cages_button = {
+#	name = "zombie_cages_button"
+#	desc = "zombie_cages_button_desc"
+#
+#	visible = {	
+#		has_global_variable = zombies_type_traditional
+#		any_scope_state = {
+#			NOT = { has_modifier = zombie_cages_modifier }
+#			is_incorporated = yes
+#			}
+#		}
+#
+#	possible = {
+#		any_scope_state = {
+#			NOT = { has_modifier = zombie_cremations_modifier }			
+#			is_incorporated = yes
+#			}
+#		}
+#		
+#	effect = {
+#		custom_tooltip = {
+#			text = zombie_cremations_button_explain_tt
+#			every_scope_state = {
+#				limit = {
+#					NOT = { has_modifier = zombie_cages_modifier }					
+#					is_incorporated = yes
+#					}
+#				add_modifier = {
+#					name = zombie_cages_modifier
+#					years = 1
+#				}
+#			}
+#		}		
+#	}
+#	ai_chance = {
+#		value = 100
+#	}	
+#}

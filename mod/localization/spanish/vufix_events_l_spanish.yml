@@ -1,0 +1,13 @@
+﻿l_spanish:
+
+ # Victoria Undead - 1.15 Fix: textos nuevos
+
+ vufix_zombie_modifiers_cleared_tt:0 "Se eliminarán de nuestros estados y de nuestro país todos los modificadores zombis que queden"
+
+ vufix_events.1.t:0 "Extrañas noticias del extranjero"
+ vufix_events.1.d:0 "Nuestros cónsules informan de una enfermedad misteriosa en [SCOPE.sState('vufix_origin_state').GetName], en [SCOPE.sCountry('vufix_origin_country').GetName]. Dicen que los enfermos se vuelven violentos y atacan a cualquiera que tengan cerca."
+ vufix_events.1.f:0 "Los informes son confusos y contradictorios. Unos hablan de una fiebre nueva; otros, de muertos que caminan por las calles. Sea lo que sea, las autoridades locales no logran contenerlo, y los buques mercantes siguen zarpando de sus puertos."
+ vufix_events.1.a:0 "Seguiremos la situación de cerca."
+ vufix_events.1.a_tt:0 "Si la infección se extiende, la decisión #BOLD Imponer una cuarentena estricta#! puede cerrar nuestros puertos."
+ vufix_events.1.b:0 "Enviar médicos para ayudar."
+ vufix_events.1.b_tt:0 "Nuestros médicos ayudarán a [SCOPE.sCountry('vufix_origin_country').GetName] a combatir el brote."

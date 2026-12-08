@@ -1,0 +1,484 @@
+--- original/common/journal_entries/undead_zombie_je.txt
++++ fixed/common/journal_entries/undead_zombie_je.txt
+@@ -1,39 +1,54 @@
++# Victoria Undead - 1.15 Fix
++# Replaces the original mod's file with the same name. Changes from the original:
++#  - complete/on_complete, fail/on_fail and timeout/on_timeout -> outcome blocks (1.15 journal system)
++#  - should_be_pinned_by_default -> should_be_pinned_by_default_uninvolved_or_context
++#  - je:<key> scope links -> scope:journal_entry
++# The author's logic (conditions, effects, events and buttons) is unchanged.
++
+ je_zombies = {
+ 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+-	#icon = "gfx/interface/icons/military_icons/skull.dds"
+-	
++
+ 	scripted_button = zombie_military_checkpoints_button
+ 	scripted_button = zombie_military_checkpoints_off_button
+ 	scripted_button = zombie_health_checkpoints_button
+-	scripted_button = zombie_health_checkpoints_off_button	
+-	scripted_button = zombie_cremations_button	
+-	
++	scripted_button = zombie_health_checkpoints_off_button
++	scripted_button = zombie_cremations_button
++
+ 	modifiers_while_active = {
+ 		zombie_ongoing_outbreak_modifier
+ 	}
+-	
++
+ 	group = je_group_undead
+-	
++
+ 	possible = {
+ 		has_variable = zombie_outbreak_var
+-		}
+-	
++	}
++
+ 	immediate = {
+-		}
+-	complete = {
+-		custom_tooltip = {
+-			
+-			text = je_zombies_end_tt
+-			OR = {
+-				NOT = { has_variable = zombie_outbreak_var }
+-				has_global_variable = end_zombies_early_var
+-				}
+-			}
+-		}
+-	
+-	on_complete = {
+-		add_journal_entry = { type = je_zombie_rebuild }
+-		custom_tooltip = je_zombies_end_result_tt
+-		}
++	}
++
++	outcome = {
++		header = je_standard_completion_header
++		effect_header = je_standard_on_completion_header
++		color = "gold_positive"
++		conclusion_desc = je_standard_completion_conclusion_desc
++		trigger = {
++			custom_tooltip = {
++				text = je_zombies_end_tt
++				OR = {
++					NOT = { has_variable = zombie_outbreak_var }
++					has_global_variable = end_zombies_early_var
++				}
++			}
++		}
++		effect = {
++			add_journal_entry = { type = je_zombie_rebuild }
++			custom_tooltip = je_zombies_end_result_tt
++			# Fix: remove every remaining zombie modifier from our states and country
++			custom_tooltip = vufix_zombie_modifiers_cleared_tt
++			hidden_effect = { vufix_clear_zombie_modifiers = yes }
++		}
++	}
++
+ 	on_weekly_pulse = {
+ 		random_events = {
+@@ -42,5 +57,5 @@
+ 			10 = vicdead_spread_events.0021 # traditional horde forms
+ 			100 = vicdead_spread_events.0012 # modern zombies spread
+-			25 = vicdead_spread_events.0022 # modern horde forms			
++			25 = vicdead_spread_events.0022 # modern horde forms
+ 			10 = vicdead_spread_events.102 # port overrun
+ 			60 = vicdead_spread_events.201 # military checkpoint overrun - first event
+@@ -60,13 +75,10 @@
+ 		}
+ 	}
+-	
++
+ 	weight = 100
+-	should_be_pinned_by_default = yes
++	should_be_pinned_by_default_uninvolved_or_context = yes
+ 	can_revolution_inherit = yes
+ 	transferable = yes
+-	
+ }
+-
+-
+ 
+ je_contain_outbreak = {
+@@ -76,5 +88,5 @@
+ 
+ 	scripted_progress_bar = zombie_outbreak_progress_bar
+-	
++
+ 	scripted_button = zombie_evacuation_button
+ 	scripted_button = zombie_quarantine_button
+@@ -82,5 +94,5 @@
+ 	scripted_button = zombie_shell_gas_button
+ 	scripted_button = zombie_law_change_button
+-	scripted_button = zombie_quick_institution_button 
++	scripted_button = zombie_quick_institution_button
+ 
+ 	immediate = {
+@@ -89,65 +101,78 @@
+ 			limit = {
+ 				has_modifier = zombie_started_modifier
+-				}
++			}
+ 			save_scope_as = zombie_outbreak_state
+ 		}
+ 	}
+ 
+-	complete = {
+-		custom_tooltip = {
+-			text = je_contain_outbreak_timer
+-			OR = {
+-				var:zombie_outbreak_timer_var = 15
+-				has_global_variable = end_zombies_early_var
+-				}
+-			}
+-		}
+-	on_complete = {
+-		hidden_effect = {
+-		scope:zombie_outbreak_state = {
+-			remove_modifier = zombie_started_modifier
+-			}
+-		}
+-	}
+-	fail = {	
+-		custom_tooltip = {
+-			text = je_contain_outbreak_fail
+-			je:je_contain_outbreak = { 
+-				"scripted_bar_progress(zombie_outbreak_progress_bar)" = 0
+-				}
+-			}
+-		}
+-
+-	on_fail = {
+-		set_variable = zombie_outbreak_var
+-		if = {
+-			limit = {
+-				NOT = { has_global_variable = zombies_long }
+-				}				
+-		trigger_event = { id = vicdead_spread_events.401 days = { 730 1095 } }	
+-		}
+-		if = {
+-			limit = {
+-				has_global_variable = zombies_long
+-				}				
+-		trigger_event = { id = vicdead_spread_events.401 days = { 1460 1825 } }	
+-		}		
+-		post_notification = zombie_containment_failed_merchant	
+-		every_scope_state = {
+-			limit = {
+-				has_modifier = zombie_started_modifier
+-				}
+-			state_region = {
+-				start_harvest_condition = zombie_outbreak_small 
+-#				add_devastation = 25 # test
++	# Success: the bar stays above 90 for 15 weeks
++	outcome = {
++		header = je_standard_completion_header
++		effect_header = je_standard_on_completion_header
++		color = "gold_positive"
++		conclusion_desc = je_standard_completion_conclusion_desc
++		trigger = {
++			custom_tooltip = {
++				text = je_contain_outbreak_timer
++				OR = {
++					var:zombie_outbreak_timer_var = 15
++					has_global_variable = end_zombies_early_var
++				}
++			}
++		}
++		effect = {
++			hidden_effect = {
++				scope:zombie_outbreak_state ?= {
++					remove_modifier = zombie_started_modifier
++				}
++			}
++		}
++	}
++
++	# Failure: the bar reaches 0 and the outbreak spreads
++	outcome = {
++		header = je_standard_failure_header
++		effect_header = je_standard_on_failure_header
++		color = "blue_negative"
++		conclusion_desc = je_standard_failure_conclusion_desc
++		trigger = {
++			custom_tooltip = {
++				text = je_contain_outbreak_fail
++				scope:journal_entry = {
++					"scripted_bar_progress(zombie_outbreak_progress_bar)" = 0
++				}
++			}
++		}
++		effect = {
++			set_variable = zombie_outbreak_var
++			if = {
++				limit = {
++					NOT = { has_global_variable = zombies_long }
++				}
++				trigger_event = { id = vicdead_spread_events.401 days = { 730 1095 } }
++			}
++			if = {
++				limit = {
++					has_global_variable = zombies_long
++				}
++				trigger_event = { id = vicdead_spread_events.401 days = { 1460 1825 } }
++			}
++			post_notification = zombie_containment_failed_merchant
++			every_scope_state = {
++				limit = {
++					has_modifier = zombie_started_modifier
++				}
++				state_region = {
++					start_harvest_condition = zombie_outbreak_small
+ 				}
+ 			}
+ 			add_journal_entry = { type = je_zombies }
+-		}	
++		}
++	}
+ 
+ 	on_weekly_pulse = {
+ 		random_events = {
+ 			100 = 0
+-            75 = vicdead_events.201
++			75 = vicdead_events.201
+ 			75 = vicdead_events.202
+ 			25 = vicdead_events.203
+@@ -155,11 +180,10 @@
+ 			15 = vicdead_events.205 # hospital slaughters
+ 			15 = vicdead_events.206 # train evacuation
+-         }
+-		effect = {
+-#			scope:zombie_outbreak_state = { state_region = { add_devastation = 5 }} # test
+-			if = {
+-				limit = {
+-					je:je_contain_outbreak = { 
+-						"scripted_bar_progress(zombie_outbreak_progress_bar)" >90
++		}
++		effect = {
++			if = {
++				limit = {
++					scope:journal_entry = {
++						"scripted_bar_progress(zombie_outbreak_progress_bar)" > 90
+ 					}
+ 				}
+@@ -172,9 +196,6 @@
+ 	}
+ 
+-	on_monthly_pulse = {
+-		}
+-
+ 	weight = 100
+-	should_be_pinned_by_default = yes
++	should_be_pinned_by_default_uninvolved_or_context = yes
+ 	can_revolution_inherit = yes
+ 	transferable = yes
+@@ -187,5 +208,5 @@
+ 
+ 	scripted_progress_bar = zombie_outbreak_progress_bar
+-	
++
+ 	scripted_button = zombie_evacuation_button
+ 	scripted_button = zombie_quarantine_button
+@@ -193,6 +214,6 @@
+ 	scripted_button = zombie_shell_gas_button
+ 	scripted_button = zombie_law_change_button
+-	scripted_button = zombie_quick_institution_button 
+-	
++	scripted_button = zombie_quick_institution_button
++
+ 	immediate = {
+ 		set_variable = { name = zombie_outbreak_timer_var value = 0 }
+@@ -200,65 +221,81 @@
+ 			limit = {
+ 				has_modifier = zombie_started_modifier
+-				}
++			}
+ 			save_scope_as = zombie_outbreak_state
+ 		}
+ 	}
+-	complete = {
+-		custom_tooltip = {
+-			text = je_contain_outbreak_timer
+-			OR = {
+-				var:zombie_outbreak_timer_var = 15
+-				has_global_variable = end_zombies_early_var
+-				}
+-			}
+-		}
+-	on_complete = {
+-		remove_variable = first_containment
+-		hidden_effect = {
+-		scope:zombie_outbreak_state = {
+-			remove_modifier = zombie_started_modifier
+-			}
+-		}
+-	}
+-	fail = {
+-		custom_tooltip = {
+-			text = je_contain_outbreak_fail
+-			je:je_contain_outbreak_merchant = { 
+-				"scripted_bar_progress(zombie_outbreak_progress_bar)" = 0
+-				}
+-			}
+-		}
+-	on_fail = {
+-		set_variable = zombie_outbreak_var
+-		if = {
+-			limit = {
+-				NOT = { has_global_variable = zombies_long }
+-				}				
+-		trigger_event = { id = vicdead_spread_events.401 days = { 730 1095 } }	
+-		}
+-		if = {
+-			limit = {
+-				has_global_variable = zombies_long
+-				}				
+-		trigger_event = { id = vicdead_spread_events.401 days = { 1460 1825 } }	
+-		}	
+-		every_scope_state = {
+-			limit = {
+-				has_modifier = zombie_started_modifier
+-				}
+-			state_region = {
+-				start_harvest_condition = zombie_outbreak_small 
+-#				add_devastation = 25 # test
++
++	outcome = {
++		header = je_standard_completion_header
++		effect_header = je_standard_on_completion_header
++		color = "gold_positive"
++		conclusion_desc = je_standard_completion_conclusion_desc
++		trigger = {
++			custom_tooltip = {
++				text = je_contain_outbreak_timer
++				OR = {
++					var:zombie_outbreak_timer_var = 15
++					has_global_variable = end_zombies_early_var
++				}
++			}
++		}
++		effect = {
++			if = {
++				limit = { has_variable = first_containment }
++				remove_variable = first_containment
++			}
++			hidden_effect = {
++				scope:zombie_outbreak_state ?= {
++					remove_modifier = zombie_started_modifier
++				}
++			}
++		}
++	}
++
++	outcome = {
++		header = je_standard_failure_header
++		effect_header = je_standard_on_failure_header
++		color = "blue_negative"
++		conclusion_desc = je_standard_failure_conclusion_desc
++		trigger = {
++			custom_tooltip = {
++				text = je_contain_outbreak_fail
++				scope:journal_entry = {
++					"scripted_bar_progress(zombie_outbreak_progress_bar)" = 0
++				}
++			}
++		}
++		effect = {
++			set_variable = zombie_outbreak_var
++			if = {
++				limit = {
++					NOT = { has_global_variable = zombies_long }
++				}
++				trigger_event = { id = vicdead_spread_events.401 days = { 730 1095 } }
++			}
++			if = {
++				limit = {
++					has_global_variable = zombies_long
++				}
++				trigger_event = { id = vicdead_spread_events.401 days = { 1460 1825 } }
++			}
++			every_scope_state = {
++				limit = {
++					has_modifier = zombie_started_modifier
++				}
++				state_region = {
++					start_harvest_condition = zombie_outbreak_small
+ 				}
+ 			}
+ 			add_journal_entry = { type = je_zombies }
+ 		}
++	}
++
+ 	on_weekly_pulse = {
+ 		effect = {
+-#			scope:zombie_outbreak_state = { state_region = { add_devastation = 3 }} # test
+-			if = {
+-				limit = {
+-					je:je_contain_outbreak_merchant = { 
+-						"scripted_bar_progress(zombie_outbreak_progress_bar)" >90
++			if = {
++				limit = {
++					scope:journal_entry = {
++						"scripted_bar_progress(zombie_outbreak_progress_bar)" > 90
+ 					}
+ 				}
+@@ -272,34 +309,41 @@
+ 
+ 	weight = 100
+-	should_be_pinned_by_default = yes
++	should_be_pinned_by_default_uninvolved_or_context = yes
+ 	can_revolution_inherit = yes
+ 	transferable = yes
+ }
++
+ je_zombie_rebuild = {
+ 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+-	#icon = "gfx/interface/icons/military_icons/skull.dds"
+-	
++
+ 	scripted_button = zombie_change_to_colonisation_button
+-	
++
+ 	modifiers_while_active = {
+ 		zombie_rebuild_modifier
+ 	}
+-	
++
+ 	on_weekly_pulse = {
+ 		random_events = {
+-				100 = 0
+-                5 = vicdead_events.301
+-            }
+-		}
+-	
++			100 = 0
++			5 = vicdead_events.301
++		}
++	}
++
+ 	group = je_group_undead
+-	
++
+ 	weight = 100
+-	should_be_pinned_by_default = yes
++	should_be_pinned_by_default_uninvolved_or_context = yes
+ 	can_revolution_inherit = yes
+ 	transferable = yes
+-	
++
++	# 30 years of reconstruction
+ 	timeout = 10958
+-	on_timeout = {
+-	}	
+-}+	outcome = {
++		header = JOURNAL_ENTRY_TIMEOUT
++		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
++		flags = { timeout }
++		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
++		effect = {
++		}
++	}
++}

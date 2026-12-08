@@ -1,0 +1,42 @@
+--- original/events/vicdead_spread.txt
++++ fixed/events/vicdead_spread.txt
+@@ -1,2 +1,4 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
++# modifier durations: 5x months = *_modifier_time -> days (those values are days)
+ namespace = vicdead_spread_events
+ 
+@@ -306,5 +308,5 @@
+ 			add_modifier = { 
+ 				name = zombie_port_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				}			
+ 			state_region = {
+@@ -452,5 +454,5 @@
+ 			add_modifier = { 
+ 				name = zombie_military_checkpoints_overrun_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				is_decaying = yes
+ 			}
+@@ -486,5 +488,5 @@
+ 			add_modifier = { 
+ 				name = zombie_military_checkpoints_overrun_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				is_decaying = yes
+ 			}				
+@@ -546,5 +548,5 @@
+ 			add_modifier = { 
+ 				name = zombie_health_checkpoints_overrun_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				is_decaying = yes
+ 			}
+@@ -581,5 +583,5 @@
+ 			add_modifier = { 
+ 				name = zombie_health_checkpoints_overrun_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				is_decaying = yes
+ 			}				

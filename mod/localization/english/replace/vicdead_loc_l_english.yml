@@ -1,0 +1,495 @@
+﻿l_english:
+
+ # harvest conditions
+ 
+ zombie_outbreak_small: "Zombies"
+ zombie_outbreak_small_desc: "The living dead have been spotted in this area, causing hysteria"
+ 
+ zombie_outbreak_big: "Zombie Hordes"
+ zombie_outbreak_big_desc: "An overwhelmingly strong mob of the undead have been spotted here"
+ 
+ # decisions
+ 
+ zombie_close_ports_decision:0 "Enforce a Strict Quarantine"
+ zombie_close_ports_decision_desc:0 "There's a risk that the infection could enter our country via foreign merchant or refugee vessel. Closing our ports will mitigate that risk, at the cost of our economy"
+ zombie_close_port_hint_tt:0 "#BOLD #YELLOW Player Hint:#!#!\nDeleting all port buildings will have the same effect as this decision, but rebuilding them later will be more expensive.\nThis option will stop the infection reaching us via our ports.\nThis option will not stop the infection spreading over land borders."
+ zombie_close_port_modifier_tt:0 "#RED -100% Throughput#! modifiers will be added to all port buildings in our country.\nA #RED -50% Port Throughput#! modifier will be added to our country."
+ zombie_close_port_timer_explain_tt:0 "You will be able to open the ports again after a 28 day cool down period."
+ 
+ zombie_open_ports_decision:0 "Lift the Quarantine"
+ zombie_open_ports_decision_desc:0 "Opening our ports will increase the risk of the infection entering our country, but our economy will appreciate it."
+ zombie_open_port_tt:0 "#BOLD #YELLOW Player Hint:#!#! \nThis option will remove #BOLD National Quarantine#! modifiers from all ports. The #BOLD Enforce a Strict Quarantine#! decision will immediately become available again if this decision is clicked."
+ zombie_port_closed_timer_tt:0 "Haven't ordered a quarantine recently"
+ 
+ zombie_close_ports_decision_subjects:0 "Enforce a Quarantine in our Subjects"
+ zombie_close_ports_decision_subjects_desc:0 "There's a risk that the infection could enter our subjects via foreign merchant or refugee vessel. Closing our subjects' ports will mitigate that risk, at the cost of our shared economy"
+ zombie_close_port_modifier_subject_tt:0 "#RED -100% Throughput#! modifiers will be added to all port buildings in our subjects.\nA #RED -50% Port Throughput#! modifier will be added to all our subjects."
+ zombie_close_port_timer_explain_tt:0 "You will be able to open the ports again after a 28 day cool down period."
+ 
+ zombie_open_ports_decision_subjects:0 "Lift our Subjects' Quarantines"
+ zombie_open_ports_decision_subjects_desc:0 "Opening our subjects' ports will increase the risk of the infection entering their countries, but their economy will appreciate it."
+ zombie_open_port_subjects_tt:0 "#BOLD #YELLOW Player Hint:#!#! \nThis option will remove #BOLD National Quarantine#! modifiers from all our subjects' ports. The #BOLD Enforce a Quarantine in our Subjects#! decision will immediately become available again if this decision is clicked."
+ zombie_port_closed_timer_tt:0 "Haven't ordered a quarantine recently"
+ 
+ 
+ zombie_start_early:0 "Start the apocalypse now"
+ zombie_start_early_desc:0 "This option will start the zombie apocalypse early.\nIf not selected, the apocalypse will start randomly on its own, using the game's chance-trigger mechanism for events sometime after 1845.\nNote that this decision will disappear after 1836 has ended."
+ zombie_start_early_tt:0 "A strange new infection will be discovered"
+
+ zombie_end_early:0 "End the apocalypse early"
+ zombie_end_early_desc:0 "This option will end the zombie apocalypse early.\nIf not selected, the apocalypse will run its course in-line with the option selected in the #B Apolcalypse Designer#! journal."
+ zombie_end_early_tt:0 "Every zombie harvest infection will be removed, and the Zombie Outbreak journal will dissapear for all countries"
+
+ # modifiers
+
+ zombie_started_modifier:0 "Zombies Sighted"
+ zombie_affected_modifier:0 "This state has been affected by zombies"
+ zombie_port_modifier:0 "Port overrun by Zombies"
+ zombie_ports_closed_modifier:0 "National Quarantine"
+ zombie_ports_closed_country_modifier:0 "Ports Quarantined"
+ 
+ zombie_evacuation_sender_modifier:0 "Evacuation orders"
+ zombie_evacuation_receiver_modifier:0 "Refugee camps"
+ zombie_bombarded_town_modifier:0 "Settlements damaged by bombardments"
+ zombie_bombardment_he_ongoing_modifier:0 "Ongoing bombardment: High explosive shells"
+ zombie_bombardment_gas_ongoing_modifier:0 "Ongoing bombardment: gas shells"
+ zombie_quarantine_modifier:0 "Settlements locked-down"
+ zombie_quick_institutions_modifier:0 "Increased emergency efforts"
+ 
+ zombie_govt_abandoned_state:0 "Empty public offices"
+ zombie_govt_abandoned_govt:0 "Emergency government evacuations"
+ zombie_govt_abandoned_govt2:0 "Government put at risk"
+ zombie_govt_overrun:0 "Zombies have overrun our capital"
+ 
+ zombie_betrayal:0 "Betrayed fellow politican"
+ 
+ zombie_bombardment_city_fire_modifier:0 "Urban inferno"
+ zombie_bombardment_slum_fire_modifier:0 "Slums destroyed"
+ zombie_barricades_modifier:0 "Barricaded Streets"
+ zombie_vigilantes_endorsed_modifier:0 "Mob slaughters"
+ zombie_vigilantes_not_endorsed_modifier:0 "Conflicts with vigilante mobs"
+ zombie_trains_kept_modifier:0 "Refugee trains"
+ zombie_trains_stopped_modifier:0 "Railways at a standstill"
+ 
+ zombie_colonisation_modifier:0 "Ravaged by zombies"
+ 
+ zombie_ongoing_outbreak_modifier:0 "National emergency"
+ zombie_military_checkpoints_modifier:0 "Military checkpoints"
+ national_military_checkpoints_modifier:0 "Military response to outbreak"
+ zombie_health_checkpoints_modifier:0 "Emergency hospitals"
+ national_health_checkpoints_modifier:0 "Health response to outbreak" 
+ zombie_military_checkpoints_overrun_modifier:0 "Military checkpoints overrun"
+ zombie_health_checkpoints_overrun_modifier:0 "Emergency hospitals overrun"
+ zombie_cremations_modifier:0 "Mass cremations"
+ #zombie_cages_modifier:0 "Iron cemetery cages"
+ 
+ zombie_rebuild_modifier:0 "Survivor rebuilding efforts"
+
+ # journal
+
+ je_contain_outbreak:0 "Contain the Outbreak!"
+ je_contain_outbreak_reason:0 "A series of attacks in [SCOPE.sState('zombie_outbreak_state').GetCityHubName] is causing grave concern.\n\nOur scientists believe that some form of disease is causing people to become incredibly agressive zombies. Whatever it is, they believe that it's transmitted by body fluid... which makes a zombie's bite highly dangerous. They warn that if not contained, the disease could spread across the city and into the wider [SCOPE.sState('zombie_outbreak_state').GetName] region.\n\n#BOLD #YELLOW Player Hint:#!#!\nIncreasing military wages, and the levels of both the police and health institutions, will provide #green positive containment#! points"
+ 
+ je_contain_outbreak_merchant:0 "Contain the Outbreak!"
+ je_contain_outbreak_merchant_reason:0 "A merchant vessel has brought the infection to [SCOPE.sState('zombie_outbreak_state').GetPortHubName]. The infection must be contained before it spreads throughout the region like wildfire.\n\n#BOLD #YELLOW Player Hint:#!#!\nIncreasing military wages, and the levels of both the police and health institutions, will provide #green positive containment#! points"
+ 
+ je_contain_outbreak_fail:0 "The containment has failed"
+ je_contain_outbreak_timer: "The zombie outbreak has been safely contained for #variable 15#! weeks"
+ 
+ zombie_evacuation_button:0 "Order an evacuation"
+ zombie_evacuation_button_desc:0 "We'll order a mass evacuation of the epicentre, and hopefully get our civilians away from the danger. This may put a strain on our welfare in the surrounding states...\n\n#BOLD #YELLOW Player Hint:#!#!\nThis will #GREEN increase#! containment by #GREEN 1#! point per week"
+ zombie_quarantine_button:0 "Order a quarantine"
+ zombie_quarantine_button_desc:0 "Order that [SCOPE.sState('zombie_outbreak_state').GetCityHubName] be placed under martial law until the zombies sucum to natural decay... though they may take our living civilians with them...\n\n#BOLD #YELLOW Player Hint:#!#!\nThis will #GREEN increase#! containment by #GREEN 1#! point per week"
+ zombie_shell_he_button:0 "Order an artillery bombardment"
+ zombie_shell_he_button_desc:0 "Our military will begin to bombard [SCOPE.sState('zombie_outbreak_state').GetCityHubName] with high explosive shells. Hopefully the strikes will kill-off the growing zombie populations within...\n\n#BOLD #YELLOW Player Hint:#!#!\nThis will #GREEN increase#! containment by #GREEN 2#! points per week"
+ zombie_shell_gas_button:0 "Order a gas attack"
+ zombie_shell_gas_button_desc:0 "Our scientists have observed that the zombies still utilise their lungs. We can take advantage of this by ordering our military to bombard [SCOPE.sState('zombie_outbreak_state').GetCityHubName] with gas shells, in the hope the zombies will suffocate...\n\n#BOLD #YELLOW Player Hint:#!#!\nThis will #GREEN increase#! containment by #GREEN 3#! points per week"
+ zombie_law_change_button:0 "Change a law under emergency"
+ zombie_law_change_button_desc:0 "We can convene our officials and pass a law to help our response to this crisis..."
+ zombie_quick_institution_button:0 "Speed up the emergency response"
+ zombie_quick_institution_button_desc:0 "We can increase the scale of our response by temporarily increasing our emergency services" 
+ 
+ zombie_evacuation_tt:0 "Haven't ordered an evacuation of [SCOPE.sState('zombie_outbreak_state').GetCityHubName]"
+ zombie_quarantine_tt:0 "Haven't ordered a quarantine of [SCOPE.sState('zombie_outbreak_state').GetCityHubName]"
+ zombie_bombardment_tt:0 "Haven't bombarded [SCOPE.sState('zombie_outbreak_state').GetCityHubName] in the past #variable week#!"
+ 
+ zombies_quarantine_tt:0 "quarantine"
+ zombies_evacuation_tt:0 "evacuation orders"
+ zombies_bombardment_he_tt:0 "our recent bombardments"
+ zombies_bombardment_gas_tt:0 "our recent gas attacks"
+ 
+ je_zombies:0 "Zombie outbreak!"
+ je_zombies_reason:0 "The containment of the zombies wasn't successful, and the disease is spreading like wildfire!\n\n#BOLD #YELLOW Player Hint:#!#! \nIf an affected state looses a significant amount of population, it risks becoming a [concept_unincorporated_state] or even its own [concept_decentralized_nation]"
+ je_zombies_end_tt:0 "The outbreak has begun to die-down"
+ je_zombies_end_result_tt:0 "No new zombie harvest conditions will spawn in our country"
+
+ zombie_military_checkpoints_button:0 "Establish military checkpoints"
+ zombie_military_checkpoints_button_desc:0 "Military checkpoints can be established to protect our fleeing civilians and to slow the spread of the infection. Though they may affect the flow of goods within our economy."
+ zombie_military_checkpoints_timer_explain_tt:0 "The military can be recalled after a 28-day cool down period."
+ zombie_military_checkpoints_modifier_explain_tt:0 "All [Concept('concept_incorporated_state', '$concept_incorporated_states$')] will get [GetStaticModifier('zombie_military_checkpoints_modifier').GetName], giving:\n[GetStaticModifier('zombie_military_checkpoints_modifier').GetDesc]"
+ 
+ zombie_military_checkpoints_off_button:0 "Recall the military"
+ zombie_military_checkpoints_off_button_desc:0 "Military checkpoints will be abandoned"
+ zombie_military_checkpoints_button_off_timer_tt:0 "Haven't ordered the military to establish checkpoints recently"
+ zombie_military_checkpoints_modifier_off_explain_tt:0 "All [GetStaticModifier('zombie_military_checkpoints_modifier').GetName] will be abandoned, removing the following effects:\n[GetStaticModifier('zombie_military_checkpoints_modifier').GetDesc]"
+ 
+ zombie_health_checkpoints_button:0 "Establish emergency hospitals"
+ zombie_health_checkpoints_button_desc:0 "Emergency hospitals will attempt to slow the infection, by treating the wounded"
+ zombie_health_checkpoints_timer_explain_tt:0 "Medical staff can be recalled after a 28-day cool down period."
+ zombie_health_checkpoints_modifier_explain_tt:0 "All [Concept('concept_incorporated_state', '$concept_incorporated_states$')] will get [GetStaticModifier('zombie_health_checkpoints_modifier').GetName], giving:\n[GetStaticModifier('zombie_health_checkpoints_modifier').GetDesc]"
+ 
+ zombie_health_checkpoints_off_button:0 "Recall the medical staff"
+ zombie_health_checkpoints_off_button_desc:0 "All emergency hospitals will be abandoned"
+ zombie_health_checkpoints_button_off_timer_tt:0 "Haven't ordered emergency hospitals to be established recently"
+ zombie_health_checkpoints_modifier_off_explain_tt:0 "All [GetStaticModifier('zombie_health_checkpoints_modifier').GetName] will be abandoned, removing the following effects:\n[GetStaticModifier('zombie_health_checkpoints_modifier').GetDesc]"
+ 
+ zombie_cremations_button:0 "Order bodies to be cremated"
+ zombie_cremations_button_desc:0 "We can reduce the likelihood that the dead will rise again if we burn their bodies"
+ zombie_cremations_button_explain_tt:0 "[GetStaticModifier('zombie_cremations_modifier').GetName] will be ordered in all [Concept('concept_incorporated_state', '$concept_incorporated_states$')], resulting in:\n[GetStaticModifier('zombie_cremations_modifier').GetDesc]"
+ 
+ zombie_change_to_colonisation_button:0 "Bolster support for the reconstruction"
+ zombie_change_to_colonisation_button_desc:0 "We can regroup our healthy population and try convince them of repopulating the wastelands again"
+ zombie_colonisation_button_explain_tt:0 "We will get a #BOLD 5% #!chance each week of having [GetLawType('law_frontier_colonization').GetName] enacted"
+  
+ #zombie_cages_button:0 "Order cages to be installed in cemeteries"
+ #zombie_cages_button_desc:0 "We can reduce the likelihood that the dead will rise again if we burn their bodies"
+ #zombie_cages__button_explain_tt:0 "[GetStaticModifier('zombie_cremations_modifier').GetName] will be ordered in all [Concept('concept_incorporated_state', '$concept_incorporated_states$')], resulting in:\n[GetStaticModifier('zombie_cremations_modifier').GetDesc]"
+ 
+ 
+ je_zombie_rebuild:0 "Reconstruction"
+ je_zombie_rebuild_reason:0 "It's over...\nThose of our population who survived the infection are hungry, traumatised, and scattered throughout the country.\n\nRebuilding our society will be difficult, but must be done"
+ 
+ # progress bars 
+  
+ zombie_outbreak_progress_bar_name:0 "Outbreak containment"
+ zombie_outbreak_progress_bar_desc1:0 "Healthy humans"
+ zombie_outbreak_progress_bar_desc2:0 "Zombies"
+  
+ zombies_high_military_wages_tt:0 "#bold high#! #GOLD Military Presence#!"
+ zombies_low_military_wages_tt:0 "#bold low#! #GOLD Military Presence#!"
+ 
+ zombies_high_police_tt:0 "#bold high#! #GOLD Police Presence#!"
+ zombies_low_police_tt:0 "#bold low#! #GOLD Police Presence#!"
+ 
+ zombies_high_health_tt:0 "#bold high#! #GOLD Health Response#!"
+ zombies_low_health_tt:0 "#bold low#! #GOLD Medical Response#!"
+ 
+ zombies_cross_borders_tt:0 "uncontrollable swarms of refugees and #RED #bold infected#!#! crossing into this state"
+ zombies_je_barricades_tt:0 "internal barricades within affected areas"
+ zombies_je_viligantes_tt:0 "Vigilante mobs murdering hospital patients"
+ zombies_je_trains_tt:0 "Trains spreading the infection"
+ 
+ zombies_traditional_bar_tt:0 "Slow moving zombies"
+ zombies_28days_bar_tt:0 "Fast moving zombies"
+ 
+ # events - outbreak
+ 
+ vicdead_events.001.t:0 "Welcome to #GREEN Victoria Undead#!"
+ vicdead_events.001.d:0 "This mod adds the zombie apocalypse to Victoria 3"
+ vicdead_events.001.f:0 "Click the top option to open the #YELLOW #B Apocalypse Designer#!#!. There, you can turn zombies on or off, and toggle other settings to suit your play style.\n\nClick the second option to prevent the apocalypse for this round"
+ vicdead_events.001.a:0 "Open the Apocalypse Designer"
+ vicdead_events.001.b:0 "The apocalypse will not be newsprinted"
+ vichead.hint.nozombiesstart:0 "This option will turn zombies off for this game"
+ 
+ vicdead_events.100.t:0 "A strange infection appears..."
+ 
+ vicdead_events.101.t:0 "Once bitten..."
+ vicdead_events.101.d:0 "We're hearing reports that a duo of grave diggers were attacked last night... by the corpse they were robbing!"
+ vicdead_events.101.f:0 "              One of the grave robbers managed to escape, but not before watching his comrade fall into the pit with the monster. Notwithstanding his occupation, The man was quick to report the incident to the police.\n              The police scoured the cemetery - which is located near the medical college at the [SCOPE.sState('zombie_start_scope').GetCityHubName] university - but they only found an open hole and an empty coffin."
+ vicdead_events.101.a:0 "This is serious... search the surrounding area!"
+ vicdead_events.101.b:0 "Send backup!"
+ # vicdead_events.101.b:0 "That's concerning... if it were true"
+ vicdead_events.101.c:0 "Things like this don't happen here"
+ vicdead_events.101.e:0 "Just look at the flowers"
+ 
+ vichead.hint.continuesearch:0 "Our #BLUE police officers#! will widen their search into the [SCOPE.sState('zombie_start_scope').GetCityHubName] slums."
+ vichead.hint.endsearch:0 "We'll tell our #BLUE police officers#! to stand down.\nThis will skip the starting story."
+ vichead.hint.gtfo:0 "This option will start the #GREEN Zombie#! outbreak in another random country instead of your own. The game has randomly chosen [SCOPE.sCountry('volunteer_country').GetName] as the new target."
+ vichead.hint.nozombies:0 "This option will stop the #GREEN Zombie#! event tree so you can continue your game in peace."
+ 
+ # 1021 to 1052 added in 2025 update
+ 
+ vicdead_events.1021.t:0 "...twice shy!"
+ vicdead_events.1021.d:0 "Our police officers continue the search - and are soon approached by a small group of fleeing slum-dwellers!"
+ vicdead_events.1021.f:0 "              "Monster!" they bawl out; "he ate the lady!"\n\n              An officer manages to catch one of them as they run past. Still puffing, the frightened captive quickly explains that he had seen a man attack his neighbour.\n              "I heard ‘er screamin’ and went to see what was the matter. Well there was a man I never seen before, he was holding ‘er tight and biting on her shoulder. I couldn't pull him off"\n              "I called over for my son" - he continues - "called him over to bring my woodcutting axe. So I stuck that axe in the shoulder of the man… he didn' even flinch!"\n\n\n                                     #I Order our officers to...#!"
+ vicdead_events.1021.a:0 "...follow the lead"
+ vicdead_events.1021.b:0 "...arrest this man for inciting public hysteria!"
+ 
+ vichead.hint.continuesearch.again:0 "Our #BLUE police officers#! will assure the man that he is safe, and ask him to provide more information about the monster."
+ vichead.hint.arresthim:0 "If this man is kept free, who knows what sort of panic he will spread! Our #BLUE police officers#! will attempt an arrest."
+
+ vicdead_events.1031.t:0 "Things that growl in the night"
+ vicdead_events.1031.d:0 "Our police officers continue the search - two of them turn a corner into a dark alley, where they discover a hunched-over man with a stumbling gait..."
+ vicdead_events.1031.f:0 "              The man is hard to see in the dim lamplight, but our officers can make out the glisten of blood which is dripping from the man's open mouth... This must be the monster!\n              Without hesitation the monster starts to hastily shuffle towards our officers – “stop right there!” our men shout, but it's no use.\n\n\n                                     #I Our officers decide to...#!"
+ vicdead_events.1031.a:0 "...reach for their service revolvers!"
+ vicdead_events.1031.b:0 "...reach for their batons!"
+ vicdead_events.1031.c:0 "...reach for an exit!"
+ 
+ vichead.hint.shoot:0 "Our #BLUE police officers#! will try and shoot the #GREEN zombie#! with their revolvers. It's dark and these revolvers aren't very reliable... the men may have a higher chance of hitting the zombie if they just threw the guns at the monster instead!"
+ vichead.hint.beat:0 "Our #BLUE police officers#! will try beat the #GREEN zombie#! into submission... though it does mean they will need to close the range to do it..."
+ vichead.hint.run:0 "Our #BLUE police officers#! will leave the way they came in, and hightail it out of there!"
+ 
+ vicdead_events.1041.t:0 "The alleyway shootout"
+ vicdead_events.1041.d:0 "Our police officers draw their guns and fire at the zombie's centre-of-mass..."
+ vicdead_events.1041.f:0 "                                  #ITALIC #GOLD BANG! BANG! BANG!#!#!\n              ...but it doesn't stop, and it continues to move closer the officers! The men back away - but hear a growl behind them.\n              Turning to look, they see that a another bloodied man -but with an axe sticking from his right shoulder- is stumbling toward them: they're surrounded!\n\n\n                                     #I Our officers decide to...#!"
+ # vicdead_events.1041.a:0 "...pull out their batons!"
+ vicdead_events.1041.b:0 "...climb over a wall into an adjoining courtyard!"
+ # vicdead_events.1041.c:0 "...use their last bullets on each other!"
+ 
+ vichead.hint.beat.again:0 "Our #BLUE police officers#! will try and beat the #GREEN zombies#! with their batons"
+ vichead.hint.climbwall:0 "It's tall wall, but our #BLUE police officers#! are confident they can scale it in time. They'll be safe if they do"
+ 
+ vicdead_events.1042.t:0 "The alleyway shakedown"
+ vicdead_events.1042.d:0 "Our officers charge at the monster with weapons drawn!"
+ vicdead_events.1042.f:0 "They hit at the thing's head and then its shoulders... but it's no use. The hits deflect off the monster as if it were made of stone.\n              Unphased, the monster continues to push forward and grabs at the men - but they back off just in time to be safe.\n\n\n                                     #I Our officers decide to...#!"
+ vicdead_events.1042.a:0 "...try shoot at the thing!"
+ vicdead_events.1042.b:0 "...run for their lives!"
+ 
+ vicdead_events.1043.t:0 "Quick, get out of here!"
+ vicdead_events.1043.d:0 "Our officers turn to run..."
+ vicdead_events.1043.f:0 "Our officers decide to flee the scene, but they turn right into another bloodied monster which had crept up behind them! They're surrounded!\n\n\n                                     #I Our officers decide to...#!"
+ # vicdead_events.1043.a:0 "...reach for their batons!"
+ # vicdead_events.1043.b:0 "...pull out their revolvers!"
+ vicdead_events.1043.c:0 "...climb over the wall into the adjoining courtyard!"
+ 
+ vicdead_events.1051.t:0 "Scaling the wall"
+ vicdead_events.1051.d:0 "Our officers jump at the wall and heave as they pull themselves up away from the monsters..."
+ vicdead_events.1051.f:0 "One of the men easily manages to throw his leg over and straddle the wall. But the other is not so lucky and struggles to even get shoulder-height with the top. The other officer tries to pull him up, but it's too late.\n              The monsters grab the struggling man with an intense grip and yank him down to the ground; the other officer almost falls as he clutches at his comrades clothes! The downed policeman lands on his back and is winded... and the monsters begin to crouch down to him...\n\n\n                                     #I The policeman decides to...#!"
+ vicdead_events.1051.a:0 "...jump down and help the fallen officer!"
+ vicdead_events.1051.b:0 "...flee and get help!"
+ 
+ vichead.hint.jumpdown:0 "The #BLUE police officer#! will try and save his fallen comrade"
+ vichead.hint.flee:0 "The #blue police officer#! will jump down into the courtyard and run back to the station... leaving his comrade to #red the mercy of the zombies#!"
+ 
+ vicdead_events.1052.t:0 "A saviour from above"
+ vicdead_events.1052.d:0 "Our officer jumps down from the wall..."
+ vicdead_events.1052.f:0 "Overcoming groundshock, he rushes towards the screaming fallen officer as the zombies bite into his skin. The saviour tries pull them off the screaming man, but it's no use - the zombies' determination cannot be overcome by a single man's strength.\n              The screaming from the fallen officer stops, and the zombies turn to look at the other officer...\n\n\n                                     #I The policeman decides to...#!"
+ vicdead_events.1052.a:0 "...get out of there!"
+ vichead.hint.flee2:0 "The #blue police officer#! will run back to the station."
+ 
+ ########
+ 
+ vicdead_events.106.t:0 "Back at the station"
+ vicdead_events.106.d:0 "Everyone back at the station seems on-edge..."
+ vicdead_events.106.f:0 "News has reached the station that several more attacks have taken place... apparently an infection is spreading throughout the [SCOPE.sState('zombie_start_scope').GetCityHubName] slums and into the middle-class suburbs. It's clear that putting this down will require a large amount of effort..."
+ vicdead_events.106.a:0 "Begin a containment effort"
+ 
+ vicdead_events.201.t:0 "Government evacuations"
+ vicdead_events.201.d:0 "The infection is rapidly spreading through our capital city, [SCOPE.sState('zombie_outbreak_state').GetCityHubName]"
+ vicdead_events.201.f:0 "Zombies will soon reach the public offices in the city. It will become impossible to administer the country if they are overrun."
+ vicdead_events.201.a:0 "Evacuate the government immediately!"
+ vicdead_events.201.b:0 "We need to lead the response from the epicentre"
+ 
+ vicdead_events.203.t:0 "Urban Inferno!"
+ vicdead_events.203.d:0 "Our artillery bombardments have sparked a large urban fire in the [SCOPE.sState('zombie_bombardment_state_target').GetCityHubName] slums"
+ vicdead_events.203.f:0 "The cheap building materials used in the construction of slum dwellings was no match for our high explosive shells. However, one or more fires were also sparked by the explosions, and during the chaos has been let to spread uncontrollably. Infected and survivor alike are now falling victim to the inferno..."
+ vicdead_events.203.a:0 "We can't risk sending a fire brigade!"
+ 
+ vicdead_events.204.t:0 "Barricaded"
+ vicdead_events.204.d:0 "Civilians within [SCOPE.sState('zombie_state').GetCityHubName] have erected large barricades which are helping to stop the spread of the infection"
+ vicdead_events.204.f:0 "The civilians have noticed that the infected aren't mentally capable of finding ways around objects, and have barricaded-off entire streets"
+ vicdead_events.204.a:0 "This must be a good thing."
+ barricades_tt:0 "Barricades will temporarily help by providing a small amount of #green positive containment#! points"
+ 
+ vicdead_events.205.t:0 "The Mob Approaches... the Hospital!"
+ vicdead_events.205.d:0 "In a bid to reduce the infection's spread, an armed mob of civilians have raided the main hospital in [SCOPE.sState('zombie_state').GetCityHubName], pushing past medical staff and murdering patients recovering there"
+ vicdead_events.205.f:0 ""And the mob went room-to-room, and all those who lay in a bed died, from those laying asleep in a coma, even those who were recovering from broken-bones with no infections; and nor the pregnant women were sparred. And after the slaughter the building was set alight; never has there been such a massacre in all the land of [SCOPE.sCountry('zombie_state_country').GetNameNoFormatting]...""
+ vicdead_events.205.a:0 "Order the police to intervene immediately!"
+ vicdead_events.205.b:0 "This has some use..."
+ zombie_vigilante_not_endorsed_tt:0 "Our #BLUE police officers#! will crack down on the vigilante groups before they can strike another hospital"
+ zombie_vigilante_endorsed_tt:0 "Vigilante groups will continue to wreak havoc. Culling hospitals and even hunting through the suburbs for the sick... this will provide a small amount of #green positive containment#! points"
+ 
+ vicdead_events.206.t:0 "Trains to [SCOPE.sState('zombie_state').GetCityHubName]"
+ vicdead_events.206.d:0 "The railway is aiding the evacuation of [SCOPE.sState('zombie_state').GetCityHubName], but officals warn that the infection can quickly spread because of it"
+ vicdead_events.206.f:0 "Passengers are being packed onto coaches and taken to camps out of the city... but if a passenger is infected and turns while on-board, who knows how much damage they will cause when the train stops!"
+ vicdead_events.206.a:0 "We must stop trains leaving [SCOPE.sState('zombie_state').GetCityHubName]!"
+ vicdead_events.206.b:0 "Trains are too useful to suspend!"
+ zombie_trains_stopped_tt:0 "All trains out of [SCOPE.sState('zombie_state').GetCityHubName] will be suspended, and slow the evacuation"
+ zombie_trains_kept_tt:0 "Train services will continue to run. Refugees will be able to escape, but at the risk of spreading the infection. This will provide a small amount of #red negative containment#! points"
+ 
+ 
+ # events - ongoing infection 
+ 
+ vicdead_spread_events.101.t:0 "A dangerous stowaway"
+ vicdead_spread_events.101.d:0 "A deadly infection has taken hold in one of our trade partners. Unfortunately a merchant has carried the infection to [SCOPE.sState('zombies_arrival_scope').GetPortHubName]..."
+ vicdead_spread_events.101.f:0 "The poor merchant - who was initally asymptiomatic - became insanely violent not long after arriving in our country, attacking several dock workers in the process. People are fleeing the port area in droves as they try to escape."
+ vicdead_spread_events.101.a:0 "We must act quickly to contain it!"
+ 
+ vicdead_spread_events.103.t:0 "A dangerous visitor"
+ vicdead_spread_events.103.d:0 "A deadly infection has taken hold in one of our neighbours. Unfortunately, fleeing refugees have spread it to a [SCOPE.sState('zombies_arrival_scope').GetName] border town..."
+ vicdead_spread_events.103.f:0 "The poor refugee - who was initally asymptiomatic - first developed a fever before becoming insanely violent, and attacked anyone who tried to restrain him. Those he attacked faced a similar fate to this patient zero"
+ vicdead_spread_events.103.a:0 "We must act quickly to contain it!"
+
+ vicdead_spread_events.401.t:0 "The end is nigh"
+ vicdead_spread_events.401.d:0 "Without proper sustanance to maintain the large population of zombies, many of them are dying off..."
+ vicdead_spread_events.401.f:0 "For years the infection has blighted our once-great country, but it seems that the end is nigh.\n\n#YELLOW #B Player hint:#!#!\nThe game will nolonger spawn new zombie infections in our country. Any remaining zombies will die off. Note, this may take a few months. Hover over the harvest condition icon to see when a zombie infection will end"
+ vicdead_spread_events.401.a:0 "Finally... some rest"
+ the_end_again:0 "The zombie apocalype will shortly end"
+ 
+ vicdead_spread_events.201.t:0 "Checkpoint overrun!"
+ vicdead_spread_events.201.d:0 "The infected have swarmed our military checkpoints in [SCOPE.sState('zombie_overrun_military_state').GetCityHubName]!"
+ vicdead_spread_events.201.f:0 "Our soldiers fought tooth-and-nail to defend the positions, but it was no use: hundreds -if not thousands- of infected swarmed them. It was hopeless; the soldiers quickly succumbed to the infection"
+ vicdead_spread_events.201.a:0 "Darn!"
+ vicdead_spread_events.201.a_tt:0 "From now on, our [GetStaticModifier('zombie_military_checkpoints_modifier').GetName] may be overrun by infected. [GetStaticModifier('zombie_military_checkpoints_modifier').GetName] will not be able to be reestablished in affected states."
+ 
+ vicdead_spread_events.203.t:0 "Emergency hospital overrun!"
+ vicdead_spread_events.203.d:0 "The primary emergency hospital in [SCOPE.sState('zombie_overrun_health_state').GetCityHubName] has been overrun by the infected!"
+ vicdead_spread_events.203.f:0 "Our nurses barricaded themselves inside the building as to try and block the infected from entering. However, the barricades in one doorway gave in, and a stream of monsters rushed to enter - patients and staff were trapped... and a bloodly massacre did ensue."
+ vicdead_spread_events.203.a:0 "Those poor people!"
+ vicdead_spread_events.203.a_tt:0 "From now on, our [GetStaticModifier('zombie_health_checkpoints_modifier').GetName] may be overrun by infected. [GetStaticModifier('zombie_health_checkpoints_modifier').GetName] will not be able to be reestablished in affected states."
+ 
+ vicdead_spread_events.205.t:0 "Surrounded!"
+ vicdead_spread_events.205.d:0 "A horde of zombies have surrounded the captial buildings in [SCOPE.sState('zombie_capital').GetCityHubName], trapping government officials inside!"
+ vicdead_spread_events.205.f:0 "The situation is dire: hundreds of infected wander around all sides of the building, trapping [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] and [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] inside.\n[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] chooses to...\n\n\n                                     #I Pick an option below:#!"
+ vicdead_spread_events.205.a:0 "...make a final stand!"
+ vicdead_spread_events.205.b:0 "...try to make a run for it!"
+ vicdead_spread_events.205.c:0 "...use [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] as bait!"
+ 
+ vichead.hint.betrayfriend:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] will push [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] out the front door as a distraction, and then try flee out the back."
+ vichead.hint.laststand:0 "The characters will assist guards to shoot the zombies as they approach, in the hope that they can be warded off."
+ vichead.hint.fleebuildings:0 "The characters abandon the building and flee into the surrounding city"
+ 
+ vichead.hint.getaway:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] escapes successfully"
+ vichead.hint.getaway.friend:0 "[SCOPE.sCharacter('unluggy_uce_friend').GetFullName] is killed"
+ vichead.hint.getaway.caught:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] is caught by zombies during the escape"
+ vichead.hint.shootout:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] is killed defending the buildings"
+ vichead.hint.shootout.won:0 "[SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] and their guards successfully fend off the zombie attackers. The buildings will be saved"
+ vichead.hint.buildingdestroyed:0 "The capital buildings will be overwhelmed"
+ 
+ 
+ vichead.hint.bothdie:0 "Both [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] and [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] are killed"
+ vichead.hint.rulediesfriendlives:0 "[SCOPE.sCharacter('unluggy_uce_friend').GetFirstName] survives, but [SCOPE.sCharacter('unluggy_uce_ruler').GetFirstName] dies"
+ vichead.hint.bothsurvive:0 "Both [SCOPE.sCharacter('unluggy_uce_ruler').GetFullName] and [SCOPE.sCharacter('unluggy_uce_friend').GetFullName] survive"
+ 
+ # notifications
+ 
+ zombie_lore_group:0 "Zombie story notifications"
+ zombie_spread_group:0 "Zombie spread notifications"
+ zombie_state_group:0 "Zombie state effects notifications"
+ 
+ notification_zombie_follows_name:0 "The search continues..."
+ notification_zombie_follows_desc:0 "The man explains where he last saw the monster. Our officers hurry in the direction of his quivering finger"
+ notification_zombie_follows_tooltip:0 "#header $notification_zombie_follows_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_follows_desc$"
+ 
+ notification_zombie_arrest_name:0 "This is absurdity manifest!"
+ notification_zombie_arrest_desc:0 "The man tries to flee as our police officers explain his rights to him. But he's no match for our officers, and they take him back to the station for holding"
+ notification_zombie_arrest_tooltip:0 "#header $notification_zombie_arrest_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_arrest_desc$"
+ 
+# notification_harvest_condition_started_in_country_zombie_name:0 "[SCOPE.sHCA('area').GetType.GetName] have been spotted in [SCOPE.sS('state').GetCountry.GetFlagTextIcon] [SCOPE.sS('state').GetName]"
+# notification_harvest_condition_started_in_country_zombie_desc:0 "Reports that [SCOPE.sHCA('area').GetType.GetName] have been seen in [SCOPE.sS('state').GetName] have reached the capital."
+# notification_harvest_condition_started_in_country_zombie_tooltip:0 "#header $notification_harvest_condition_started_in_country_desc_name$#!\n$notification_harvest_condition_started_in_country_desc_desc$"
+ 
+ notification_zombie_containment_failed_name:0 "The containment has failed!"
+ notification_zombie_containment_failed_desc:0 "Despite our best efforts, we have failed to contain the infection outbreak at [SCOPE.sState('zombie_outbreak_state').GetName]. The infection is now spreading at a dangerous scale."
+ notification_zombie_containment_failed_tooltip:0 "#header $notification_zombie_containment_failed_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_containment_failed_desc$"
+ 
+ notification_zombie_outbreak_name:0 "Reports of a diesease..."
+ notification_zombie_outbreak_desc:0 "We have received reports saying that a strange new diesease is rapidly spreading through [SCOPE.sState('zombie_outbreak_state').GetName]. An initial containment effort failed, and thousands of people are now dead or missing.\n It's likely that the infection will spread further..."
+ notification_zombie_outbreak_tooltip:0 "#header $notification_zombie_outbreak_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_outbreak_desc$"
+ 
+ notification_zombie_infection_started_in_other_country_name:0 "Strange stirrings abroad"
+ notification_zombie_infection_started_in_other_country_desc:0 "There has been word that a strange new diesease is rapidly spreading through [SCOPE.sState('zombie_start_scope').GetName]"
+ notification_zombie_infection_started_in_other_country_tooltip:0 "#header $notification_zombie_infection_started_in_other_country_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_infection_started_in_other_country_desc$"
+  
+ # notification_zombie_outbreak_merchant_name:0 "The infection has spread to [SCOPE.sCountry('new_zombie_country').GetName]"
+ # notification_zombie_outbreak_merchant_desc:0 "We have received reports which say that a strange new diesease is rapidly spreading through [SCOPE.sCountry('new_zombie_country').GetName], infecting thousands of people."
+ # notification_zombie_outbreak_merchant_tooltip:0 "#header $notification_zombie_outbreak_merchant_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_outbreak_merchant_desc$"
+ 
+ notification_zombie_outbreak_merchant_2_name:0 "The infection is spreading throughout the port of [SCOPE.sState('zombies_arrival_scope_2').GetPortHubName]"
+ notification_zombie_outbreak_merchant_2_desc:0 "Someone onboard a recently-arrived ship has unknowingly carried the infection to [SCOPE.sState('zombies_arrival_scope_2').GetPortHubName], [SCOPE.sState('zombies_arrival_scope_2').GetName]. The already-anxious residents were quickly overrun, and those who cannot escape have quickly perished to the monsters"
+ notification_zombie_outbreak_merchant_2_tooltip:0 "#header $notification_zombie_outbreak_merchant_2_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_outbreak_merchant_2_desc$"
+ 
+ notification_zombie_containment_failed_merchant_name:0 "The containment has failed!"
+ notification_zombie_containment_failed_merchant_desc:0 "Despite our best efforts, we have failed to contain the infection outbreak at [SCOPE.sState('zombie_outbreak_state').GetName]. The infection is now spreading at a dangerous scale."
+ notification_zombie_containment_failed_merchant_tooltip:0 "#header $notification_zombie_containment_failed_merchant_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_containment_failed_merchant_desc$"
+ 
+ notification_zombie_arrived_name:0 "The infection has spread to [SCOPE.sState('new_zombie_state_scope').GetName]!"
+ notification_zombie_arrived_desc:0 "The infection has spread to a new state, causing havoc and chaos"
+ notification_zombie_arrived_tooltip:0 "#header $notification_zombie_arrived_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_arrived_desc$"
+ 
+ #notification_zombie_arrived_name:0 "The infection has spread"
+ #notification_zombie_arrived_desc:0 "[SCOPE.sHCA('area').GetType.GetName] have been spotted in [SCOPE.sS('state').GetCountry.GetFlagTextIcon] [SCOPE.sS('state').GetName]"
+ #notification_zombie_arrived_tooltip:0 "#header $notification_zombie_arrived_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_arrived_desc$"
+ 
+ 
+ notification_zombie_overun_capital_name:0 "Our capital buildings have been overrun!"
+ notification_zombie_overun_capital_desc:0 "Packs of zombies have overrun the capital buildings in [SCOPE.sState('zombie_capital').GetCityHubName], killing some politicians in the process"
+ notification_zombie_overun_capital_tooltip:0 "#header $notification_zombie_overun_capital_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_overun_capital_desc$"
+ 
+ notification_zombie_state_lost_name:0 "We're losing control over [SCOPE.sState('zombies_unincorperated_state_scope').GetName]"
+ notification_zombie_state_lost_desc:0 "Contact to [SCOPE.sState('zombies_unincorperated_state_scope').GetName] is being lost amongst the chaos of the infection's spread\n\n[SCOPE.sState('zombies_unincorperated_state_scope').GetName] is now an [concept_unincorporated_state]"
+ notification_zombie_state_lost_tooltip:0 "#header $notification_zombie_state_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_state_lost_desc$"
+ 
+ notification_zombie_country_lost_name:0 "[SCOPE.sState('zombies_completely_lost_state_scope').GetName] has been completely overrun"
+ notification_zombie_country_lost_desc:0 "The infection has ravaged [SCOPE.sState('zombies_completely_lost_state_scope').GetName] so severely that we've lost any and all control of the area: if there are any survivors left... may [SCOPE.GetRootScope.GetCountry.GetCustom('GetDivinity')] help them\n\n[SCOPE.sState('zombies_completely_lost_state_scope').GetName] is now a [concept_decentralized_nation] where bands of survivors rule. It will need to be [Concept('concept_colony','$concept_colonized$')] again before we can exert any control over it"
+ notification_zombie_country_lost_tooltip:0 "#header $notification_zombie_country_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_country_lost_desc$"
+ 
+ notification_zombie_military_checkpoint_lost_name:0 "Military checkpoints in [SCOPE.sState('zombie_overrun_military_state').GetName] have been overrun"
+ notification_zombie_military_checkpoint_lost_desc:0 "Despite the best efforts of our soldiers, the military checkpoints in [SCOPE.sState('zombie_overrun_military_state').GetName] have been overrun by the infected."
+ notification_zombie_military_checkpoint_lost_tooltip:0 "#header $notification_zombie_military_checkpoint_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_military_checkpoint_lost_desc$"
+ 
+ notification_zombie_health_checkpoint_lost_name:0 "Emergency hospitals in [SCOPE.sState('zombie_overrun_health_state').GetName] have been overrun"
+ notification_zombie_health_checkpoint_lost_desc:0 "Despite the best efforts of our medical staff, the emergency hospitals in [SCOPE.sState('zombie_overrun_health_state').GetName] have been overrun by the infected."
+ notification_zombie_health_checkpoint_lost_tooltip:0 "#header $notification_zombie_health_checkpoint_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_health_checkpoint_lost_desc$"
+ 
+ notification_zombie_subject_lost_name:0 "[SCOPE.sCountry('subject_scope').GetName] has declared independance"
+ notification_zombie_subject_lost_desc:0 "[SCOPE.sCountry('subject_scope').GetName] has lost hope in our country's ability to govern them in the midst of the outbreak, and have had to take the governance role back from us."
+ notification_zombie_subject_lost_tooltip:0 "#header $notification_zombie_subject_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_subject_lost_desc$"
+ 
+ # laws
+ 
+ law_survivor_govern:0 "No formal governance"
+ law_survivor_govern_desc:0 "Small bands of people who have survived the zombie infection. With no formal governance, central authority is almost impossible to exercise."
+ 
+ law_survivor_power:0 "No formal governance"
+ law_survivor_power_desc:0 "Small bands of people who have survived the zombie infection. With no formal governance, central authority is almost impossible to exercise."
+ 
+ 
+ # misc
+ 
+ # ZMB:0 "Groups of survivors"
+ # ZMB_ADJ:0 "Local survivors"
+ gov_zombie_survivors:0 "Groups of survivors"
+ gov_zombie_survivors_desc:0 "Groups of survivors roam the landscape in this shell of a state"
+ 
+ gov_zombie_militia:0 "Survivor Militias"
+ gov_zombie_militia_desc:0 "Groups of violent survivors play war with each other"
+ 
+ gov_zombie_commune:0 "Survivor Communes"
+ gov_zombie_commune_desc:0 "Groups of survivors have banded together to wait-out the apocalypse"
+ 
+ RULER_TITLE_SURVIVOR:0 "Prominent Local Leader"
+ 
+ zombie_name:0 "$ADJECTIVE$ Survivors"
+ zombie_name_adj:0 "Survivor"
+ 
+ zombie_name_2:0 "$ADJECTIVE$ Militias"
+ zombie_name_2_adj:0 "Survivor"
+
+ # easter eggs
+ 
+ ## black sheep - NZ zombie movie
+ 
+ zombie_sheep_outbreak: "Zombie Sheep"
+ zombie_sheep_outbreak_desc: "Angry flocks of flesh-eating sheep have been spotted here"
+ 
+ vicdead_ee_events.001.t:0 "Advances in science!"
+ vicdead_ee_events.001.d:0 "In a ground-breaking experiment at the [SCOPE.sState('zombie_start_scope').GetCityHubName] agricultural college, scientists have successfully extended the lifespan of sheep!\n\nReportedly, they've done this by infecting the animals with a new diesease which prevents permanent death."
+ vicdead_ee_events.001.f:0 "Local farmers are excited, for it means that animals can be kept indefinitely. This will surely save them money in the long run!\n\nThe flock have been let out to roam in a paddock, as to observe their behaviour."
+ vicdead_ee_events.001.a:0 "We'll watch this with great interest!"
+ vicdead_ee_events.001.b:0 "Someone else should benefit from this!"
+ vicdead_ee_events.001.c:0 "Nothing interesting should ever happen..."
+ vichead.hint.watchsheep:0 "The scientists will continue to observe the sheep's behaviour at the college's research paddocks"
+ 
+ vicdead_ee_events.002.t:0 "Don't bite the farmers' hands which feed you!"
+ vicdead_ee_events.002.d:0 "The flock of infected sheep have escaped into the adjoining fields and are attacking local farmers!"
+ vicdead_ee_events.002.f:0 "The flock became increasingly stubborn, and eventually began to refuse the sheepdogs' orders. That same night the flock stampeeded the local farmstead, killing several of the farmhands sleeping there! The flock has now escaped into neighbouring fields, attacking other sheep as they go...\n\nBut something truely strange has happened... the dead farmers' bodies have gone missing from the town morgue!"
+ vicdead_ee_events.002.a:0 "This nonsense must be stopped!"
+ 
+ zombie_sheep_benefit_modifier:0 "Bringing sheep back from the dead"
+ 
+ notification_zombie_sheep_message_name:0 "Farms in [SCOPE.sState('new_zombie_sheep_scope').GetName] have been overrun!"
+ notification_zombie_sheep_message_desc:0 "Despite the best efforts of the farmers, many flocks of sheep in [SCOPE.sState('new_zombie_sheep_scope').GetName] have become infected"
+ notification_zombie_sheep_message_tooltip:0 "#header $notification_zombie_sheep_message_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_sheep_message_desc$"
+ 
+ je_group_undead:0 "Victoria Undead"

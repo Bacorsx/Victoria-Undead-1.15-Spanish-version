@@ -1,0 +1,75 @@
+--- original/common/scripted_buttons/zombie_buttons.txt
++++ fixed/common/scripted_buttons/zombie_buttons.txt
+@@ -1,2 +1,4 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
++# 1.15: removed laws replaced with the triggers in vufix_compat_triggers.txt
+ zombie_evacuation_button = {
+ 	name = "zombie_evacuation_button"
+@@ -153,6 +155,6 @@
+ 	visible = { 
+ 		OR = {
+-			has_law = law_type:law_no_police
+-			has_law = law_type:law_no_health_system
++			vu_has_no_police = yes
++			vu_has_no_health_system = yes
+ 			}
+ 		}
+@@ -160,6 +162,6 @@
+ 	possible = {
+ 		OR = {
+-			has_law = law_type:law_no_police
+-			has_law = law_type:law_no_health_system
++			vu_has_no_police = yes
++			vu_has_no_health_system = yes
+ 			}
+ 		}		
+@@ -172,5 +174,5 @@
+ 		if = {
+ 			limit = {
+-				has_law = law_type:law_no_police
++				vu_has_no_police = yes
+ 				}
+ 			activate_law = law_type:law_dedicated_police
+@@ -179,5 +181,5 @@
+ 			limit = {
+ 				has_technology_researched = pharmaceuticals
+-				has_law = law_type:law_no_health_system
++				vu_has_no_health_system = yes
+ 				}
+ 			activate_law = law_type:law_public_health_insurance
+@@ -185,5 +187,5 @@
+ 		else_if = {
+ 			limit = {
+-				has_law = law_type:law_no_health_system
++				vu_has_no_health_system = yes
+ 				}
+ 			activate_law = law_type:law_charitable_health_system
+@@ -228,5 +230,5 @@
+ 
+ 	possible = {
+-		NOT = { has_law = law_type:law_peasant_levies }
++		always = yes # 1.15: peasant levies no longer exist
+ 		any_scope_state = {
+ 			NOT = { has_modifier = zombie_military_checkpoints_modifier }
+@@ -318,5 +320,5 @@
+ 
+ 	possible = {
+-		NOT = { has_law = law_type:law_no_health_system }
++		NOT = { vu_has_no_health_system = yes }
+ 		any_scope_state = {
+ 			NOT = { has_modifier = zombie_health_checkpoints_modifier }
+@@ -440,9 +442,9 @@
+ 		NOT = { has_variable = zombie_changing_colonisation_law }
+ 		NOT = { has_variable = zombie_changed_colonisation_law }
+-		has_law = law_type:law_no_colonial_affairs
+-		}
+-
+-	possible = {
+-		has_law = law_type:law_no_colonial_affairs
++		vu_has_no_colonization_law = yes
++		}
++
++	possible = {
++		vu_has_no_colonization_law = yes
+ 		}
+ 		

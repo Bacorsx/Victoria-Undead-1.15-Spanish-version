@@ -1,0 +1,49 @@
+﻿namespace = vufix_events
+
+# Victoria Undead - 1.15 Fix: new event (community suggestion)
+# "Add some events for where the zombie apocalypse surfaces when it first spawns."
+# When the outbreak starts in an AI country, the original mod only posts a feed notification.
+# This event tells every other player where it surfaced. It is triggered from vicdead_events.1011,
+# right after that notification; the origin state is stored in global_var:vufix_origin_state.
+
+vufix_events.1 = { # the outbreak surfaces abroad
+	type = country_event
+	placement = root
+
+	title = vufix_events.1.t
+	desc = vufix_events.1.d
+	flavor = vufix_events.1.f
+
+	event_image = {
+		video = "unspecific_politicians_arguing"
+	}
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = {
+		has_global_variable = vufix_origin_state
+	}
+
+	immediate = {
+		global_var:vufix_origin_state ?= {
+			save_scope_as = vufix_origin_state
+			owner = { save_scope_as = vufix_origin_country }
+		}
+	}
+
+	option = { # keep watch
+		name = vufix_events.1.a
+		default_option = yes
+		custom_tooltip = vufix_events.1.a_tt
+	}
+
+	option = { # send doctors
+		name = vufix_events.1.b
+		custom_tooltip = vufix_events.1.b_tt
+		scope:vufix_origin_country ?= {
+			change_relations = { country = root value = 10 }
+		}
+	}
+}

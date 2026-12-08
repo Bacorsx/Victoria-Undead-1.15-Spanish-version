@@ -1,0 +1,25 @@
+{
+  "name": "Victoria Undead - 1.15 Fix & Spanish Translation",
+  "id": "victoria_undead_115_fix",
+  "version": "1.2.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Unofficial, AI-assisted patch that makes Victoria Undead work on Victoria 3 1.15 (journals, removed laws, progress bar, ~150-year modifier bug, cleanup when the apocalypse ends) and adds a Spanish translation. Requires Victoria Undead and loads after it.",
+  "tags": [
+    "Fixes",
+    "Events",
+    "Journal Entries",
+    "Gameplay"
+  ],
+  "relationships": [
+    {
+      "rel_type": "dependency",
+      "id": "3387729608",
+      "display_name": "Victoria Undead",
+      "resource_type": "mod",
+      "version": "*"
+    }
+  ],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}

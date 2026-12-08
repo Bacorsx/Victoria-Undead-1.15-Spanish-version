@@ -1,0 +1,234 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+zombie_outbreak_progress_bar = {
+ 	name = "zombie_outbreak_progress_bar_name"
+ 	desc = "zombie_outbreak_progress_bar_desc1"
+	second_desc = "zombie_outbreak_progress_bar_desc2"
+
+	# 1.15: double_sided_bad no longer exists. Green = contained, red = out of control
+	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
+	background_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+
+ 	weekly_progress = {
+		# zombie presets
+		progress_condition = {
+			limit = { 
+				has_global_variable = zombies_type_traditional
+				}
+			add = {
+				desc = "zombies_traditional_bar_tt"
+				add = 1
+			}
+		}
+		progress_condition = {
+			limit = { 
+				has_global_variable = zombies_type_28days
+				}
+			add = {
+				desc = "zombies_28days_bar_tt"
+				subtract = 2
+			}
+		}
+		# neighbour has zombies
+		progress_condition = {
+			limit = { 
+				has_variable = zombies_from_neighbour_land_var
+				}
+			add = {
+				desc = "zombies_cross_borders_tt"
+				subtract = 5
+			}
+		}
+		# barricades in city
+		progress_condition = {
+			limit = { 
+				any_scope_state = {
+					has_modifier = zombie_barricades_modifier
+					}
+				}
+			add = {
+				desc = "zombies_je_barricades_tt"
+				add = 1
+			}
+		}
+		# vigilantes endorsed
+		progress_condition = {
+			limit = { 
+				any_scope_state = {
+					has_modifier = zombie_vigilantes_endorsed_modifier
+					}
+				}
+			add = {
+				desc = "zombies_je_viligantes_tt"
+				add = 1
+			}
+		}
+		# trains used
+		progress_condition = {
+			limit = { 
+				any_scope_state = {
+					has_modifier = zombie_trains_kept_modifier
+					}
+				}
+			add = {
+				desc = "zombies_je_trains_tt"
+				subtract = 1
+			}
+		}		
+		# Military Wages
+		progress_condition = {
+			limit = { root = { military_wage_level = very_low } }
+			add = {
+				desc = "zombies_low_military_wages_tt"
+				subtract = 4
+			}
+		}
+		progress_condition = {
+			limit = { root = { military_wage_level = low } }
+			add = {
+				desc = "zombies_low_military_wages_tt"
+				subtract = 3
+			}
+		}
+		progress_condition = {
+			limit = { root = { military_wage_level = medium } }
+			add = {
+				desc = "zombies_low_military_wages_tt"
+				subtract = 2
+			}
+		}
+		progress_condition = {
+			limit = { root = { military_wage_level = high } }
+			add = {
+				desc = "zombies_low_military_wages_tt"
+				subtract = 1
+			}
+		}
+		progress_condition = {
+			limit = { root = { military_wage_level = high } }
+			add = {
+				desc = "zombies_low_military_wages_tt"
+				subtract = 2
+			}
+		}
+		# police institution
+		progress_condition = {
+			limit = { root = { NOT = { has_institution = institution_police } }
+			}
+			add = {
+				desc = "zombies_low_police_tt"
+				subtract = 4
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_police value = 1 } }
+			}
+			add = {
+				desc = "zombies_low_police_tt"
+				subtract = 3
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_police value = 2 } }
+			}
+			add = {
+				desc = "zombies_low_police_tt"
+				subtract = 2
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_police value = 4 } }
+			}
+			add = {
+				desc = "zombies_high_police_tt"
+				add = 1
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_police value = 5 } }
+			}
+			add = {
+				desc = "zombies_high_police_tt"
+				add = 2
+			}
+		}		
+		# health institution
+		progress_condition = {
+			limit = { root = { NOT = { has_institution = institution_health_system } }
+			}
+			add = {
+				desc = "zombies_low_police_tt"
+				subtract = 3
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_health_system value = 1 } }
+			}
+			add = {
+				desc = "zombies_low_health_tt"
+				subtract = 2
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_health_system value = 2 } }
+			}
+			add = {
+				desc = "zombies_low_health_tt"
+				subtract = 1
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_health_system value = 4 } }
+			}
+			add = {
+				desc = "zombies_high_health_tt"
+				add = 1
+			}
+		}
+		progress_condition = {
+			limit = { root = { institution_investment_level = { institution = institution_health_system value = 5 } }
+			}
+			add = {
+				desc = "zombies_high_health_tt"
+				add = 2
+			}
+		}
+		# modifiers
+		progress_condition = {
+			limit = { any_scope_state = { has_modifier = zombie_quarantine_modifier }
+			}
+			add = {
+				desc = "zombies_quarantine_tt"
+				add = 1
+			}
+		}
+		progress_condition = {
+			limit = { any_scope_state = { has_modifier = zombie_evacuation_sender_modifier }
+			}
+			add = {
+				desc = "zombies_evacuation_tt"
+				add = 1
+			}
+		}
+		progress_condition = {
+			limit = { any_scope_state = { has_modifier = zombie_bombardment_he_ongoing_modifier }
+			}
+			add = {
+				desc = "zombies_bombardment_he_tt"
+				add = 2
+			}
+		}
+		progress_condition = {
+			limit = { any_scope_state = { has_modifier = zombie_bombardment_gas_ongoing_modifier }
+			}
+			add = {
+				desc = "zombies_bombardment_gas_tt"
+				add = 3
+			}
+		}
+		
+	}
+
+	start_value = 90
+	min_value = 0
+	max_value = 100
+}

@@ -1,0 +1,1278 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+# modifier durations: 5x months = *_modifier_time -> days (those values are days)
+namespace = vicdead_spread_events
+
+
+# - 00x - core spread events ----------
+
+vicdead_spread_events.0011 = { # TRADITIONAL outbreak spreads to next state IF neighbouring state owner has failed containment
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_global_variable = zombies_type_28days } # done this way so started games can be continued
+		NOT = { has_global_variable = end_zombies_early_var }
+		NOT = { has_variable = zombie_ended_var }
+		any_scope_state = {
+			NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }			
+			state_population > 30000
+			any_neighbouring_state = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+				}
+			}
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = { NOT = { has_harvest_condition = zombie_outbreak_small } }
+				state_population > 30000
+				any_neighbouring_state = {
+					state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+				}
+			save_scope_as = new_zombie_state_scope
+			state_region = {
+#				add_devastation = 50
+				start_harvest_condition = zombie_outbreak_small
+				}
+			kill_population_percent_in_state = {
+				percent = 0.02
+				}
+			}
+		post_notification = zombie_arrived
+	}			
+}
+vicdead_spread_events.0012 = { # MODERN outbreak spreads to next state IF neighbouring state owner has failed containment
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		has_global_variable = zombies_type_28days
+		NOT = { has_global_variable = end_zombies_early_var }		
+		NOT = { has_variable = zombie_ended_var }
+		any_scope_state = {
+			NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }			
+			state_population > 30000
+			any_neighbouring_state = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+				}
+			}
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = { NOT = { has_harvest_condition = zombie_outbreak_small } }
+				state_population > 30000
+				any_neighbouring_state = {
+					state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+				}
+			save_scope_as = new_zombie_state_scope
+			state_region = {
+#				add_devastation = 20
+				start_harvest_condition = zombie_outbreak_small
+				}
+			kill_population_percent_in_state = {
+				percent = 0.02
+				}
+			}
+		post_notification = zombie_arrived
+	}			
+}
+vicdead_spread_events.0021 = { # TRADITIONAL horde forms
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var # this event is only possible if the infected havent died down yet
+		NOT = { has_variable = zombie_ended_var }
+		NOT = { has_global_variable = zombies_type_28days }
+		NOT = { has_global_variable = end_zombies_early_var }		
+		any_scope_state = {
+			state_population > 100000
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			NOT = {	state_region = { has_harvest_condition = zombie_outbreak_big }
+				}
+			}
+		}
+	immediate = {
+		random_scope_state = {
+			limit = {
+					state_region = { has_harvest_condition = zombie_outbreak_small } 
+					state_region = { NOT = { has_harvest_condition = zombie_outbreak_big } }
+				}
+			state_region = {
+#				add_devastation = 50
+				start_harvest_condition = zombie_outbreak_big
+				}	
+			kill_population_percent_in_state = {
+				percent = 0.075
+			}			
+		}
+	}
+}	
+vicdead_spread_events.0022 = { # MODERN horde forms
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var # this event is only possible if the infected havent died down yet
+		NOT = { has_variable = zombie_ended_var }
+		has_global_variable = zombies_type_28days
+		NOT = { has_global_variable = end_zombies_early_var }		
+		any_scope_state = {
+			state_population > 100000
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			NOT = {	state_region = { has_harvest_condition = zombie_outbreak_big }
+				}
+			}
+		}
+	immediate = {
+		random_scope_state = {
+			limit = {
+					state_region = { has_harvest_condition = zombie_outbreak_small } 
+					state_region = { NOT = { has_harvest_condition = zombie_outbreak_big } }
+				}
+			state_region = {
+#				add_devastation = 100
+				start_harvest_condition = zombie_outbreak_big
+				}	
+			kill_population_percent_in_state = {
+				percent = 0.075
+			}			
+		}
+	}
+}		
+vicdead_spread_events.009 = { # outbreak spreads to decentralised country
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_global_variable = end_zombies_early_var }		
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			any_neighbouring_state = {
+				state_region = { NOT = { has_harvest_condition = zombie_outbreak_small } }
+				owner = { is_country_type = decentralized }
+					}
+				}
+			}
+	immediate = {
+		random_neighbouring_state = {
+			limit = {
+				state_region = { NOT = { has_harvest_condition = zombie_outbreak_small } }
+				owner = { is_country_type = decentralized }
+				any_neighbouring_state = {
+					state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+				}
+			state_region = {
+#				add_devastation = 50
+				start_harvest_condition = zombie_outbreak_small
+				}
+			kill_population_percent_in_state = {
+				percent = 0.02
+			}
+		}
+	}
+}			
+
+# - 10x - spread overseas events ----------
+	
+vicdead_spread_events.101 = { # spreads overseas via ports - first containment attempt for country
+
+	type = country_event
+	
+	placement = scope:zombies_arrival_scope
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+		}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_spread_events.101.t
+	desc = vicdead_spread_events.101.d
+	flavor = vicdead_spread_events.101.f
+
+	duration = 1
+
+	trigger = {
+		NOT = { has_variable = zombie_outbreak_var } # this event is only possible if the country doesnt yet have an outbreak
+		NOT = { has_variable = first_containment } # this event is only possible if the country isnt attempting to contain an outbreak
+		NOT = { has_variable = zombie_ended_var }		
+		NOT = { has_global_variable = end_zombies_early_var }		
+		any_scope_state = {
+			has_building = building_port
+			NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }
+			NOT = { has_modifier = zombie_port_modifier }
+			NOT = { has_modifier = zombie_ports_closed_modifier }
+			is_coastal = yes
+			}
+		any_country = {
+			any_scope_state = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				has_building = building_port
+				}
+			}			
+		}
+	immediate = {
+		set_variable = first_containment
+		random_scope_state = {
+			limit = {
+				NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }
+				NOT = { has_modifier = zombie_port_modifier }
+				has_building = building_port
+				is_coastal = yes
+				}
+			save_scope_as = zombies_arrival_scope
+			add_modifier = { 
+				name = zombie_started_modifier
+				months = 12
+				}				
+			}
+		}	
+	option = {
+		name = vicdead_spread_events.101.a # NTD
+		default_option = yes
+		add_journal_entry = { type = je_contain_outbreak_merchant }
+		scope:zombies_arrival_scope = {
+			state_region = {
+#				add_devastation = 10
+			}
+		}
+		ai_chance = {
+			base = 19
+		}
+	}
+#	option = {
+#		name = vicdead_spread_events.101.b # NTD
+#		set_variable = zombie_outbreak_var
+#		trigger = {
+#			is_ai = yes
+#			}
+#		add_journal_entry = { type = je_zombies }
+#		scope:zombies_arrival_scope = {
+#			state_region = {
+#				add_devastation = 35
+#				start_harvest_condition = zombie_outbreak_small
+#			}
+#		}
+#		ai_chance = {
+#			base = 1
+#		}		
+#	}	
+}
+
+vicdead_spread_events.102 = { # spreads overseas via ports - country has already failed a containment attempt
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_modifier = zombie_ports_closed_country_modifier } # this event is only possible if the country hasnt closed their ports	
+		NOT = { has_variable = zombie_ended_var }
+		NOT = { has_global_variable = end_zombies_early_var }		
+		any_scope_state = {
+			has_building = building_port
+			state_region = { NOT = { has_harvest_condition = zombie_outbreak_small } }
+			NOT = { has_modifier = zombie_port_modifier }
+			NOT = { has_modifier = zombie_ports_closed_modifier }			
+			}
+		any_country = {
+			any_scope_state = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				has_building = building_port
+				}
+			}			
+		}
+	immediate = {
+		random_scope_state = {
+			limit = {
+				NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }
+				NOT = { has_modifier = zombie_port_modifier }
+				has_building = building_port
+				}
+			save_scope_as = zombies_arrival_scope_2
+			add_modifier = { 
+				name = zombie_port_modifier
+				days = normal_modifier_time
+				}			
+			state_region = {
+#				add_devastation = 25
+				start_harvest_condition = zombie_outbreak_small
+			}				
+		}
+		post_notification = zombie_outbreak_merchant_2
+	}	
+}
+
+vicdead_spread_events.103 = { # spreads overseas via land - first containment attempt for country
+
+	type = country_event
+	
+	placement = scope:zombies_arrival_scope
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+		}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_spread_events.103.t
+	desc = vicdead_spread_events.103.d
+	flavor = vicdead_spread_events.103.f
+
+	duration = 1
+
+	trigger = {
+		NOT = { has_variable = zombie_outbreak_var } # this event is only possible if the country doesnt yet have an outbreak
+		NOT = { has_variable = first_containment } # this event is only possible if the country isnt attempting to contain an outbreak
+		NOT = { has_variable = zombie_ended_var }		
+		NOT = { has_law = law_type:law_closed_borders }
+		NOT = { has_global_variable = end_zombies_early_var }		
+		any_scope_state = {
+			NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }
+			#NOT = { has_modifier = zombie_affected_modifier }
+			state_population > 30000
+			any_neighbouring_state = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				}
+			}
+		}	
+		
+	immediate = {
+		set_variable = first_containment
+		set_variable = zombies_from_neighbour_land_var
+		random_scope_state = {
+			limit = {
+				NOT = { state_region = { has_harvest_condition = zombie_outbreak_small } }
+				NOT = { has_modifier = zombie_port_modifier }
+				any_neighbouring_state = {
+					state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+				}
+			save_scope_as = zombies_arrival_scope
+			add_modifier = { 
+				name = zombie_started_modifier
+				months = 12
+				}				
+			}
+		}	
+	option = { # containment
+		name = vicdead_spread_events.103.a # NTD
+		default_option = yes
+		add_journal_entry = { type = je_contain_outbreak_merchant }
+		scope:zombies_arrival_scope = {
+			state_region = {
+#				add_devastation = 10
+			}
+		}
+		ai_chance = {
+			base = 19
+		}		
+	}
+#	option = { # let them in
+#		name = vicdead_spread_events.103.b # NTD
+#		set_variable = zombie_outbreak_var
+#		add_journal_entry = { type = je_zombies }		
+#		scope:zombies_arrival_scope = {
+#			state_region = {
+#				add_devastation = 35
+#				start_harvest_condition = zombie_outbreak_small
+#			}
+#		}
+#		ai_chance = {
+#			base = 1
+#		}		
+#	}	
+}
+
+# - 20x - overrun defences events ----------
+
+vicdead_spread_events.201 = { # military barricades overrun - first event
+
+	type = country_event
+	placement = scope:zombie_overrun_military_state
+	
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+	
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_spread_events.201.t
+	desc = vicdead_spread_events.201.d
+	flavor = vicdead_spread_events.201.f
+	
+	trigger = {
+		has_variable = zombie_outbreak_var
+		NOT = { has_variable = zombie_barricades_overrun_var }
+		NOT = { has_variable = zombie_ended_var }		
+		any_scope_state = {
+			has_modifier = zombie_military_checkpoints_modifier
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}
+		}
+	
+
+	immediate = {
+		set_variable = zombie_barricades_overrun_var # from now on will only trigger hidden events
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_military_checkpoints_modifier
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+			save_scope_as = zombie_overrun_military_state
+			}		
+		}
+	
+	option = { # nothing we can do
+		name = vicdead_spread_events.201.a
+		default_option = yes
+		custom_tooltip = vicdead_spread_events.201.a_tt
+		post_notification = zombie_military_checkpoint_lost
+		scope:zombie_overrun_military_state = {
+			remove_modifier = zombie_military_checkpoints_modifier
+			add_modifier = { 
+				name = zombie_military_checkpoints_overrun_modifier
+				days = normal_modifier_time
+				is_decaying = yes
+			}
+#			state_region = {
+#				add_devastation = 5
+#			}			
+		}
+	}		
+}
+vicdead_spread_events.202 = { # military barricades overrun - subsequent hidden events
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var
+		has_variable = zombie_barricades_overrun_var
+		NOT = { has_variable = zombie_ended_var }		
+		any_scope_state = {
+			has_modifier = zombie_military_checkpoints_modifier
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}
+		}
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_military_checkpoints_modifier
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+			save_scope_as = zombie_overrun_military_state					
+			remove_modifier = zombie_military_checkpoints_modifier
+			add_modifier = { 
+				name = zombie_military_checkpoints_overrun_modifier
+				days = normal_modifier_time
+				is_decaying = yes
+			}				
+#			state_region = {
+#				add_devastation = 5
+#			}				
+		}
+		post_notification = zombie_military_checkpoint_lost
+	}	
+}
+vicdead_spread_events.203 = { # emergency hospitals overrun - first event
+
+	type = country_event
+	placement = scope:zombie_overrun_health_state
+	
+	event_image = {
+		video = "unspecific_sick_in_hospital"
+	}
+	
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_spread_events.203.t
+	desc = vicdead_spread_events.203.d
+	flavor = vicdead_spread_events.203.f
+	
+	trigger = {
+		has_variable = zombie_outbreak_var
+		NOT = { has_variable = zombie_ended_var }		
+		NOT = { has_variable = zombie_health_overrun_var }
+		any_scope_state = {
+			has_modifier = zombie_health_checkpoints_modifier
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}
+		}
+	
+
+	immediate = {
+		set_variable = zombie_health_overrun_var # from now on will only trigger hidden events
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_health_checkpoints_modifier
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+			save_scope_as = zombie_overrun_health_state
+			}		
+		}
+	
+	option = { # nothing we can do
+		name = vicdead_spread_events.203.a
+		default_option = yes
+		custom_tooltip = vicdead_spread_events.203.a_tt
+		post_notification = zombie_health_checkpoint_lost
+		scope:zombie_overrun_health_state = {
+			remove_modifier = zombie_health_checkpoints_modifier
+			add_modifier = { 
+				name = zombie_health_checkpoints_overrun_modifier
+				days = normal_modifier_time
+				is_decaying = yes
+			}
+#			state_region = {
+#				add_devastation = 5
+#			}			
+		}
+	}		
+}
+vicdead_spread_events.204 = { # emergency hospitals overrun - subsequent hidden events
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_global_variable = zombies_type_traditional
+		has_variable = zombie_outbreak_var
+		NOT = { has_variable = zombie_ended_var }		
+		has_variable = zombie_health_overrun_var
+		any_scope_state = {
+			has_modifier = zombie_health_checkpoints_modifier
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}
+		}
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_health_checkpoints_modifier
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+					}
+			save_scope_as = zombie_overrun_health_state					
+			remove_modifier = zombie_health_checkpoints_modifier
+			add_modifier = { 
+				name = zombie_health_checkpoints_overrun_modifier
+				days = normal_modifier_time
+				is_decaying = yes
+			}				
+#			state_region = {
+#				add_devastation = 5
+#			}				
+		}
+		post_notification = zombie_health_checkpoint_lost
+	}	
+}
+vicdead_spread_events.205 = { # zombies overrun capital
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_spread_events.205.t
+	desc = vicdead_spread_events.205.d
+	flavor = vicdead_spread_events.205.f
+
+	duration = 3
+
+	trigger = {
+		has_variable = zombies_in_capital
+		NOT = { has_variable = zombie_ended_var }		
+		NOT = { has_variable = zombie_vs_ruler_var }
+		any_scope_state = {
+			is_capital = yes
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			}
+		}
+	
+
+	immediate = {
+		set_variable = zombie_vs_ruler_var
+		random_scope_state = {
+			limit = {
+				is_capital = yes
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				}
+			save_scope_as = zombie_capital
+			}
+		ruler = {
+			save_scope_as = unluggy_uce_ruler
+		}
+		random_scope_character = {
+			limit = {
+				has_role = politician
+				is_ruler = no
+				}		
+			save_scope_as = unluggy_uce_friend
+			}
+		}		
+	
+
+	option = { # shoot out
+		name = vicdead_spread_events.205.a
+		default_option = yes
+		#custom_tooltip = vichead.hint.laststand
+		random_list = {
+			9 = {
+				custom_tooltip = {
+				text = vichead.hint.shootout
+				ruler = {
+					kill_character = yes
+					}
+				scope:unluggy_uce_friend = {
+					kill_character = yes
+					}
+				scope:zombie_capital = {
+					remove_building = building_government_administration
+					}
+				}
+				custom_tooltip = vichead.hint.buildingdestroyed					
+			}				
+			1 = { # survives
+				custom_tooltip = vichead.hint.shootout.won
+			}					
+		}
+	}
+	
+	option = { # run
+		name = vicdead_spread_events.205.b
+		#custom_tooltip = vichead.hint.fleebuildings
+		random_list = {
+			3 = { #  caught
+				custom_tooltip = {
+				text = vichead.hint.getaway.caught
+					ruler = {
+						kill_character = yes
+						}
+					scope:unluggy_uce_friend = {
+						kill_character = yes
+						}					
+					scope:zombie_capital = {
+						remove_building = building_government_administration
+						}
+					}
+				custom_tooltip = vichead.hint.buildingdestroyed					
+				}				
+			2 = { # free
+				custom_tooltip = {
+					text = vichead.hint.getaway
+					scope:zombie_capital = {
+						remove_building = building_government_administration
+						}
+					}
+				custom_tooltip = vichead.hint.buildingdestroyed					
+				}
+			}					
+		}
+	
+	option = { # use friend as distraction
+		name = vicdead_spread_events.205.c
+		ruler = {
+			add_modifier = zombie_betrayal
+			}
+		random_list = {
+			7 = { # ruler free
+				custom_tooltip = {
+					text = vichead.hint.getaway
+					scope:unluggy_uce_friend = {
+						kill_character = yes
+						}					
+					scope:zombie_capital = {
+						remove_building = building_government_administration
+						}
+					}
+				custom_tooltip = vichead.hint.getaway.friend
+				custom_tooltip = vichead.hint.buildingdestroyed				
+			}	
+			3 = { # both caught
+				custom_tooltip = {
+					text = vichead.hint.getaway.caught
+					ruler = {
+						kill_character = yes
+						}
+					scope:unluggy_uce_friend = {
+						kill_character = yes
+						}					
+					scope:zombie_capital = {
+						remove_building = building_government_administration
+						}
+					}
+				custom_tooltip = vichead.hint.getaway.friend
+				custom_tooltip = vichead.hint.buildingdestroyed
+			}
+		}
+	}	
+}
+vicdead_spread_events.206 = { # mobs of people attack hospitals non containment version
+
+	type = country_event
+	placement = scope:zombie_state
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_events.205.t
+	desc = vicdead_events.205.d
+	flavor = vicdead_events.205.f
+	
+	trigger = {
+		has_variable = zombie_outbreak_var
+		NOT = { has_variable = zombie_vigilante_mobs_var }
+		any_scope_state = {
+			is_incorporated = yes
+			owner = root
+			radical_fraction = {
+				value > 0.20
+				}			
+			}
+		}
+		
+	immediate = {
+		set_variable = zombie_vigilante_mobs_var
+		ROOT = {
+			save_scope_as = zombie_state_country
+			}
+		random_scope_state = {
+			limit = {
+				is_incorporated = yes
+				owner = root
+				radical_fraction = {
+					value > 0.20
+					}				
+				}
+			save_scope_as = zombie_state
+			}		
+		}
+	
+	option = { # increase police presence
+		name = vicdead_events.205.a
+		default_option = yes		
+		custom_tooltip = zombie_vigilante_not_endorsed_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_vigilantes_not_endorsed_modifier
+				months = 6
+			}		
+		}
+	}
+	option = { # nothing we can do
+		name = vicdead_events.205.b
+		#custom_tooltip = zombie_vigilante_endorsed_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_vigilantes_endorsed_modifier
+				months = 6
+			}		
+		}
+	}	
+}
+vicdead_spread_events.207 = { # trains spread infection non containment version
+
+	type = country_event
+	placement = scope:zombie_state
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_events.206.t
+	desc = vicdead_events.206.d
+	flavor = vicdead_events.206.f
+	
+	trigger = {
+		has_variable = zombie_outbreak_var
+		NOT = { has_variable = zombie_trains_var }
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			any_scope_building = {
+				is_building_type = building_railway
+				is_under_construction = no
+					}
+				}
+			}
+		
+	immediate = {
+		set_variable = zombie_trains_var
+		ROOT = {
+			save_scope_as = zombie_state_country
+			}
+		random_scope_state = {
+			limit = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				any_scope_building = {
+					is_building_type = building_railway
+					is_under_construction = no
+					}
+				}
+			save_scope_as = zombie_state
+			}		
+		}
+	
+	option = { # stop the trains
+		name = vicdead_events.206.a
+		default_option = yes		
+		custom_tooltip = zombie_trains_stopped_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_trains_stopped_modifier
+				months = 6
+			}		
+		}
+	}
+	option = { # keep the trains going
+		name = vicdead_events.206.b
+#		custom_tooltip = zombie_trains_kept_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_trains_kept_modifier
+				months = 6
+			}		
+		}
+	}	
+}
+# - 30x - country changing events ----------
+
+vicdead_spread_events.301 = { # incorperated state is lost to the horde
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		OR = {
+			has_global_variable = zombies_lose_states_full # set by the apocalypse designer JE
+			has_global_variable = zombies_lose_states_incorp # set by the apocalypse designer JE
+			}		
+		NOT = { has_global_variable = zombies_lose_states_off } # set by the apocalypse designer JE
+		NOT = { has_variable = zombie_ended_var }		
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			is_capital = no
+			is_incorporated = yes
+			state_population < 200000
+			}
+		}
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_population < 200000
+				is_capital = no
+				state_region = { has_harvest_condition = zombie_outbreak_small } 
+				is_incorporated = yes
+				}
+			set_state_type = unincorporated	
+			save_scope_as = zombies_unincorperated_state_scope
+#			state_region = {
+#				add_devastation = 50
+#			}				
+		}
+		post_notification = zombie_state_lost
+	}	
+}
+vicdead_spread_events.302 = { # unincorperated state becomes decetralized
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_variable = zombie_ended_var }
+		NOT = { has_global_variable = has_done_zombie_ad }
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			state_population < 100000
+			is_capital = no
+			OR = {
+				devastation > 0.5
+				any_scope_pop = {
+					standard_of_living <= 5
+					}
+				}
+			is_incorporated = no
+			}
+		}
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				is_capital = no
+				state_population < 100000				
+				OR = {
+					devastation > 0.5
+					any_scope_pop = {
+					standard_of_living <= 5
+					}
+				}
+				is_incorporated = no
+				}
+			save_scope_as = zombies_completely_lost_state_scope
+			#set_variable = zombie_state
+#			state_region = {
+#				add_devastation = 50
+			#	add_claim = root
+#			}				
+		}
+		create_dynamic_country = {
+			origin = scope:zombies_completely_lost_state_scope.owner
+			country_type = unrecognized
+			tier = principality
+			color = { 113 120 107 }
+			capital = scope:zombies_completely_lost_state_scope
+			cede_state_trigger = {
+				#has_variable = zombie_state
+			}
+			on_created = {
+				random_list = {
+					1 = {
+						set_variable = zombie_survivor_country
+						}	
+					1 = {
+						set_variable = zombie_militia_country
+					}
+				}
+				trigger_event = { id = vicdead_spread_events.303 days = 1 }
+				set_variable = zombie_country
+				#every_scope_state = {
+				#	remove_variable = zombie_state
+				#}
+			}
+		}
+		post_notification = zombie_country_lost		
+	}	
+}
+vicdead_spread_events.303 = { # unincorperated state becomes decetralized
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		}
+		
+	immediate = {
+		set_country_type = decentralized
+		if = { 
+			limit = {
+				NOT = { 
+					has_law = law_type:law_survivor_govern
+				}
+			}		
+		activate_law = law_type:law_survivor_govern
+		}
+		if = { 
+			limit = {
+				NOT = { 
+					has_law = law_type:law_survivor_power
+				}
+			}		
+		activate_law = law_type:law_survivor_power
+		}		
+		set_variable = zombie_country				
+		
+	}	
+}
+vicdead_spread_events.3011 = { # incorperated state is lost to the horde
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		has_global_variable = has_done_zombie_ad
+		OR = {
+			has_global_variable = zombies_lose_states_full # set by the apocalypse designer JE
+			has_global_variable = zombies_lose_states_incorp # set by the apocalypse designer JE
+			}		
+		NOT = { has_global_variable = zombies_lose_states_off } # set by the apocalypse designer JE
+		NOT = { has_variable = zombie_ended_var }		
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			is_capital = no
+			is_incorporated = yes
+			state_population < 200000
+			}
+		}
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_population < 200000
+				is_capital = no
+				state_region = { has_harvest_condition = zombie_outbreak_small } 
+				is_incorporated = yes
+				}
+			set_state_type = unincorporated	
+			save_scope_as = zombies_unincorperated_state_scope
+#			state_region = {
+#				add_devastation = 50
+#			}				
+		}
+		post_notification = zombie_state_lost
+	}	
+}
+vicdead_spread_events.3021 = { # unincorperated state becomes decetralized
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_variable = zombie_ended_var }
+		has_global_variable = has_done_zombie_ad		
+		has_global_variable = zombies_lose_states_full # set by the apocalypse designer JE
+		NOT = { has_global_variable = zombies_lose_states_incorp } # set by the apocalypse designer JE	
+		NOT = { has_global_variable = zombies_lose_states_off }	# set by the apocalypse designer JE
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			state_population < 100000
+			is_capital = no
+			OR = {
+				devastation > 0.5
+				any_scope_pop = {
+					standard_of_living <= 5
+					}
+				}
+			is_incorporated = no
+			}
+		}
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				is_capital = no
+				state_population < 100000				
+				OR = {
+					devastation > 0.5
+					any_scope_pop = {
+					standard_of_living <= 5
+					}
+				}
+				is_incorporated = no
+				}
+			save_scope_as = zombies_completely_lost_state_scope
+			#set_variable = zombie_state
+#			state_region = {
+#				add_devastation = 50
+			#	add_claim = root
+#			}				
+		}
+		create_dynamic_country = {
+			origin = scope:zombies_completely_lost_state_scope.owner
+			country_type = unrecognized
+			tier = principality
+			color = { 113 120 107 }
+			capital = scope:zombies_completely_lost_state_scope
+			cede_state_trigger = {
+				#has_variable = zombie_state
+			}
+			on_created = {
+				random_list = {
+					1 = {
+						set_variable = zombie_survivor_country
+						}	
+					1 = {
+						set_variable = zombie_militia_country
+					}
+				}			
+				trigger_event = { id = vicdead_spread_events.303 days = 1 }
+				set_variable = zombie_country
+				#every_scope_state = {
+				#	remove_variable = zombie_state
+				#}
+			}
+		}
+		post_notification = zombie_country_lost		
+	}	
+}
+vicdead_spread_events.304 = { # country lost completely
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		is_player = no
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_variable = zombie_ended_var } # this event is only possible if the infected havent died down yet
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			state_population < 50000
+			is_capital = yes
+			any_neighbouring_state = {
+				NOT = { owner = ROOT }
+				}
+			}		
+		# below set by the apocalypse designer JE
+		has_global_variable = zombies_lose_states_full # set by the apocalypse designer JE
+		has_global_variable = zombies_capitals_lose # set by the apocalypse designer JE
+		NOT = { has_global_variable = zombies_lose_states_incorp } # set by the apocalypse designer JE	
+		NOT = { has_global_variable = zombies_lose_states_off }	# set by the apocalypse designer JE
+		}
+	
+		
+	immediate = {
+		random_scope_state = {
+			limit = {
+				state_region = { has_harvest_condition = zombie_outbreak_small }
+				state_population < 50000
+				is_capital = yes
+				any_neighbouring_state = {
+					NOT = { owner = ROOT }
+					}
+				}
+			save_scope_as = zombies_completely_lost_state_scope
+			#set_variable = zombie_state
+#			state_region = {
+#				add_devastation = 50
+			#	add_claim = root
+#			}				
+		}
+		create_dynamic_country = {
+			origin = scope:zombies_completely_lost_state_scope.owner
+			country_type = unrecognized
+			tier = principality
+			color = { 113 120 107 }
+			capital = scope:zombies_completely_lost_state_scope
+			cede_state_trigger = {
+				#has_variable = zombie_state
+			}
+			on_created = {
+				random_list = {
+					1 = {
+						set_variable = zombie_survivor_country
+						}	
+					1 = {
+						set_variable = zombie_militia_country
+					}
+				}			
+				trigger_event = { id = vicdead_spread_events.303 days = 1 }
+				set_variable = zombie_country
+				#every_scope_state = {
+				#	remove_variable = zombie_state
+				#}
+			}
+		}
+		post_notification = zombie_country_lost		
+	}	
+}
+vicdead_spread_events.305 = { # subject lost
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_outbreak_var  # this event is only possible if the infected havent died down yet
+		NOT = { has_variable = zombie_ended_var }		
+		has_global_variable = zombies_subjects_lose
+		any_scope_state = {
+			state_region = { has_harvest_condition = zombie_outbreak_small }
+			is_capital = yes
+			}
+		any_country = {
+			is_subject_of = ROOT
+			}			
+		}
+	
+		
+	immediate = {
+		random_country = {
+			limit = {				
+				is_subject_of = ROOT
+			}
+			save_scope_as = subject_scope
+			make_independent = yes
+		}
+		post_notification = zombie_subject_lost
+	}	
+}
+
+
+# - 40x - endgame ----------
+
+
+
+vicdead_spread_events.401 = { # outbreak begins to end
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+		}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_spread_events.401.t
+	desc = vicdead_spread_events.401.d
+	flavor = vicdead_spread_events.401.f
+
+	duration = 3
+	
+	trigger = {
+		}
+
+
+	immediate = {
+		set_variable = zombie_ended_var
+	}
+	
+	option = { # end
+		name = vicdead_spread_events.401.a
+		custom_tooltip = {
+			text = the_end_again
+			remove_variable = zombie_outbreak_var
+		}
+	}	
+}
+

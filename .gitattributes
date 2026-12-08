@@ -1,0 +1,3 @@
+# Victoria 3 script and localisation files must stay byte-exact
+# (UTF-8 with BOM, original line endings): never let git convert them.
+* -text

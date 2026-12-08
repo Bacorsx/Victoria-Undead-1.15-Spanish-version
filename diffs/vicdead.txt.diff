@@ -1,0 +1,48 @@
+--- original/events/vicdead.txt
++++ fixed/events/vicdead.txt
+@@ -1,2 +1,6 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
++# 1.15: removed laws replaced with the triggers in vufix_compat_triggers.txt
++# modifier durations: 2x months = *_modifier_time -> days (those values are days)
++# new event vufix_events.1 hooked after the 'infection started abroad' notification (1x)
+ namespace = vicdead_events
+ 
+@@ -186,4 +190,10 @@
+ 			every_country = {
+ 				post_notification = zombie_infection_started_in_other_country
++			}
++			# vufix: remember where the outbreak surfaced and tell every other player (vufix_events.1)
++			set_global_variable = { name = vufix_origin_state value = scope:zombie_start_scope }
++			every_country = {
++				limit = { is_player = yes NOT = { this = root } }
++				trigger_event = { id = vufix_events.1 popup = yes }
+ 			}
+ 		}
+@@ -819,5 +829,5 @@
+ 			add_modifier = { 
+ 				name = zombie_bombardment_slum_fire_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 			}			
+ 		}
+@@ -874,5 +884,5 @@
+ 			add_modifier = { 
+ 				name = zombie_barricades_modifier
+-				months = short_modifier_time
++				days = short_modifier_time
+ 			}		
+ 		}
+@@ -1024,5 +1034,5 @@
+ 		has_variable = zombie_changing_colonisation_law
+ 		NOT = { has_variable = zombie_changed_colonisation_law }
+-		has_law = law_type:law_no_colonial_affairs
++		vu_has_no_colonization_law = yes
+ 	}
+ 
+@@ -1031,5 +1041,5 @@
+ 		if = {
+ 			limit = {
+-				has_law = law_type:law_no_colonial_affairs
++				vu_has_no_colonization_law = yes
+ 				}
+ 			activate_law = law_type:law_frontier_colonization

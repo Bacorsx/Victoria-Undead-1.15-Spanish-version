@@ -1,0 +1,35 @@
+--- original/common/decisions/zombie_decisions.txt
++++ fixed/common/decisions/zombie_decisions.txt
+@@ -1,2 +1,4 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
++# modifier durations: 4x months = *_modifier_time -> days (those values are days)
+ zombie_end_early = {
+ 	is_shown = {
+@@ -92,5 +94,5 @@
+ 			add_modifier = {
+ 				name = zombie_ports_closed_country_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				}
+ 			}				
+@@ -101,5 +103,5 @@
+ 			add_modifier = {
+ 				name = zombie_ports_closed_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 				}
+ 			}
+@@ -204,5 +206,5 @@
+ 				add_modifier = {
+ 					name = zombie_ports_closed_modifier
+-					months = normal_modifier_time
++					days = normal_modifier_time
+ 					}
+ 				}					
+@@ -213,5 +215,5 @@
+ 			add_modifier = {
+ 				name = zombie_ports_closed_country_modifier
+-				months = normal_modifier_time
++				days = normal_modifier_time
+ 					}
+ 				}				

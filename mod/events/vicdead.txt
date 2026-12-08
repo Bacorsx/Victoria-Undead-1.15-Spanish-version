@@ -1,0 +1,1061 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+# 1.15: removed laws replaced with the triggers in vufix_compat_triggers.txt
+# modifier durations: 2x months = *_modifier_time -> days (those values are days)
+# new event vufix_events.1 hooked after the 'infection started abroad' notification (1x)
+namespace = vicdead_events
+
+vicdead_events.001 = { # tart up event to add apocalypse designer
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+		video = "unspecific_sick_in_hospital"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.001.t
+	desc = vicdead_events.001.d
+	flavor = vicdead_events.001.f
+
+	duration = 1
+
+	trigger = {
+		#is_player = yes
+		#NOT = { has_variable = zombie_starting_event_var }
+		}
+	
+	immediate = {
+		set_global_variable = has_done_zombie_ad # temp to allow players to continue already started games	
+		#set_global_variable = zombie_starting_event_var			
+		}		
+	
+	option = { # open the apocalypse designer
+		name = vicdead_events.001.a
+		trigger = {
+			is_player = yes
+			}
+		add_journal_entry = { type = je_zombie_apocalypse_designer }
+		default_option = yes		
+		ai_chance = {
+			base = 10
+			}			
+		}		
+	option = { # turn off zombies
+		name = vicdead_events.001.b
+		trigger = {
+			is_player = yes
+			}
+		custom_tooltip = vichead.hint.nozombiesstart
+		set_variable = zombie_ended_var # extra protection from accidental start
+		ai_chance = {
+			base = 0
+		}			
+	}
+	option = { # option for ai
+		name = vicdead_events.001.b
+		trigger = {
+			is_player = no
+			}
+		ai_chance = {
+			base = 10
+		}			
+	}	
+}
+vicdead_events.002 = { # decides where outbreak will begin
+	type = country_event
+	hidden = yes
+	
+	title = vicdead_events.100.t
+	
+	trigger = {
+		}
+
+	immediate = {
+		if = {
+			limit = {
+				 has_variable = zombies_start_player
+			}
+		trigger_event = vicdead_events.1011
+		}
+		if = {
+			limit = {
+				 has_variable = zombies_start_major
+			}
+		random_country = {
+			limit = {
+				country_rank >= rank_value:major_power
+				is_player = no
+				}
+			trigger_event = vicdead_events.1011
+			}
+		}
+		if = {
+			limit = {
+				 has_variable = zombies_start_minor
+			}
+		random_country = {
+			limit = {
+				country_rank < rank_value:major_power
+				NOT = { is_country_type = decentralized }
+				is_player = no
+				}
+			trigger_event = vicdead_events.1011
+			}
+		}
+		if = {
+			limit = {
+				 has_variable = zombies_start_random
+			}
+		random_country = {
+			limit = {
+				NOT = { is_country_type = decentralized }
+				is_player = no
+				}
+			trigger_event = vicdead_events.1011
+			}
+		}		
+	}
+}
+vicdead_events.1011 = { # OUTBREAK STARTS via apocalypse designer
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.101.t
+	desc = vicdead_events.101.d
+	flavor = vicdead_events.101.f
+
+	duration = 1
+
+	trigger = {
+		NOT = { has_variable = zombie_ended_var } # event wont fire if the apocalypse has happened already
+		NOT = { has_global_variable = zombie_started_var } # event wont fire if the apocalypse has started already
+		}
+	
+	immediate = {
+		set_global_variable = zombie_started_var
+		random_scope_state = {
+			limit = {
+				OR = { 
+					is_incorporated = yes
+					is_capital = yes
+					}
+				}
+			save_scope_as = zombie_start_scope
+			}			
+		}		
+
+	option = { # go after them
+		name = vicdead_events.101.a
+		default_option = yes
+		custom_tooltip = vichead.hint.continuesearch
+		trigger_event = { id = vicdead_events.1021 popup = yes }
+		hidden_effect = {
+			scope:zombie_start_scope = {
+				add_modifier = { 
+					name = zombie_started_modifier
+					months = 12
+					}
+				}
+			}
+		ai_chance = { # ai wont do this
+			base = 0
+			}				
+		}	
+	option = { # keep an eye on things
+		name = vicdead_events.101.b
+		default_option = yes		
+		custom_tooltip = vichead.hint.endsearch
+		trigger_event = { id = vicdead_events.106 popup = yes }
+		if = {
+			limit = {
+				root = {
+					is_player = no
+					}
+				}
+			every_country = {
+				post_notification = zombie_infection_started_in_other_country
+			}
+			# vufix: remember where the outbreak surfaced and tell every other player (vufix_events.1)
+			set_global_variable = { name = vufix_origin_state value = scope:zombie_start_scope }
+			every_country = {
+				limit = { is_player = yes NOT = { this = root } }
+				trigger_event = { id = vufix_events.1 popup = yes }
+			}
+		}
+		hidden_effect = {
+			scope:zombie_start_scope = {
+				add_modifier = { 
+					name = zombie_started_modifier
+					months = 12
+					}
+				}
+			}
+		ai_chance = {
+			base = 10
+			}			
+		}		
+	option = { # turn off zombies
+		name = vicdead_events.101.e
+		custom_tooltip = vichead.hint.nozombies
+		set_variable = zombie_ended_var		
+		ai_chance = { # ai wont do this
+			base = 0
+		}			
+	}	
+}
+
+vicdead_events.101 = { # OUTBREAK STARTS continued game without apoc designer
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+		video = "unspecific_sick_in_hospital"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.101.t
+	desc = vicdead_events.101.d
+	flavor = vicdead_events.101.f
+
+	duration = 1
+
+	trigger = {
+		NOT = { has_variable = zombie_ended_var } # event wont fire if the apocalypse has happened already
+		NOT = { has_global_variable = zombie_started_var } # event wont fire if the apocalypse has started already
+		NOT = { has_global_variable = has_done_zombie_ad }
+		is_player = yes
+		}
+	
+
+	immediate = {
+		set_global_variable = zombie_started_var
+		random_scope_state = {
+			limit = {
+				}
+			save_scope_as = zombie_start_scope
+			}
+		random_country = { # picks a random country to be the backup victim
+			limit = {
+				is_player = no
+				NOT = { is_country_type = decentralized }
+				any_scope_state = {
+					is_incorporated = yes
+					}
+				}
+			save_scope_as = volunteer_country
+			random_scope_state = {
+				limit = {
+					is_incorporated = yes
+					}
+					save_scope_as = volunteer_zombie_state
+				}			
+			}			
+		}		
+	
+
+	option = { # go after them
+		name = vicdead_events.101.a
+		default_option = yes
+		custom_tooltip = vichead.hint.continuesearch
+		trigger_event = { id = vicdead_events.1021 days = 1 }
+		scope:zombie_start_scope = {
+			add_modifier = { 
+				name = zombie_started_modifier
+				months = 12
+				}
+			}
+		ai_chance = { # ai wont do this
+			base = 0
+			}				
+		}
+	option = { # keep an eye on things
+		name = vicdead_events.101.b
+		#custom_tooltip = vichead.hint.endsearch
+		trigger_event = { id = vicdead_events.106 days = 1 }
+		hidden_effect = {
+			scope:zombie_start_scope = {
+				add_modifier = { 
+					name = zombie_started_modifier
+					months = 12
+					}
+				}
+			}
+		ai_chance = {
+			base = 10
+			}			
+		}
+	option = { # gtfo
+		name = vicdead_events.101.c
+		custom_tooltip = vichead.hint.gtfo
+		hidden_effect = {
+			scope:volunteer_zombie_state = {
+				add_modifier = { 
+					name = zombie_started_modifier
+					months = 12
+					}				
+				}			
+		scope:volunteer_country = { 
+			trigger_event = { id = vicdead_events.999 days = 1 }
+			}
+		}
+		ai_chance = { # ai wont do this even tho they cant get this event anyway
+			base = 0
+			}				
+		}		
+	option = { # turn off zombies
+		name = vicdead_events.101.e
+		custom_tooltip = vichead.hint.nozombies
+		default_option = yes
+		set_variable = zombie_ended_var		
+		ai_chance = { # ai wont do this
+			base = 0
+		}			
+	}	
+}
+
+# LORE ADDED 2025 U1
+vicdead_events.1021 = {
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1021.t
+	desc = vicdead_events.1021.d
+	flavor = vicdead_events.1021.f
+
+	duration = 1
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+
+	option = { # go after them
+		name = vicdead_events.1021.a
+		default_option = yes
+		custom_tooltip = vichead.hint.continuesearch.again		
+		post_notification = zombie_follows
+		trigger_event = { id = vicdead_events.1031 days = { 1 2 } popup = yes }		
+		}	
+	option = { # arrest him lol
+		name = vicdead_events.1021.b
+		custom_tooltip = vichead.hint.arresthim
+		post_notification = zombie_arrest
+		trigger_event = { id = vicdead_events.106 days = { 1 2 } popup = yes }		
+	}
+}
+vicdead_events.1031 = {
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1031.t
+	desc = vicdead_events.1031.d
+	flavor = vicdead_events.1031.f
+
+	duration = 3
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+
+	option = { # shoot
+		name = vicdead_events.1031.a
+		default_option = yes
+		custom_tooltip = vichead.hint.shoot
+		trigger_event = { id = vicdead_events.1041 popup = yes }			
+		}
+	option = { # beat him up 
+		name = vicdead_events.1031.b
+		custom_tooltip = vichead.hint.beat
+		trigger_event = { id = vicdead_events.1042 popup = yes }			
+	}
+	option = { # run away
+		name = vicdead_events.1031.c
+		custom_tooltip = vichead.hint.run
+		trigger_event = { id = vicdead_events.1043 popup = yes }		
+	}
+}
+vicdead_events.1041 = { # alley way shoot out 
+
+	# NOTE second zombie appears here
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1041.t
+	desc = vicdead_events.1041.d
+	flavor = vicdead_events.1041.f
+
+	duration = 3
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+		option = { # climb wall after shooting
+		name = vicdead_events.1041.b		
+		custom_tooltip = vichead.hint.climbwall
+		trigger_event = { id = vicdead_events.1051 popup = yes }
+	}
+}
+vicdead_events.1042 = { # alley way beat down
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1042.t
+	desc = vicdead_events.1042.d
+	flavor = vicdead_events.1042.f
+
+	duration = 3
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+
+	option = { # shoot instead after baton
+		name = vicdead_events.1042.a
+		default_option = yes	
+		custom_tooltip = vichead.hint.shoot		
+		trigger_event = { id = vicdead_events.1041 popup = yes }
+		}
+	option = { # run
+		name = vicdead_events.1042.b
+		custom_tooltip = vichead.hint.run
+		trigger_event = { id = vicdead_events.1043 popup = yes }
+	}
+}
+vicdead_events.1043 = { # alley way run
+
+	# NOTE second zombie appears here
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1043.t
+	desc = vicdead_events.1043.d
+	flavor = vicdead_events.1043.f
+
+	duration = 3
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+	option = { # climb
+		name = vicdead_events.1043.c
+		custom_tooltip = vichead.hint.climbwall
+		trigger_event = { id = vicdead_events.1051 popup = yes }	
+	}	
+}
+vicdead_events.1051 = { # climb
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1051.t
+	desc = vicdead_events.1051.d
+	flavor = vicdead_events.1051.f
+
+	duration = 3
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+	option = { # jump down
+		name = vicdead_events.1051.a
+		default_option = yes
+		custom_tooltip = vichead.hint.jumpdown
+		trigger_event = { id = vicdead_events.1052 popup = yes }
+		}
+	option = { # run
+		name = vicdead_events.1051.b
+		custom_tooltip = vichead.hint.flee	
+		trigger_event = { id = vicdead_events.106 popup = yes }			
+	}
+}
+
+vicdead_events.1052 = { # jump down
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "southamerica_public_figure_assassination"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.1052.t
+	desc = vicdead_events.1052.d
+	flavor = vicdead_events.1052.f
+
+	duration = 3
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+	option = { # no good
+		name = vicdead_events.1052.a
+		default_option = yes
+		custom_tooltip = vichead.hint.flee2
+		trigger_event = { id = vicdead_events.106 popup = yes }
+	}
+}
+
+
+vicdead_events.106 = { # infections start back at station
+
+	type = country_event
+	
+	placement = root
+
+	event_image = {
+
+		video = "europenorthamerica_london_center"
+	}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.106.t
+	desc = vicdead_events.106.d
+	flavor = vicdead_events.106.f
+
+	duration = 1
+
+	trigger = {
+		}
+	
+
+	immediate = {
+		}		
+	
+
+	option = { # jump down
+		name = vicdead_events.106.a
+		default_option = yes
+		add_journal_entry = { type = je_contain_outbreak }		
+	}
+}
+
+
+# containment JE events
+
+vicdead_events.201 = { # evacuate government
+
+	type = country_event
+	
+	placement = scope:zombie_outbreak_state
+
+	event_image = {
+		video = "southamerica_public_figure_assassination"
+		}
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	title = vicdead_events.201.t
+	desc = vicdead_events.201.d
+	flavor = vicdead_events.201.f
+
+	duration = 3
+
+	trigger = {
+		NOT = { has_variable = zombie_government_flee_var }
+		any_scope_state = {
+			has_modifier = zombie_started_modifier
+			is_capital = yes
+			}
+		}
+
+	immediate = {
+		set_variable = zombie_government_flee_var
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_started_modifier
+				is_capital = yes
+				}
+			save_scope_as = zombie_outbreak_state
+			}
+		}
+	
+	option = { # shift government
+		name = vicdead_events.201.a
+		default_option = yes		
+		add_modifier = {
+			name = zombie_govt_abandoned_govt
+			months = 6
+			}		
+		scope:zombie_outbreak_state = {
+			add_modifier = {
+				name = zombie_govt_abandoned_state
+				months = 6
+				}
+			}
+
+		}
+	option = { # stay put
+		name = vicdead_events.201.b
+		set_variable = zombies_in_capital
+		scope:zombie_outbreak_state = {
+			add_radicals_in_state = {
+				value = large_radicals
+				pop_type = bureaucrats
+					}	
+			add_modifier = {
+				name = zombie_govt_abandoned_govt2
+				months = 6
+				}
+			}
+		}		
+}	
+vicdead_events.202 = { # zombies eating members of government
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombies_in_capital
+		NOT = { has_variable = zombies_in_capital_2 }
+		any_scope_state = {
+			has_modifier = zombie_started_modifier
+			is_capital = yes
+			}
+		}
+	immediate = {
+		set_variable = zombies_in_capital_2
+		random_scope_state = {
+			limit = {
+				is_capital = yes
+				has_modifier = zombie_started_modifier
+				}
+			save_scope_as = zombie_capital
+			}
+		random_scope_character = {
+			limit = {
+				has_role = politician
+				NOT = { this = zombie_politician_2 }
+				NOT = { this = zombie_politician_3 }				
+				}
+			save_scope_as = zombie_politician_1
+			kill_character = yes
+			}
+		random_scope_character = {
+			limit = {
+				has_role = politician
+				NOT = { this = zombie_politician_1 }
+				NOT = { this = zombie_politician_3 }
+				}
+			save_scope_as = zombie_politician_2
+			kill_character = yes
+			}
+		random_scope_character = {
+			limit = {
+				has_role = politician
+				NOT = { this = zombie_politician_1 }
+				NOT = { this = zombie_politician_2 }
+				}
+			save_scope_as = zombie_politician_3
+			kill_character = yes
+			}			
+			scope:zombie_capital = {
+				remove_building = building_government_administration
+			}
+		add_modifier = {
+			name = zombie_govt_overrun
+			months = 12
+			}
+		post_notification = zombie_overun_capital
+	}
+}
+vicdead_events.203 = { # urban fire due to arty
+
+	type = country_event
+	placement = scope:zombie_bombardment_state_target
+	event_image = {
+		video = "unspecific_fire"
+	}
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_events.203.t
+	desc = vicdead_events.203.d
+	flavor = vicdead_events.203.f
+	
+	trigger = {
+		any_scope_state = {
+			has_modifier = zombie_bombardment_he_ongoing_modifier
+			NOT = { has_modifier = zombie_bombardment_slum_fire_modifier
+			}
+		}
+	}
+
+	immediate = {
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_bombardment_he_ongoing_modifier
+				NOT = { has_modifier = zombie_bombardment_slum_fire_modifier }
+				}
+			save_scope_as = zombie_bombardment_state_target
+			}		
+		}
+	
+	option = { # nothing we can do
+		name = vicdead_events.203.a
+		default_option = yes
+		scope:zombie_bombardment_state_target = {
+			state_region = {
+#				add_devastation = 5 #test
+				}		
+			add_modifier = { 
+				name = zombie_bombardment_city_fire_modifier
+				months = 1
+			}
+			add_modifier = { 
+				name = zombie_bombardment_slum_fire_modifier
+				days = normal_modifier_time
+			}			
+		}
+	}		
+}
+
+vicdead_events.204 = { # barricaded city
+
+	type = country_event
+	placement = scope:zombie_state
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_events.204.t
+	desc = vicdead_events.204.d
+	flavor = vicdead_events.204.f
+	
+	trigger = {
+		NOT = { has_variable = zombie_outbreak_var }
+		NOT = { has_variable = zombie_barricades_var }
+		any_scope_state = {
+			OR = {
+				has_modifier = zombie_evacuation_sender_modifier
+				has_modifier = zombie_quarantine_modifier
+				}
+			}
+		}
+	
+
+	immediate = {
+		set_variable = zombie_barricades_var
+		random_scope_state = {
+			limit = {
+				OR = {
+					has_modifier = zombie_evacuation_sender_modifier
+					has_modifier = zombie_quarantine_modifier
+					}
+				}
+			save_scope_as = zombie_state
+			}		
+		}
+	
+	option = { # nothing we can do
+		name = vicdead_events.204.a
+		default_option = yes
+		custom_tooltip = barricades_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_barricades_modifier
+				days = short_modifier_time
+			}		
+		}
+	}		
+}
+
+vicdead_events.205 = { # mobs of people attack hospitals
+
+	type = country_event
+	placement = scope:zombie_state
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_events.205.t
+	desc = vicdead_events.205.d
+	flavor = vicdead_events.205.f
+	
+	trigger = {
+		NOT = { has_variable = zombie_outbreak_var }
+		NOT = { has_variable = zombie_vigilante_mobs_var }
+		any_scope_state = {
+			has_modifier = zombie_quarantine_modifier
+				radical_fraction = {
+					value > 0.25
+					}			
+				}
+			}
+		
+	immediate = {
+		set_variable = zombie_vigilante_mobs_var
+		ROOT = {
+			save_scope_as = zombie_state_country
+			}
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_quarantine_modifier
+				radical_fraction = {
+					value > 0.25
+					}					
+				}
+			save_scope_as = zombie_state
+			}		
+		}
+	
+	option = { # increase police presence
+		name = vicdead_events.205.a
+		default_option = yes		
+		custom_tooltip = zombie_vigilante_not_endorsed_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_vigilantes_not_endorsed_modifier
+				months = 6
+			}		
+		}
+	}
+	option = { # nothing we can do
+		name = vicdead_events.205.b
+		custom_tooltip = zombie_vigilante_endorsed_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_vigilantes_endorsed_modifier
+				months = 6
+			}		
+		}
+	}	
+}
+vicdead_events.206 = { # trains spread infection
+
+	type = country_event
+	placement = scope:zombie_state
+	event_image = {
+		video = "europenorthamerica_springtime_of_nations"
+	}
+	duration = 1
+	
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	title = vicdead_events.206.t
+	desc = vicdead_events.206.d
+	flavor = vicdead_events.206.f
+	
+	trigger = {
+		NOT = { has_variable = zombie_outbreak_var }
+		NOT = { has_variable = zombie_trains_var }
+		any_scope_state = {
+			has_modifier = zombie_evacuation_sender_modifier
+			any_scope_building = {
+				is_building_type = building_railway
+				is_under_construction = no
+					}
+				}
+			}
+		
+	immediate = {
+		set_variable = zombie_trains_var
+		ROOT = {
+			save_scope_as = zombie_state_country
+			}
+		random_scope_state = {
+			limit = {
+				has_modifier = zombie_evacuation_sender_modifier
+				any_scope_building = {
+					is_building_type = building_railway
+					is_under_construction = no
+					}
+				}
+			save_scope_as = zombie_state
+			}		
+		}
+	
+	option = { # stop the trains
+		name = vicdead_events.206.a
+		default_option = yes		
+		custom_tooltip = zombie_trains_stopped_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_trains_stopped_modifier
+				months = 6
+			}		
+		}
+	}
+	option = { # keep the trains going
+		name = vicdead_events.206.b
+		custom_tooltip = zombie_trains_kept_tt
+		scope:zombie_state = {
+			add_modifier = { 
+				name = zombie_trains_kept_modifier
+				months = 6
+			}		
+		}
+	}	
+}
+# 30x rebuild je events
+
+vicdead_events.301 = { # frontier colonisation activates from JE
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+		has_variable = zombie_changing_colonisation_law
+		NOT = { has_variable = zombie_changed_colonisation_law }
+		vu_has_no_colonization_law = yes
+	}
+
+	immediate = {
+		set_variable = zombie_changed_colonisation_law
+		if = {
+			limit = {
+				vu_has_no_colonization_law = yes
+				}
+			activate_law = law_type:law_frontier_colonization
+		}		
+	}		
+}	
+
+vicdead_events.999 = { # random country gets outbreak instead
+
+	type = country_event
+	hidden = yes
+	
+	trigger = {
+	}
+
+	immediate = {
+		add_journal_entry = { type = je_contain_outbreak }	
+	}		
+}

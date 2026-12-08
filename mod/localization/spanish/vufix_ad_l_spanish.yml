@@ -1,0 +1,95 @@
+﻿l_spanish:
+
+ # Victoria Undead - Parche 1.15: traducción al español del Diseñador de apocalipsis
+
+ # journal entry itself
+
+ je_zombie_apocalypse_designer:0 "Diseñador de apocalipsis"
+ je_zombie_apocalypse_designer_reason:0 "#YELLOW #B Consejos para el jugador:#!#!\nPausa la partida mientras usas esta entrada del diario.\n\nPulsa cada botón para ir cambiando entre sus opciones.\n\nPasa el ratón por encima de cada botón para ver las opciones disponibles y los efectos de cada una.\n\nEl panel emergente muestra la opción elegida en #yellow #BOLD amarillo y negrita#!#!\n\nLas opciones quedarán fijadas cuando caduque esta entrada del diario"
+ je_zombie_apocalypse_designer_explain:0 "Usa esta entrada del diario para diseñar el apocalipsis zombi"
+ je_zombie_apocalypse_designer_variable:0 "Ha tomado la decisión «Abrir el diseñador de apocalipsis zombi»"
+
+ zombies_turned_on_tt:0 "Los zombis están activados"
+ zombies_lose_states_turned_on_tt:0 "La pérdida de estados está activada"
+
+ # zombies on or off button
+
+ zombies_button_turn_on:0 "los zombis están #B desactivados#!"
+ zombies_button_turn_on_desc:0 "Pulsa este botón para activar o desactivar el apocalipsis zombi\n\nOpciones disponibles:\nActivado - #BOLD #YELLOW Desactivado#!#!"
+
+ zombies_button_turn_off:0 "los zombis están #B activados#!"
+ zombies_button_turn_off_desc:0 "Pulsa este botón para activar o desactivar el apocalipsis zombi\n\nOpciones disponibles:\n#BOLD #YELLOW Activado#!#! - Desactivado"
+
+ # time button
+
+ zombies_button_time_random:0 "fecha de inicio #BOLD aleatoria#!"
+ zombies_button_time_random_desc:0 "Pulsa este botón para cambiar la fecha de inicio.\n\nOpciones disponibles:\n#BOLD #YELLOW Aleatoria#!#! - Inicio de partida - Mitad de partida - Final de partida - Ahora\nEl apocalipsis puede ocurrir en cualquier momento.\n\n#BOLD #YELLOW Consejo:#!#!\nUn evento de infección ocurrirá al azar durante la partida. Si más adelante decides que prefieres seguir sin apocalipsis, podrás cancelarlo con una opción de ese evento."
+
+ zombies_button_time_early:0 "fecha de inicio: #BOLD inicio de partida#!"
+ zombies_button_time_early_desc:0 "Pulsa este botón para cambiar la fecha de inicio.\n\nOpciones disponibles:\nAleatoria - #BOLD #YELLOW Inicio de partida#!#! - Mitad de partida - Final de partida - Ahora\nEl apocalipsis ocurrirá en algún momento entre 1836 y 1869.\n\n#BOLD #YELLOW Consejo:#!#!\nLos brotes tempranos serán más difíciles de contener porque las infraestructuras sociales y militares están poco desarrolladas.\n\nEsta opción deja mucho margen para reconstruir y recolonizar tras el apocalipsis antes del final de la partida en 1936."
+
+ zombies_button_time_mid:0 "fecha de inicio: #B mitad de partida#!"
+ zombies_button_time_mid_desc:0 "Pulsa este botón para cambiar la fecha de inicio.\n\nOpciones disponibles:\nAleatoria - Inicio de partida - #BOLD #YELLOW Mitad de partida#!#! - Final de partida - Ahora\nEl apocalipsis ocurrirá en algún momento entre 1869 y 1902.\n\n#BOLD #YELLOW Consejo:#!#!\nEsta opción puede dar una infección difícil de contener, aunque algunos países estarán mejor preparados si desarrollaron antes sus infraestructuras sociales y militares.\n\nEsta opción deja cierto margen para reconstruir y recolonizar tras el apocalipsis antes del final de la partida en 1936."
+
+ zombies_button_time_late:0 "fecha de inicio: #B final de partida#!"
+ zombies_button_time_late_desc:0 "Pulsa este botón para cambiar la fecha de inicio.\n\nOpciones disponibles:\nAleatoria - Inicio de partida - Mitad de partida - #BOLD #YELLOW Final de partida#!#! - Ahora\nEl apocalipsis ocurrirá en algún momento entre 1902 y 1936.\n\n#BOLD #YELLOW Consejo:#!#!\nEsta opción puede ser la más fácil de contener gracias a unas infraestructuras sociales y militares desarrolladas. Si la contención fracasa, probablemente causará el mayor caos por el tamaño de las poblaciones y las economías.\nEsta opción deja el menor margen para reconstruir y recolonizar, porque queda muy poco para el final de la partida en 1936."
+
+ zombies_button_time_now:0 "fecha de inicio: #B inmediata#!"
+ zombies_button_time_now_desc:0 "Pulsa este botón para cambiar la fecha de inicio.\n\nOpciones disponibles:\nAleatoria - Inicio de partida - Mitad de partida - Final de partida - #BOLD #YELLOW Ahora#!#!\nEl apocalipsis empezará en cuanto caduque esta entrada del diario.\n\n#BOLD #YELLOW Consejo:#!#!\nEsta opción puede ser la más difícil de contener porque las infraestructuras sociales y militares están poco desarrolladas.\n\nEsta opción deja el mayor margen para reconstruir y recolonizar tras el apocalipsis antes del final de la partida en 1936."
+
+ # lose states on or off button
+
+ zombies_button_lose_states_full:0 "los estados se pueden #B perder#!"
+ zombies_button_lose_states_full_desc:0 "Pulsa este botón para decidir si los países perderán los estados despoblados\n\nOpciones disponibles:\n#BOLD #YELLOW Se pierden del todo#!#! - Solo se desincorporan - Se conservan\nLos estados despoblados se convertirán en países descentralizados.\n\n#BOLD #YELLOW Consejo:#!#!\nEsta opción crea países descentralizados de supervivientes que cualquiera podrá recolonizar. Los edificios de los estados perdidos también pueden quedar destruidos."
+
+ zombies_button_lose_states_incorp:0 "los estados se pueden #B desincorporar#!"
+ zombies_button_lose_states_incorp_desc:0 "Pulsa este botón para decidir si los países perderán los estados despoblados\n\nOpciones disponibles:\nSe pierden del todo - #BOLD #YELLOW Solo se desincorporan#!#! - Se conservan\nLos estados despoblados quedarán sin incorporar.\n\n#BOLD #YELLOW Consejo:#!#!\nCon esta opción, los estados incorporados que pierdan suficiente población pasarán a no estar incorporados. Habrá que volver a incorporarlos para recuperar sus ventajas."
+
+ zombies_button_lose_states_off:0 "los estados se #B conservan#!"
+ zombies_button_lose_states_off_desc:0 "Pulsa este botón para decidir si los países perderán los estados despoblados\n\nOpciones disponibles:\nSe pierden del todo - Solo se desincorporan - #BOLD #YELLOW Se conservan#!#!\nLos países conservarán todos sus estados despoblados.\n\n#BOLD #YELLOW Consejo:#!#!\nCon esta opción se conservan todos los estados."
+
+ # lose capitals on or off button
+
+ zombie_ad_lose_capitals_no:0 "los países se #B salvarán#!"
+ zombie_ad_lose_capitals_no_desc:0 "Pulsa este botón para decidir si se pueden perder países enteros\n\nOpciones disponibles:\n#BOLD #YELLOW Se conservan#!#! - Se pierden del todo\nLos estados capitales despoblados no se perderán. Todos los países que existan al comenzar la infección seguirán existiendo después."
+
+ zombie_ad_lose_capitals_yes:0 "los países se pueden #B perder#!"
+ zombie_ad_lose_capitals_yes_desc:0 "Pulsa este botón para decidir si se pueden perder países enteros\n\nOpciones disponibles:\nSe conservan - #BOLD #YELLOW Se pierden del todo#!#!\nLos estados capitales despoblados se convertirán en países descentralizados. Países enteros pueden desaparecer del mapa y continentes enteros pueden quedar como páramos desolados.\nEl país del jugador estará protegido de este efecto."
+
+ # lose subjects on or off button
+
+ zombie_ad_lose_subjects_no:0 "los súbditos se #B conservan#!"
+ zombie_ad_lose_subjects_no_desc:0 "Pulsa este botón para decidir si los súbditos pueden independizarse por su cuenta durante el apocalipsis\n\nOpciones disponibles:\n#BOLD #YELLOW Se conservan#!#! - Se pierden\nLos súbditos seguirán siendo leales a sus señores pase lo que pase."
+
+ zombie_ad_lose_subjects_yes:0 "los súbditos se pueden #B perder#!"
+ zombie_ad_lose_subjects_yes_desc:0 "Pulsa este botón para decidir si los súbditos pueden independizarse por su cuenta durante el apocalipsis\n\nOpciones disponibles:\nSe conservan - #BOLD #YELLOW Se pierden#!#!\nSi la capital de su señor cae ante los zombis, es posible que los súbditos tengan que dar un paso al frente y gobernarse solos."
+
+ # length button
+
+ zombies_button_length_short:0 "el apocalipsis será #B corto#!"
+ zombies_button_length_short_desc:0 "Pulsa este botón para cambiar la duración del apocalipsis\n\nOpciones disponibles:\n#BOLD #YELLOW Corto#!#! - Largo\nEl apocalipsis durará solo dos o tres años.\n\n#BOLD #YELLOW Consejo:#!#!\nCon esta opción, el apocalipsis terminará pronto. Los pops podrán ir al Winchester, tomarse una pinta bien fría y esperar a que todo pase.\nEl daño de un apocalipsis corto puede ser relativamente pequeño."
+
+ zombies_button_length_long:0 "el apocalipsis será #B largo#!"
+ zombies_button_length_long_desc:0 "Pulsa este botón para cambiar la duración del apocalipsis\n\nOpciones disponibles:\nCorto - #BOLD #YELLOW Largo#!#!\nEl apocalipsis durará cuatro o cinco años.\n\n#BOLD #YELLOW Consejo:#!#!\nCon esta opción, el apocalipsis se alargará sin fin.\nEl daño de un apocalipsis largo puede ser enorme."
+
+ # starting place button
+
+ zombies_button_start_in_player:0 "empezará #B en nuestro país#!"
+ zombies_button_start_in_player_desc:0 "Pulsa este botón para elegir dónde empezará la infección\n\nOpciones disponibles:\n#BOLD #YELLOW Jugador#!#! - Gran potencia - Potencia menor - Aleatorio\nLa infección empezará en tu país."
+
+ zombies_button_start_in_major:0 "empezará #B en una gran potencia#!"
+ zombies_button_start_in_major_desc:0 "Pulsa este botón para elegir dónde empezará la infección\n\nOpciones disponibles:\nJugador - #BOLD #YELLOW Gran potencia#!#! - Potencia menor - Aleatorio\nLa infección empezará en una gran potencia al azar, excepto la del jugador."
+
+ zombies_button_start_in_minor:0 "empezará #B en una potencia menor#!"
+ zombies_button_start_in_minor_desc:0 "Pulsa este botón para elegir dónde empezará la infección\n\nOpciones disponibles:\nJugador - Gran potencia - #BOLD #YELLOW Potencia menor#!#! - Aleatorio\nLa infección empezará en una potencia menor al azar, excepto la del jugador."
+
+ zombies_button_start_in_random:0 "empezará #B en un país al azar#!"
+ zombies_button_start_in_random_desc:0 "Pulsa este botón para elegir dónde empezará la infección\n\nOpciones disponibles:\nJugador - Gran potencia - Potencia menor - #BOLD #YELLOW Aleatorio#!#!\nLa infección empezará en un país reconocido al azar, excepto el del jugador."
+
+ # zombie preset button
+
+ zombies_button_type_traditional:0 "zombis #B clásicos#!"
+ zombies_button_type_traditional_desc:0 "Pulsa este botón para elegir el tipo de infección zombi\n\nOpciones disponibles:\n#BOLD #YELLOW Clásicos#!#! - Modernos\nLos zombis tendrán los rasgos típicos del cine de zombis tradicional. Los muertos se levantarán para devorar a los vivos.\n\nPiensa en las películas de Romero.\n\n#BOLD #YELLOW Consejo:#!#!\nEstos zombis suelen ser lentos y torpes, lo que facilita contener el brote."
+
+ zombies_button_type_28days:0 "zombis #B modernos#!"
+ zombies_button_type_28days_desc:0 "Pulsa este botón para elegir el tipo de infección zombi\n\nOpciones disponibles:\nClásicos - #BOLD #YELLOW Modernos#!#!\nLos zombis tendrán rasgos más modernos, popularizados hacia los años noventa. Se propagará una infección que altera la mente y convierte a los vivos en monstruos llenos de rabia que solo quieren matar.\nPiensa en 28 días después.\n\n#BOLD #YELLOW Consejo:#!#!\nEstos zombis suelen ser rápidos y capaces de sortear obstáculos para alcanzar a sus presas. La gente se convertirá antes en zombi, lo que dificulta mucho contener el brote."

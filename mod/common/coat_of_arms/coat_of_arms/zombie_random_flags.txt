@@ -1,0 +1,36 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+# Removed a stray '}' on the last line (the rest was already commented out by the author).
+
+#template = {
+#	template_zombie_1 = { # flag without emblem
+#		pattern = "pattern_solid.tga"
+#		color1 = list "zombie_colors"
+#		color2 = list "metal_colors"
+#		color3 = list "zombie_colors"
+#		color4 = list "metal_colors"
+#		color5 = list "zombie_colors"		
+#		colored_emblem = {
+#			texture = list "zombie_tear_emblems"
+#			color1 = "black"
+#			color2 = "black"
+#			color3 = "highlight"
+#		}
+#	}
+#	template_zombie_2 = { # flag without emblem with hand
+#		pattern = "pattern_solid.tga"
+#		color1 = list "zombie_colors"
+#		color2 = list "metal_colors"
+#		color3 = list "zombie_colors"
+#		color4 = list "metal_colors"
+#		color5 = list "zombie_colors"		
+#		colored_emblem = {
+#			texture = list "zombie_tear_emblems"
+#			color1 = "black"
+#			color2 = "black"
+#			color3 = "highlight"
+#		}
+#		textured_emblem = {
+#			texture = "te_zombie_hand"
+#			instance = { scale = { 0.7 0.7 } position = { 0.34 0.28 } rotation = -1.5 }
+#		}			
+#	}

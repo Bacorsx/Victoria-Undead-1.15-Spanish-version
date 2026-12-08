@@ -1,0 +1,188 @@
+--- original/common/scripted_progress_bars/zombie_progress_bars.txt
++++ fixed/common/scripted_progress_bars/zombie_progress_bars.txt
+@@ -1,2 +1,3 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+ zombie_outbreak_progress_bar = {
+  	name = "zombie_outbreak_progress_bar_name"
+@@ -4,9 +5,11 @@
+ 	second_desc = "zombie_outbreak_progress_bar_desc2"
+ 
+- 	double_sided_bad = yes
++	# 1.15: double_sided_bad no longer exists. Green = contained, red = out of control
++	progress_texture = "gfx/interface/progressbar/progressbar_green.dds"
++	background_texture = "gfx/interface/progressbar/progressbar_bad.dds"
+ 
+  	weekly_progress = {
+ 		# zombie presets
+-		if = {
++		progress_condition = {
+ 			limit = { 
+ 				has_global_variable = zombies_type_traditional
+@@ -17,5 +20,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { 
+ 				has_global_variable = zombies_type_28days
+@@ -27,5 +30,5 @@
+ 		}
+ 		# neighbour has zombies
+-		if = {
++		progress_condition = {
+ 			limit = { 
+ 				has_variable = zombies_from_neighbour_land_var
+@@ -37,5 +40,5 @@
+ 		}
+ 		# barricades in city
+-		if = {
++		progress_condition = {
+ 			limit = { 
+ 				any_scope_state = {
+@@ -49,5 +52,5 @@
+ 		}
+ 		# vigilantes endorsed
+-		if = {
++		progress_condition = {
+ 			limit = { 
+ 				any_scope_state = {
+@@ -61,5 +64,5 @@
+ 		}
+ 		# trains used
+-		if = {
++		progress_condition = {
+ 			limit = { 
+ 				any_scope_state = {
+@@ -73,5 +76,5 @@
+ 		}		
+ 		# Military Wages
+-		if = {
++		progress_condition = {
+ 			limit = { root = { military_wage_level = very_low } }
+ 			add = {
+@@ -80,5 +83,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { military_wage_level = low } }
+ 			add = {
+@@ -87,5 +90,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { military_wage_level = medium } }
+ 			add = {
+@@ -94,5 +97,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { military_wage_level = high } }
+ 			add = {
+@@ -101,5 +104,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { military_wage_level = high } }
+ 			add = {
+@@ -109,5 +112,5 @@
+ 		}
+ 		# police institution
+-		if = {
++		progress_condition = {
+ 			limit = { root = { NOT = { has_institution = institution_police } }
+ 			}
+@@ -117,5 +120,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_police value = 1 } }
+ 			}
+@@ -125,5 +128,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_police value = 2 } }
+ 			}
+@@ -133,5 +136,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_police value = 4 } }
+ 			}
+@@ -141,5 +144,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_police value = 5 } }
+ 			}
+@@ -150,5 +153,5 @@
+ 		}		
+ 		# health institution
+-		if = {
++		progress_condition = {
+ 			limit = { root = { NOT = { has_institution = institution_health_system } }
+ 			}
+@@ -158,5 +161,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_health_system value = 1 } }
+ 			}
+@@ -166,5 +169,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_health_system value = 2 } }
+ 			}
+@@ -174,5 +177,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_health_system value = 4 } }
+ 			}
+@@ -182,5 +185,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { root = { institution_investment_level = { institution = institution_health_system value = 5 } }
+ 			}
+@@ -191,5 +194,5 @@
+ 		}
+ 		# modifiers
+-		if = {
++		progress_condition = {
+ 			limit = { any_scope_state = { has_modifier = zombie_quarantine_modifier }
+ 			}
+@@ -199,5 +202,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { any_scope_state = { has_modifier = zombie_evacuation_sender_modifier }
+ 			}
+@@ -207,5 +210,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { any_scope_state = { has_modifier = zombie_bombardment_he_ongoing_modifier }
+ 			}
+@@ -215,5 +218,5 @@
+ 			}
+ 		}
+-		if = {
++		progress_condition = {
+ 			limit = { any_scope_state = { has_modifier = zombie_bombardment_gas_ongoing_modifier }
+ 			}

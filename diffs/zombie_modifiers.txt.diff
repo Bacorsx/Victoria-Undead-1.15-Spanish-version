@@ -1,0 +1,13 @@
+--- original/common/static_modifiers/zombie_modifiers.txt
++++ fixed/common/static_modifiers/zombie_modifiers.txt
+@@ -1,2 +1,3 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+ 
+ # ----------- event modifiers -----------
+@@ -90,5 +91,5 @@
+ zombie_ports_closed_country_modifier = {
+ 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+-	country_convoys_capacity_mult = -1
++	building_port_throughput_add = -0.5 # 1.15: convoy capacity no longer exists as a modifier
+ }
+ 

@@ -1,0 +1,136 @@
+--- original/common/journal_entries/undead_apocalypse_designer_je.txt
++++ fixed/common/journal_entries/undead_apocalypse_designer_je.txt
+@@ -1,5 +1,10 @@
++# Victoria Undead - 1.15 Fix
++# Replaces the original mod's file with the same name.
++# timeout/on_timeout -> outcome with flags = { timeout } (1.15 journal system).
++# When the 7 days run out, the chosen settings are applied and the outbreak is scheduled, exactly as in the original.
++
+ je_zombie_apocalypse_designer = {
+ 	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+-	
++
+ 	scripted_button = zombie_ad_onoff_button
+ 	scripted_button = zombie_ad_date_button
+@@ -10,79 +15,70 @@
+ 	scripted_button = zombie_ad_starting_country_button
+ 	scripted_button = zombie_ad_zombie_preset_button
+-		
+-	group = je_group_undead # NTD
+-	
++
++	group = je_group_undead
++
+ 	is_shown_when_inactive = {
++	}
+ 
+-		}
+-	
+ 	possible = {
++	}
+ 
+-		}
+-	
+ 	immediate = {
+-		
+-#		set_variable = zombies_ad_page_1
+ 		set_variable = zombies_time_random
++		set_variable = zombies_start_player
++		set_global_variable = zombies_lose_states_full
++		set_global_variable = zombies_type_traditional
++	}
+ 
+-		set_variable = zombies_start_player
+-		set_global_variable = zombies_lose_states_full			
+-		set_global_variable = zombies_type_traditional
+-		}
+-	
+ 	weight = 1000
+-	should_be_pinned_by_default = yes
++	should_be_pinned_by_default_uninvolved_or_context = yes
+ 	can_revolution_inherit = yes
+ 	transferable = yes
+-	
++
+ 	timeout = 7
+-	on_timeout = {	
+-		#set_variable = zombie_ad_completed_var
+-		if = {
+-			limit = {
+-				AND = {
++	outcome = {
++		header = JOURNAL_ENTRY_TIMEOUT
++		effect_header = JOURNAL_ENTRY_ON_TIMEOUT
++		flags = { timeout }
++		conclusion_desc = JOURNAL_ENTRY_TIMEOUT_CONCLUSION_DESC
++		effect = {
++			if = {
++				limit = {
+ 					has_variable = zombies_turned_on
+ 					has_variable = zombies_time_random
+-					}
+ 				}
+-			trigger_event = { id = vicdead_events.002 days = { 10 35000} popup = yes }
++				trigger_event = { id = vicdead_events.002 days = { 10 35000 } popup = yes }
+ 			}
+-		if = {
+-			limit = {
+-				AND = {
++			if = {
++				limit = {
+ 					has_variable = zombies_turned_on
+ 					has_variable = zombies_time_early
+-					}
+ 				}
+-			trigger_event = { id = vicdead_events.002 days = { 10 12050} popup = yes }
++				trigger_event = { id = vicdead_events.002 days = { 10 12050 } popup = yes }
+ 			}
+-		if = {
+-			limit = {
+-				AND = {
++			if = {
++				limit = {
+ 					has_variable = zombies_turned_on
+ 					has_variable = zombies_time_mid
+-					}
+ 				}
+-			trigger_event = { id = vicdead_events.002 days = { 12050 24100} popup = yes }
++				trigger_event = { id = vicdead_events.002 days = { 12050 24100 } popup = yes }
+ 			}
+-		if = {
+-			limit = {
+-				AND = {
++			if = {
++				limit = {
+ 					has_variable = zombies_turned_on
+ 					has_variable = zombies_time_late
+-					}
+ 				}
+-			trigger_event = { id = vicdead_events.002 days = { 24100 35000} popup = yes }
++				trigger_event = { id = vicdead_events.002 days = { 24100 35000 } popup = yes }
+ 			}
+-		if = {
+-			limit = {
+-				AND = {
++			if = {
++				limit = {
+ 					has_variable = zombies_turned_on
+ 					has_variable = zombies_time_now
+-					}
+ 				}
+-			trigger_event = { id = vicdead_events.002 popup = yes }
+-			}					
++				trigger_event = { id = vicdead_events.002 popup = yes }
++			}
++		}
+ 	}
++
+ 	status_desc = {
+ 		first_valid = {
+@@ -94,5 +90,4 @@
+ 			}
+ 		}
+-	}	
++	}
+ }
+-

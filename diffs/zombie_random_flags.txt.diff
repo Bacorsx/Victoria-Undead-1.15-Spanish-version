@@ -1,0 +1,11 @@
+--- original/common/coat_of_arms/coat_of_arms/zombie_random_flags.txt
++++ fixed/common/coat_of_arms/coat_of_arms/zombie_random_flags.txt
+@@ -1,2 +1,4 @@
++# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
++# Removed a stray '}' on the last line (the rest was already commented out by the author).
+ 
+ #template = {
+@@ -33,3 +35,2 @@
+ #		}			
+ #	}
+-}

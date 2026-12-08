@@ -1,0 +1,194 @@
+﻿# Victoria Undead - 1.15 Fix: replaces the original mod's file with the same name.
+
+# ----------- event modifiers -----------
+# ----------- pre outbreak -----------
+zombie_started_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_turmoil_effects_mult = 0.05
+}
+zombie_port_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	building_port_throughput_add = -0.5
+}
+zombie_affected_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_radicals_and_loyalists_from_sol_change_mult = -0.75
+}
+zombie_govt_abandoned_state = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	building_government_administration_throughput_add = -0.5
+}
+zombie_govt_abandoned_govt = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -25
+}
+zombie_govt_abandoned_govt2 = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_authority_mult	= -0.25
+}
+zombie_bombardment_city_fire_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_urban_center_throughput_add = -0.33
+	building_throughput_add = -0.15
+}
+zombie_bombardment_slum_fire_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_lower_strata_standard_of_living_add = -1
+}
+zombie_barricades_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
+	state_mortality_mult = -0.05
+}
+zombie_govt_overrun = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_authority_mult	= -0.50
+}
+zombie_vigilantes_endorsed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_mortality_mult = 0.05
+	state_mortality_turmoil_mult = -0.05
+	state_expected_sol_mult = -0.33	
+}
+zombie_vigilantes_not_endorsed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_mortality_mult = -0.05
+	state_mortality_turmoil_mult = 0.05
+}
+zombie_trains_stopped_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_railway_throughput_add = -1
+}
+zombie_trains_kept_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_railway_throughput_add = 0.33
+	state_mortality_mult = -0.05
+}
+# ----------- post outbreak -----------
+
+zombie_betrayal = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	character_popularity_add = -25
+}
+zombie_colonisation_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_colony_growth_creation_factor = -10
+	state_colony_growth_speed_mult = -1
+}
+
+zombie_rebuild_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	#state_colony_growth_creation_factor = 25
+	state_colony_growth_speed_mult = 0.25
+	state_construction_mult = 0.25
+}
+
+# ----------- decision modifiers -----------
+
+zombie_ports_closed_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	building_port_throughput_add = -1
+}
+zombie_ports_closed_country_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	building_port_throughput_add = -0.5 # 1.15: convoy capacity no longer exists as a modifier
+}
+
+# ----------- journal modifiers -----------
+
+zombie_evacuation_sender_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_migration_pull_mult = -0.5
+	state_turmoil_effects_mult = 0.1
+	building_throughput_add = -1
+	state_tax_collection_mult = -0.5
+	state_standard_of_living_add = -1
+	state_construction_mult = -0.1
+}
+zombie_evacuation_receiver_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_migration_pull_mult = 0.50
+	state_standard_of_living_add = -1
+	state_turmoil_effects_mult = 0.1
+}
+zombie_quarantine_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	state_market_access_price_impact = 0.5
+	building_throughput_add = -2
+}
+zombie_bombarded_town_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_migration_pull_mult = -0.33
+	building_throughput_add = -2
+	#state_urbanization_mult = -0.2
+	state_standard_of_living_add = -1
+	state_pollution_generation_add = 1
+}
+zombie_bombardment_he_ongoing_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_pollution_generation_add = 1
+	state_mortality_mult = 0.05
+}
+zombie_bombardment_gas_ongoing_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_positive.dds
+	state_pollution_generation_add = 5
+	state_mortality_mult = 0.1
+}
+zombie_quick_institutions_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_institution_size_change_speed_mult = 0.5
+}
+zombie_ongoing_outbreak_modifier = {
+	icon = gfx/interface/icons/event_icons/event_skull.dds
+	country_revolution_progress_mult = -100
+	country_secession_progress_mult = -100
+	state_colony_growth_creation_factor = -100
+	state_colony_growth_speed_mult = -100	
+}
+zombie_military_checkpoints_modifier = {
+	icon = gfx/interface/icons/generic_icons/battalions.dds
+	state_mortality_mult = -0.15
+	state_soldiers_mortality_mult = 0.05
+	state_infrastructure_mult = -0.20
+}
+national_military_checkpoints_modifier = {
+	icon = gfx/interface/icons/generic_icons/battalions.dds
+	country_military_goods_cost_mult = 0.15
+	country_military_wages_mult = 0.15
+}
+zombie_military_checkpoints_overrun_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_turmoil_effects_mult = 0.05
+}
+zombie_health_checkpoints_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_mortality_mult = -0.15
+	state_pollution_reduction_health_mult = -0.15
+}
+national_health_checkpoints_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_government_wages_mult = 0.15
+}
+zombie_health_checkpoints_overrun_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_turmoil_effects_mult = 0.05
+}
+zombie_cremations_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_pollution_generation_add = 5
+	state_mortality_mult = -0.1
+}
+
+
+#zombie_cages_modifier = { # unsure what modifiers to use just now
+#	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+#	building_iron_mine_throughput_add = 0.15
+#	state_mortality_mult = -0.1
+#}
+
+
+# easter egg modifiers
+
+zombie_sheep_benefit_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	building_livestock_ranch_throughput_add = 0.1
+}

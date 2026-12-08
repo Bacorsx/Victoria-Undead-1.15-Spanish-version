@@ -1,0 +1,23 @@
+--- original/localization/english/replace/vicdead_loc_l_english.yml
++++ fixed/localization/english/replace/vicdead_loc_l_english.yml
+@@ -14,5 +14,5 @@
+  zombie_close_ports_decision_desc:0 "There's a risk that the infection could enter our country via foreign merchant or refugee vessel. Closing our ports will mitigate that risk, at the cost of our economy"
+  zombie_close_port_hint_tt:0 "#BOLD #YELLOW Player Hint:#!#!\nDeleting all port buildings will have the same effect as this decision, but rebuilding them later will be more expensive.\nThis option will stop the infection reaching us via our ports.\nThis option will not stop the infection spreading over land borders."
+- zombie_close_port_modifier_tt:0 "#RED -100% Throughput#! modifiers will be added to all port buildings in our country.\nA #RED -100% Convoy Capacity#! modifier will be added to our country."
++ zombie_close_port_modifier_tt:0 "#RED -100% Throughput#! modifiers will be added to all port buildings in our country.\nA #RED -50% Port Throughput#! modifier will be added to our country."
+  zombie_close_port_timer_explain_tt:0 "You will be able to open the ports again after a 28 day cool down period."
+  
+@@ -24,5 +24,5 @@
+  zombie_close_ports_decision_subjects:0 "Enforce a Quarantine in our Subjects"
+  zombie_close_ports_decision_subjects_desc:0 "There's a risk that the infection could enter our subjects via foreign merchant or refugee vessel. Closing our subjects' ports will mitigate that risk, at the cost of our shared economy"
+- zombie_close_port_modifier_subject_tt:0 "#RED -100% Throughput#! modifiers will be added to all port buildings in our subjects.\nA #RED -100% Convoy Capacity#! modifier will be added to all our subjects."
++ zombie_close_port_modifier_subject_tt:0 "#RED -100% Throughput#! modifiers will be added to all port buildings in our subjects.\nA #RED -50% Port Throughput#! modifier will be added to all our subjects."
+  zombie_close_port_timer_explain_tt:0 "You will be able to open the ports again after a 28 day cool down period."
+  
+@@ -430,5 +430,5 @@
+  
+  notification_zombie_health_checkpoint_lost_name:0 "Emergency hospitals in [SCOPE.sState('zombie_overrun_health_state').GetName] have been overrun"
+- notification_zombie_health_checkpoint_lost_desc:0 "Despite the best efforts of our soldiers, the military checkpoints in [SCOPE.sState('zombie_overrun_health_state').GetName] have been overrun by the infected."
++ notification_zombie_health_checkpoint_lost_desc:0 "Despite the best efforts of our medical staff, the emergency hospitals in [SCOPE.sState('zombie_overrun_health_state').GetName] have been overrun by the infected."
+  notification_zombie_health_checkpoint_lost_tooltip:0 "#header $notification_zombie_health_checkpoint_lost_name$#!\n$TOOLTIP_DELIMITER$\n$notification_zombie_health_checkpoint_lost_desc$"
+  
